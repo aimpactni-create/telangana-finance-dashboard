@@ -3502,7 +3502,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 /* ============================================================================
    ADDITIONS: comparison, going well, myths, share cards, listen, language, print
    ============================================================================ */
-const PAGE_URL = "https://aimpactni-create.github.io/telangana-finance-dashboard/";
+const PAGE_URL = location.href.split("#")[0];
 
 let EXTRA = {
   compare: [
@@ -3815,7 +3815,7 @@ function drawShareCard(canvas, card) {
   ctx.fillText(tr("Source:") + " " + tr(card.source), 72, 950);
   ctx.fillStyle = "#0071e3";
   ctx.font = "500 28px " + font;
-  ctx.fillText("aimpactni-create.github.io/telangana-finance-dashboard", 72, 990);
+  ctx.fillText(PAGE_URL.replace(/^https?:\/\//, "").replace(/\/$/, ""), 72, 990, W - 144);
   ctx.fillStyle = "#1d1d1f";
   ctx.font = "600 28px " + font;
   ctx.fillText(tr("Built by PNCDNC AI Team"), 72, 1036);
@@ -3906,9 +3906,14 @@ let HH_MODE = "actual2425";
 function readFallback(id) {
   try { return JSON.parse(document.getElementById(id).textContent); } catch (e) { return null; }
 }
+function dataBaseUrl() {
+  const host = location.hostname;
+  if (location.protocol === "file:" || host === "localhost" || host === "127.0.0.1" || host === "[::1]" || host.endsWith(".github.io")) return "";
+  return "https://aimpactni-create.github.io/telangana-finance-dashboard/";
+}
 async function fetchJsonFresh(path) {
   if (location.protocol === "file:") throw new Error("file protocol");
-  const res = await fetch(path + "?t=" + Date.now(), { cache: "no-store" });
+  const res = await fetch(dataBaseUrl() + path + "?t=" + Date.now(), { cache: "no-store" });
   if (!res.ok) throw new Error("HTTP " + res.status);
   return res.json();
 }
