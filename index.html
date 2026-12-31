@@ -725,6 +725,85 @@
     .container { padding: 0 14px; }
     .mla-card { flex-direction: column; }
   }
+
+  /* ---------- Additions: toolbar, listen, means, comparison, share, print ---------- */
+  body, button, select, input { font-family: var(--font-sans); }
+  :root { --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', Arial, 'Nirmala UI', 'Noto Sans Telugu', 'Hind Guntur', sans-serif; }
+
+  .tool-group { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .lang-toggle { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 2px; }
+  .lang-toggle button { border: none; background: transparent; font-size: var(--text-xs); font-weight: 600; color: var(--ink-secondary); padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+  .lang-toggle button.active { background: #ffffff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+  .print-btn { border: 1px solid var(--border-strong); background: #ffffff; color: var(--ink); font-size: var(--text-xs); font-weight: 600; padding: 5px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  .print-btn:hover { background: var(--surface); }
+
+  .meta-strip { display: flex; flex-wrap: wrap; gap: 8px 21px; font-size: var(--text-xs); color: var(--ink-secondary); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 13px; margin-top: var(--sp-3); }
+  .meta-strip strong { color: var(--ink); }
+
+  .section-tools { display: flex; justify-content: flex-end; margin: -8px 0 8px 0; }
+  .listen-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--blue-border); background: var(--blue-bg); color: var(--blue); font-size: var(--text-xs); font-weight: 600; padding: 4px 11px; border-radius: 999px; cursor: pointer; }
+  .listen-btn.playing { background: var(--blue); color: #ffffff; border-color: var(--blue); }
+  .voice-note { font-size: var(--text-xs); color: var(--amber); margin: 0 0 8px 0; text-align: right; }
+
+  .means { margin-top: var(--sp-3); border-left: 4px solid var(--blue); background: var(--blue-bg); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 10px 14px; font-size: 0.95rem; color: var(--ink); }
+  .means strong { color: var(--blue); }
+
+  .cmp-table td.num, .cmp-table th { white-space: nowrap; }
+  .cmp-table td.best { color: var(--green); font-weight: 700; }
+  .cmp-table td.worst { color: var(--red); font-weight: 700; }
+  .cmp-table td.ts-col { background: #f7fbff; }
+  .cmp-table .yr { display: block; font-size: 0.7rem; color: var(--ink-muted); font-weight: 400; }
+  .cmp-legend { display: flex; gap: 13px; flex-wrap: wrap; font-size: var(--text-xs); color: var(--ink-secondary); margin-top: 8px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+
+  .good-card { background: var(--green-bg); border: 1px solid var(--green-border); border-radius: var(--radius-md); padding: var(--sp-3); }
+  .good-card h3 { color: var(--green); }
+
+  .myth { display: grid; grid-template-columns: 38.2fr 61.8fr; gap: var(--sp-3); background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--sp-3); margin-bottom: var(--sp-2); }
+  .myth-claim { font-weight: 600; color: var(--ink); }
+  .myth-label { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 5px; }
+  .myth-label.claim { color: var(--amber); }
+  .myth-label.fact { color: var(--green); }
+  .myth-fact { color: var(--ink-secondary); font-size: 0.93rem; }
+
+  .share-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-3); }
+  .share-card { border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--sp-2); background: #ffffff; display: flex; flex-direction: column; gap: 8px; }
+  .share-card canvas { width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .share-actions { display: flex; gap: 8px; }
+  .btn-solid { flex: 1; border: none; background: var(--blue); color: #ffffff; font-weight: 600; font-size: var(--text-xs); padding: 7px 10px; border-radius: 999px; cursor: pointer; }
+  .btn-outline { flex: 1; border: 1px solid var(--blue); background: #ffffff; color: var(--blue); font-weight: 600; font-size: var(--text-xs); padding: 7px 10px; border-radius: 999px; cursor: pointer; }
+
+  .method-box { margin-top: var(--sp-3); }
+  .method-box summary { cursor: pointer; font-weight: 600; color: var(--blue); }
+  .print-only { display: none; }
+
+  @media (max-width: 900px) {
+    .myth { grid-template-columns: 1fr; }
+    .share-grid { grid-template-columns: repeat(2, 1fr); }
+    .tool-group { width: 100%; justify-content: flex-start; }
+  }
+  @media (max-width: 520px) {
+    .share-grid { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    @page { margin: 14mm; }
+    html { font-size: 11pt !important; }
+    body { background: #ffffff; color: #000000; }
+    .topbar, .text-ctrl-wrap, .listen-btn, .section-tools, .voice-note, .share-actions, .segmented, .copy-btn, .print-btn, .lang-toggle, .tooltip-pop, .no-print { display: none !important; }
+    .print-only { display: block; margin-bottom: 13px; }
+    .container { max-width: 100%; padding: 0; }
+    section { padding: 13px 0; break-inside: auto; border-bottom: 1px solid #cccccc; }
+    .grid-prop, .grid-prop-rev, .grid-2, .grid-3, .grid-4, .share-grid { grid-template-columns: 1fr !important; gap: 13px !important; }
+    .card, .card-muted, .card-blue, .card-amber, .card-red, .card-green, .good-card, .kpi, .verdict-box, .myth { break-inside: avoid; box-shadow: none; }
+    .table-wrap { overflow: visible; }
+    table { font-size: 9pt; }
+    .share-card canvas { max-width: 320px; }
+    a { color: #000000; text-decoration: none; }
+    details { display: block; }
+    details > * { display: block; }
+  }
+
 </style>
 </head>
 <body>
@@ -746,17 +825,30 @@
       <a href="#borrowing">Borrowing</a>
       <a href="#interest">Interest</a>
       <a href="#promises">Promised vs Spent</a>
+      <a href="#compare">Neighbours</a>
+      <a href="#goingwell">Going Well</a>
       <a href="#jobs">Jobs</a>
       <a href="#prices">Prices</a>
       <a href="#waste">Efficiency</a>
       <a href="#scorecard">Scorecard</a>
+      <a href="#myths">Myth vs Fact</a>
       <a href="#mla">Ask Your MLA</a>
+      <a href="#share">Share Cards</a>
       <a href="#sources">Sources</a>
     </nav>
+    <div class="tool-group no-print">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="active" data-no-translate>English</button>
+        <button type="button" data-lang="te" data-no-translate>తెలుగు</button>
+      </div>
+      <button type="button" class="print-btn" id="printBtn">Print / Save as PDF</button>
+    </div>
   </div>
 </header>
 
 <main class="container">
+  <div class="print-only"><h2>Telangana's Money, Explained Like a Household Budget — printed copy</h2></div>
+
 
   <!-- SECTION 1: HEADLINE VERDICT -->
   <section id="verdict" class="hero">
@@ -767,6 +859,10 @@
         <p class="lead">
           Budget books are written in dense accounting jargon. Here is where Telangana earns its money, who it borrows from, how much interest it pays, whether jobs are real, and what it all means for a regular family — backed by official CAG, PRS, MoSPI, and State Budget records.
         </p>
+        <div class="meta-strip">
+          <span><strong>Last updated:</strong> 1 January 2027</span>
+          <span><strong>Next refresh:</strong> after the next Telangana Budget and the next CAG State Finances Audit Report.</span>
+        </div>
         <div class="grid-3" id="heroKpis"></div>
         <div class="src">
           Sources: <a href="https://prsindia.org/budgets/states/telangana-budget-analysis-2026-27" target="_blank" rel="noopener">PRS Budget Analysis 2026–27</a> ·
@@ -990,6 +1086,57 @@
   </section>
 
   <!-- SECTION 6: JOBS — ON PAPER VS REAL -->
+  
+  <!-- NEIGHBOUR COMPARISON -->
+  <section id="compare">
+    <div class="section-head">
+      <p class="eyebrow">Neighbour Comparison</p>
+      <h2>Telangana vs Andhra Pradesh, Karnataka, Tamil Nadu and the all-states average</h2>
+      <p class="lead">Same kind of number, same kind of year, side by side. Green marks the better value in a row and red the weaker one; the average column is not coloured. Where a comparable figure was not available, the cell says n/a.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th>Indicator</th>
+            <th class="right">Telangana</th>
+            <th class="right">Andhra Pradesh</th>
+            <th class="right">Karnataka</th>
+            <th class="right">Tamil Nadu</th>
+            <th class="right">All-states / India</th>
+          </tr>
+        </thead>
+        <tbody id="compareBody"></tbody>
+      </table>
+    </div>
+    <div class="cmp-legend">
+      <span><span class="dot" style="background:var(--green)"></span>Better</span>
+      <span><span class="dot" style="background:var(--red)"></span>Weaker</span>
+    </div>
+    <p style="font-size:0.82rem; color:var(--ink-secondary); margin:13px 0 0 0;">Notes: Debt, interest and fiscal deficit are budget estimates on the states' own books and exclude off-budget loans; adding Telangana's off-budget loans raises its 2024–25 debt to 34.29% of GSDP (CAG). The all-states figures come from earlier years, so read them as a rough benchmark. Per-capita income is per-capita NSDP at current prices.</p>
+    <div class="src">
+      Sources: <a href="https://prsindia.org/budgets/states/telangana-budget-analysis-2026-27" target="_blank" rel="noopener">PRS Telangana 2026–27</a> ·
+      <a href="https://prsindia.org/budgets/states/andhra-pradesh-budget-analysis-2026-27" target="_blank" rel="noopener">PRS Andhra Pradesh 2026–27</a> ·
+      <a href="https://prsindia.org/budgets/states/karnataka-budget-analysis-2026-27" target="_blank" rel="noopener">PRS Karnataka 2026–27</a> ·
+      <a href="https://prsindia.org/budgets/states/tamil-nadu-budget-analysis-2026-27" target="_blank" rel="noopener">PRS Tamil Nadu 2026–27</a> ·
+      <a href="https://prsindia.org/files/budget/SOSF_2025.pdf" target="_blank" rel="noopener">PRS State of State Finances 2025</a> ·
+      <a href="https://indialabourobservatory.com/data/plfs-2025/states/" target="_blank" rel="noopener">PLFS 2025 (MoSPI)</a> ·
+      <a href="https://indiainflation.com/cpi/state" target="_blank" rel="noopener">MoSPI CPI Nov 2026</a> ·
+      <a href="https://indiaindata.online/per-capita-income-by-state/" target="_blank" rel="noopener">RBI Handbook of Statistics on Indian States (per-capita NSDP 2024–25)</a>
+    </div>
+  </section>
+
+
+  <!-- WHAT'S GOING WELL -->
+  <section id="goingwell">
+    <div class="section-head">
+      <p class="eyebrow">Going Well</p>
+      <h2>What's Going Well</h2>
+      <p class="lead">A balanced picture includes the positives. These are sourced facts, not praise for any government.</p>
+    </div>
+    <div class="grid-3" id="goingWellGrid"></div>
+  </section>
+
   <section id="jobs">
     <div class="section-head">
       <p class="eyebrow">Section 6 · Employment Reality Check</p>
@@ -1137,6 +1284,25 @@
     </div>
 
     <div class="grid-2" id="efficiencyCards"></div>
+  
+    <details class="card-muted method-box" id="methodBox">
+      <summary>How we scored efficiency</summary>
+      <p style="font-size:0.9rem; margin:10px 0;">The 0–100 score is an educational summary of CAG audit findings. It is not an official rating. Each project is scored on three parts, and the parts are added up.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Part</th><th class="right">Points</th><th>What we look at</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Cost discipline</strong></td><td class="right num">35</td><td>How much the final or likely cost grew compared with the original estimate.</td></tr>
+            <tr><td><strong>Time and execution</strong></td><td class="right num">25</td><td>Whether the project was finished on schedule, and how long delays lasted.</td></tr>
+            <tr><td><strong>Value delivered vs input</strong></td><td class="right num">40</td><td>What the project delivered compared with what it promised, including yearly power, subsidy or maintenance costs and CAG's view on viability.</td></tr>
+            <tr><td><strong>Total</strong></td><td class="right num">100</td><td>Higher is better.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.86rem; color:var(--ink-secondary); margin:10px 0 0 0;">Example: Kaleshwaram scored 22/100 because its likely cost rose from ₹81,911 crore to over ₹1.47 lakh crore, and CAG estimated ₹10,647 crore a year in power and maintenance while calling it economically unviable from the start.</p>
+      <p style="font-size:0.86rem; color:var(--ink-secondary); margin:8px 0 0 0;">Limits: CAG reports do not publish a single "promised vs achieved" figure for every project, such as irrigated area promised versus achieved, so the value part uses the audit's own findings on viability, output and running costs. Scores involve judgement and should be read as a guide, not a precise measurement.</p>
+    </details>
+
   </section>
 
   <!-- SECTION 9: PEOPLE, PROCESS, TECHNOLOGY SCORECARD -->
@@ -1153,6 +1319,16 @@
   </section>
 
   <!-- SECTION 10: FIVE QUESTIONS TO ASK YOUR MLA -->
+  
+  <!-- MYTH VS FACT -->
+  <section id="myths">
+    <div class="section-head">
+      <p class="eyebrow">Myth vs Fact</p>
+      <h2>Common claims, checked against the official numbers</h2>
+    </div>
+    <div id="mythList"></div>
+  </section>
+
   <section id="mla">
     <div class="section-head">
       <p class="eyebrow">Section 10 · Citizen Action</p>
@@ -1166,6 +1342,17 @@
   </section>
 
   <!-- SOURCES & DATA GAPS -->
+  
+  <!-- SHARE CARDS -->
+  <section id="share">
+    <div class="section-head">
+      <p class="eyebrow">Share Cards</p>
+      <h2>Share Cards for WhatsApp &amp; Instagram</h2>
+      <p class="lead">Pick a number to make a 1080×1080 image you can download or share. Each card is made in your browser from the figures on this page, so it always matches what you see here.</p>
+    </div>
+    <div class="share-grid" id="shareGrid"></div>
+  </section>
+
   <section id="sources">
     <div class="section-head">
       <p class="eyebrow">Transparency &amp; Verification</p>
@@ -1232,6 +1419,7 @@
 <!-- Tooltip Popover -->
 <div id="glossaryTooltip" class="tooltip-pop" role="tooltip"></div>
 
+<script>window.TE_DICT = {"25":"25","35":"35","40":"40","100":"100","State Money, Explained":"రాష్ట్ర ఆర్థికం, సులభంగా","Telangana (Live)":"తెలంగాణ (ప్రస్తుతం)","More states coming soon…":"మరిన్ని రాష్ట్రాలు త్వరలో…","Verdict":"తీర్పు","₹1 Lakh Family":"₹1 లక్ష కుటుంబం","Borrowing":"అప్పులు","Interest":"వడ్డీ","Promised vs Spent":"వాగ్దానం vs ఖర్చు","Jobs":"ఉద్యోగాలు","Prices":"ధరలు","Efficiency":"సామర్థ్యం","Scorecard":"స్కోర్‌కార్డ్","Ask Your MLA":"మీ ఎమ్మెల్యేను అడగండి","Sources":"మూలాలు","Neighbours":"పొరుగు రాష్ట్రాలు","Going Well":"మంచి అంశాలు","Myth vs Fact":"అపోహ vs వాస్తవం","Share Cards":"షేర్ కార్డులు","Public Finance Dashboard · Official Data Through 2026–27":"ప్రభుత్వ ఆర్థిక డాష్‌బోర్డ్ · 2026–27 వరకు అధికారిక గణాంకాలు","Telangana's Money, Explained Like a Household Budget":"తెలంగాణ డబ్బు — ఇంటి బడ్జెట్ లాగా సులభంగా","Budget books are written in dense accounting jargon. Here is where Telangana earns its money, who it borrows from, how much interest it pays, whether jobs are real, and what it all means for a regular family — backed by official CAG, PRS, MoSPI, and State Budget records.":"బడ్జెట్ పుస్తకాలు క్లిష్టమైన లెక్కల పరిభాషలో ఉంటాయి. తెలంగాణ డబ్బు ఎక్కడి నుంచి వస్తుంది, ఎవరి నుంచి అప్పు తీసుకుంటుంది, ఎంత వడ్డీ కడుతుంది, ఉద్యోగాలు నిజంగా వచ్చాయా, ఇవన్నీ సాధారణ కుటుంబానికి ఏమి అర్థం — ఇవన్నీ CAG, PRS, MoSPI, రాష్ట్ర బడ్జెట్ అధికారిక రికార్డుల ఆధారంగా ఇక్కడ ఉన్నాయి.","Sources:":"మూలాలు:","Source:":"మూలం:","Verdict: Stretched":"తీర్పు: ఒత్తిడిలో ఉంది","Strong economy, but heavy hidden loans tighten the belt":"ఆర్థిక వ్యవస్థ బలంగా ఉంది, కానీ భారీ దాచిన అప్పులు ఒత్తిడి పెంచుతున్నాయి","On paper, limits look met:":"కాగితం మీద పరిమితులు పాటించినట్టు కనిపిస్తుంది:","is budgeted at":"బడ్జెట్‌లో","of":"లో","(right at the":"(సరిగ్గా","cap), and on-budget debt is":"పరిమితి వద్ద), బడ్జెట్‌లోని అప్పు","Hidden loans push it over:":"దాచిన అప్పులు దీన్ని పరిమితి దాటిస్తున్నాయి:","Adding":"కలిపితే","off-budget loans":"బడ్జెట్ వెలుపలి అప్పులు","(₹1.17 lakh cr), CAG found debt hit":"(₹1.17 లక్షల కోట్లు), అప్పు","of GSDP in 2024–25 (above the 32.8% limit). Total state + entity debt reached":"GSDPకి చేరిందని CAG 2024–25లో కనుగొంది (32.8% పరిమితి కంటే ఎక్కువ). రాష్ట్రం + సంస్థల మొత్తం అప్పు","by Dec 2025.":"కి డిసెంబర్ 2025 నాటికి చేరింది.","Thin cushion for shocks:":"ఆకస్మిక ఇబ్బందులను తట్టుకునే అవకాశం తక్కువ:","Actual revenues missed budget targets by":"వాస్తవ ఆదాయం బడ్జెట్ లక్ష్యాల కంటే","for years, while youth unemployment (":"తక్కువగా ఉంది; అదే సమయంలో యువత నిరుద్యోగం (",") and food inflation (":") మరియు ఆహార ద్రవ్యోల్బణం (",") squeeze ordinary families.":") సాధారణ కుటుంబాలను ఇబ్బంది పెడుతున్నాయి.","fiscal deficit":"ద్రవ్య లోటు","revenue income":"రెవెన్యూ ఆదాయం","on-budget public debt":"బడ్జెట్‌లోని ప్రభుత్వ అప్పు","off-budget company loans":"బడ్జెట్ వెలుపలి సంస్థల అప్పులు","Section 2 · The 10-Second Picture":"విభాగం 2 · 10 సెకన్ల చిత్రం","If Telangana Were a Family Earning ₹1,00,000 a Month":"తెలంగాణ నెలకు ₹1,00,000 సంపాదించే కుటుంబం అయితే","We scaled the state's entire":"రాష్ట్రం మొత్తం","down to ₹1,00,000/month so every rupee of spending feels like a real household budget.":"ను నెలకు ₹1,00,000కు కుదించాం, తద్వారా ప్రతి రూపాయి ఖర్చు నిజమైన ఇంటి బడ్జెట్ లాగా అర్థమవుతుంది.","2024–25 Actuals (Real)":"2024–25 వాస్తవాలు (నిజమైనవి)","2026–27 Budget Plan":"2026–27 బడ్జెట్ ప్రణాళిక","Monthly Spending for Every ₹1,00,000 Earned":"సంపాదించిన ప్రతి ₹1,00,000కు నెలవారీ ఖర్చు","Where the ₹1,00,000 Salary Comes From":"₹1,00,000 ఆదాయం ఎక్కడి నుంచి వస్తుంది","Monthly Salary":"నెలవారీ ఆదాయం","New Borrowing Needed":"కొత్తగా తీసుకోవాల్సిన అప్పు","Section 3 · The Debt Picture":"విభాగం 3 · అప్పుల చిత్రం","Who Telangana Borrows From — On the Books and Off the Books":"తెలంగాణ ఎవరి నుంచి అప్పు తీసుకుంటుంది — బడ్జెట్‌లో, బడ్జెట్ వెలుపల","Like a household with both a bank home loan and separate loans taken in a cousin's name that the family still repays, Telangana has":"బ్యాంకు గృహ రుణంతో పాటు, బంధువు పేరు మీద తీసుకున్నా కుటుంబమే తిరిగి చెల్లించే వేరే అప్పులు ఉన్న ఇంటి లాగా, తెలంగాణకు","and":"మరియు","On-Budget Debt by Lender (2025–26 Budget Estimate: ₹5.05 Lakh Cr)":"రుణదాతల వారీగా బడ్జెట్‌లోని అప్పు (2025–26 బడ్జెట్ అంచనా: ₹5.05 లక్షల కోట్లు)","Over four-fifths of Telangana's official borrowing comes from":"తెలంగాణ అధికారిక అప్పులో ఐదింట నాలుగు వంతులకు పైగా వచ్చేది","— state bonds bought by banks, LIC, mutual funds, and pension funds at":"నుంచి — బ్యాంకులు, LIC, మ్యూచువల్ ఫండ్లు, పెన్షన్ ఫండ్లు కొనుగోలు చేసే రాష్ట్ర బాండ్లు, వడ్డీ","interest, repayable up to 2055.":", 2055 వరకు తిరిగి చెల్లించాలి.","The Hidden Layer":"దాచిన పొర","Off-Budget Loans & Guarantees: ₹2.42 Lakh Cr":"బడ్జెట్ వెలుపలి అప్పులు & హామీలు: ₹2.42 లక్షల కోట్లు","State-owned corporations borrowed heavily with government guarantees. Contingent liabilities jumped":"ప్రభుత్వ రంగ సంస్థలు ప్రభుత్వ హామీలతో భారీగా అప్పు తీసుకున్నాయి. షరతులతో కూడిన బాధ్యతలు","from ₹18,265 cr in 2014–15 to":"పెరిగాయి — 2014–15లో ₹18,265 కోట్ల నుంచి","(14% of GSDP) as of Feb 28, 2026.":"(GSDPలో 14%) 28 ఫిబ్రవరి 2026 నాటికి.","1. Serviced from State Budget (OBBs):":"1. రాష్ట్ర బడ్జెట్ నుంచి చెల్లించేవి (OBBలు):","84% is in 3 water/irrigation entities: Kaleshwaram Irrigation Project Corp (KIPCL), TS Water Resources Infra Dev Corp, and Mission Bhagiratha Drinking Water Corp.":"ఇందులో 84% మూడు నీటి/సాగునీటి సంస్థల్లో ఉంది: కాళేశ్వరం ఇరిగేషన్ ప్రాజెక్ట్ కార్పొరేషన్ (KIPCL), టీఎస్ వాటర్ రిసోర్సెస్ ఇన్‌ఫ్రా డెవలప్‌మెంట్ కార్ప్, మిషన్ భగీరథ తాగునీటి కార్ప్.","2. Guaranteed, Serviced by Entities:":"2. హామీ ఇచ్చినవి, సంస్థలే చెల్లించేవి:","92% sits in Civil Supplies Corporation, Power DISCOMs, and TGIIC. If these bodies default, taxpayers must step in.":"ఇందులో 92% పౌర సరఫరాల సంస్థ, విద్యుత్ డిస్కంలు, TGIICలో ఉంది. ఈ సంస్థలు చెల్లించలేకపోతే పన్ను చెల్లింపుదారులే భరించాలి.","How Telangana's Debt Grew Since Formation (2014–15 to 2026–27)":"రాష్ట్రం ఏర్పడినప్పటి నుంచి తెలంగాణ అప్పు ఎలా పెరిగింది (2014–15 నుంచి 2026–27)","Only officially verified benchmark years shown (no interpolated guesses)":"అధికారికంగా ధృవీకరించిన సంవత్సరాలు మాత్రమే చూపించాం (ఊహాజనిత అంచనాలు లేవు)","On-Budget Public Debt (₹ Lakh Cr)":"బడ్జెట్‌లోని ప్రభుత్వ అప్పు (₹ లక్షల కోట్లు)","Including Off-Budget / Entity Debt & Guarantees":"బడ్జెట్ వెలుపలి / సంస్థల అప్పు & హామీలతో కలిపి","Section 4 · The EMI Cost":"విభాగం 4 · EMI ఖర్చు","The Interest Bill: Money Spent Without Buying Anything New":"వడ్డీ భారం: కొత్తగా ఏమీ కొనకుండా ఖర్చయ్యే డబ్బు","Interest is like paying only the monthly EMI interest on a credit card — it buys zero new schools, zero new hospital beds, and does not reduce the loan principal by a single rupee.":"వడ్డీ అంటే క్రెడిట్ కార్డు మీద నెలవారీ వడ్డీ మాత్రమే కట్టినట్టు — దీనితో ఒక్క కొత్త పాఠశాల, ఒక్క కొత్త ఆసుపత్రి పడక రాదు, అప్పు అసలు ఒక్క రూపాయి కూడా తగ్గదు.","Interest Paid Each Year (On-Budget vs Off-Budget)":"ప్రతి సంవత్సరం చెల్లించిన వడ్డీ (బడ్జెట్‌లో vs బడ్జెట్ వెలుపల)","Why did budgeted interest drop in 2025–26 & 2026–27?":"2025–26 & 2026–27లో బడ్జెట్ వడ్డీ ఎందుకు తగ్గింది?","Per the 2026–27 Budget Speech (PRS), the state restructured high-cost loans to lower interest rates and stretch repayment over more years. However, CESS notes that in 2024–25, adding principal + off-budget SPV debt servicing pushed total debt servicing to":"2026–27 బడ్జెట్ ప్రసంగం (PRS) ప్రకారం, రాష్ట్రం అధిక వడ్డీ అప్పులను తక్కువ వడ్డీకి, ఎక్కువ సంవత్సరాల చెల్లింపు వ్యవధికి పునర్వ్యవస్థీకరించింది. అయితే 2024–25లో అసలు + బడ్జెట్ వెలుపలి SPV అప్పుల చెల్లింపులు కలిపితే మొత్తం అప్పు చెల్లింపు","— more than ₹1 in every ₹4 received.":"కి చేరిందని CESS పేర్కొంది — వచ్చిన ప్రతి ₹4లో ₹1 కంటే ఎక్కువ.","What Else Could ₹27,803 Cr Pay For?":"₹27,803 కోట్లతో ఇంకేమి చేయవచ్చు?","2024–25 On-Budget Interest Alone Could Have Paid For:":"2024–25 బడ్జెట్‌లోని వడ్డీ ఒక్కటే దీనికి సరిపోయేది:","That works out to":"ఇది","in Telangana every year just for on-budget interest (population 3.87 crore, 2026 projection).":"— బడ్జెట్‌లోని వడ్డీ కోసమే తెలంగాణలో ప్రతి ఒక్కరికీ ప్రతి సంవత్సరం (జనాభా 3.87 కోట్లు, 2026 అంచనా).","On-Budget Interest (₹ cr)":"బడ్జెట్‌లోని వడ్డీ (₹ కోట్లు)","Est. Off-Budget SPV Interest (CESS)":"అంచనా బడ్జెట్ వెలుపలి SPV వడ్డీ (CESS)","Section 5 · Budget Credibility":"విభాగం 5 · బడ్జెట్ విశ్వసనీయత","Promised vs Actually Spent":"వాగ్దానం చేసింది vs నిజంగా ఖర్చు చేసింది","A big budget announcement means little if the money never arrives. Between 2015–16 and 2023–24, Telangana's actual revenue fell":"డబ్బు రాకపోతే పెద్ద బడ్జెట్ ప్రకటనకు అర్థం ఉండదు. 2015–16 నుంచి 2023–24 మధ్య తెలంగాణ వాస్తవ ఆదాయం బడ్జెట్ వాగ్దానాల కంటే సగటున","short of budget promises on average — and":"తక్కువగా ఉంది — 2024–25లో","short in 2024–25.":"తక్కువగా ఉంది.","Sector / Budget Head":"రంగం / బడ్జెట్ అంశం","2024–25 Actual":"2024–25 వాస్తవం","2025–26 Promised (BE)":"2025–26 వాగ్దానం (BE)","2025–26 Revised (RE)":"2025–26 సవరించినది (RE)","Gap (BE → RE)":"తేడా (BE → RE)","Why Spending Gets Cut Mid-Year":"సంవత్సరం మధ్యలో ఖర్చు ఎందుకు తగ్గిస్తారు","In 2024–25, every major revenue stream except central tax share missed its budget estimate:":"2024–25లో కేంద్ర పన్నుల వాటా తప్ప ప్రతి ప్రధాన ఆదాయ వనరు బడ్జెట్ అంచనా కంటే తక్కువగా వచ్చింది:","How Telangana Compares With Other States (2026–27 BE)":"ఇతర రాష్ట్రాలతో తెలంగాణ పోలిక (2026–27 BE)","Share of total budget spent on basics vs the 31-state average (2025–26 BE):":"మొత్తం బడ్జెట్‌లో ప్రాథమిక అవసరాలకు ఖర్చు వాటా vs 31 రాష్ట్రాల సగటు (2025–26 BE):","Section 6 · Employment Reality Check":"విభాగం 6 · ఉద్యోగాల వాస్తవ పరిశీలన","Jobs: What Is Claimed vs What Surveys Measure":"ఉద్యోగాలు: చెప్పేది vs సర్వేలు కొలిచేది","Press releases count investment MoUs and exam notifications. Independent national surveys (":"పత్రికా ప్రకటనలు పెట్టుబడి MoUలను, పరీక్ష నోటిఫికేషన్లను లెక్కిస్తాయి. స్వతంత్ర జాతీయ సర్వేలు (",") and provident-fund payroll records (":") మరియు భవిష్య నిధి జీతాల రికార్డులు (",") measure whether people actually have steady jobs.":") ప్రజలకు నిజంగా స్థిరమైన ఉద్యోగాలు ఉన్నాయా అని కొలుస్తాయి.","Youth Unemployment (Age 15–29) Keeps Climbing":"యువత నిరుద్యోగం (15–29 ఏళ్లు) పెరుగుతూనే ఉంది","looking for work cannot find a job — and nearly":"పని కోసం చూస్తున్న వారికి ఉద్యోగం దొరకడం లేదు — దాదాపు","are unemployed.":"నిరుద్యోగులు.","1 in 5 young adults in urban Telangana":"పట్టణ తెలంగాణలో ప్రతి 5 మంది యువతలో ఒకరు","1 in 4 urban young women (23.6%)":"పట్టణ యువతుల్లో ప్రతి 4 మందిలో ఒకరు (23.6%)","What kind of jobs exist? (PLFS 2025):":"ఎలాంటి ఉద్యోగాలు ఉన్నాయి? (PLFS 2025):","of workers are self-employed (62.3% in rural areas), and only":"మంది కార్మికులు స్వయం ఉపాధిలో ఉన్నారు (గ్రామీణ ప్రాంతాల్లో 62.3%), కేవలం","hold regular salaried jobs (12.4% rural, 53.3% urban).":"మందికి మాత్రమే క్రమమైన జీతపు ఉద్యోగాలు ఉన్నాయి (గ్రామీణ 12.4%, పట్టణ 53.3%).","Claims vs Measurable Evidence":"ప్రకటనలు vs కొలవగల ఆధారాలు","Govt Recruitment":"ప్రభుత్వ నియామకాలు","State reported":"రాష్ట్రం నివేదించిన ప్రకారం","direct recruitment posts completed since Dec 2023 (including earlier notifications) + 16 new notifications for":"ప్రత్యక్ష నియామక పోస్టుల భర్తీ డిసెంబర్ 2023 నుంచి పూర్తయింది (మునుపటి నోటిఫికేషన్లతో సహా) + 16 కొత్త నోటిఫికేషన్లు","posts (":"పోస్టులకు (","filled by Mar 2026).":"మార్చి 2026 నాటికి భర్తీ).","Formal Private Payroll":"ప్రైవేట్ రంగ అధికారిక ఉద్యోగాలు","Telangana is among the top 8 states adding":"భారతదేశ నెలవారీ నికర EPFO అధికారిక ఉద్యోగాల్లో","of India's net monthly EPFO formal payroll (e.g., June 2025 India record of 21.89 lakh net additions).":"కంటే ఎక్కువ జోడించే టాప్ 8 రాష్ట్రాల్లో తెలంగాణ ఒకటి (ఉదా., జూన్ 2025లో భారతదేశంలో 21.89 లక్షల నికర జోడింపుల రికార్డు).","Caveat: EPFO tracks PF accounts, including job switchers.":"గమనిక: EPFO, PF ఖాతాలను లెక్కిస్తుంది, ఉద్యోగం మారిన వారితో సహా.","Investments (Data Gap)":"పెట్టుబడులు (డేటా లోపం)","TG-iPASS approved industrial investments fell from":"TG-iPASS ఆమోదించిన పారిశ్రామిక పెట్టుబడులు","(2023–24) to":"(2023–24) నుంచి","(2024–25). Summit MoU realisation is politically disputed;":"(2024–25)కి తగ్గాయి. సదస్సు MoUలు ఎంతవరకు అమలయ్యాయనేది రాజకీయంగా వివాదాస్పదం;","no independent public audit":"స్వతంత్ర బహిరంగ ఆడిట్ ఏదీ","tracks MoUs to grounded factories.":"MoUలు నిజంగా కర్మాగారాలుగా మారాయో లేదో గమనించడం లేదు.","How to Check Job Claims Yourself":"ఉద్యోగ ప్రకటనలను మీరే ఎలా తనిఖీ చేయాలి","Check PLFS on mospi.gov.in:":"mospi.gov.inలో PLFS చూడండి:","Look at":"చూడండి","Youth Unemployment (15–29)":"యువత నిరుద్యోగం (15–29)","Regular Salaried Share":"క్రమమైన జీతపు ఉద్యోగాల వాటా",", not just headline job counts.":"— కేవలం ప్రకటించిన ఉద్యోగాల సంఖ్య మాత్రమే కాదు.","Check EPFO Monthly Payroll PDFs:":"EPFO నెలవారీ జీతాల PDFలు చూడండి:","Compare":"పోల్చండి","new first-time subscribers":"కొత్తగా మొదటిసారి చేరిన సభ్యులు","vs re-entrants in Telangana.":"vs తెలంగాణలో తిరిగి చేరిన వారు.","Check TGPSC Appointment Orders:":"TGPSC నియామక ఉత్తర్వులు చూడండి:","Count joined candidates, not just exam notifications.":"పరీక్ష నోటిఫికేషన్లు కాదు, చేరిన అభ్యర్థులను లెక్కించండి.","Ask for Grounded Investment:":"నిజంగా వచ్చిన పెట్టుబడి గురించి అడగండి:","An MoU is a letter of intent — ask for land allotted, power connection, and commercial production date.":"MoU అనేది ఉద్దేశాన్ని తెలిపే లేఖ మాత్రమే — కేటాయించిన భూమి, విద్యుత్ కనెక్షన్, వాణిజ్య ఉత్పత్తి ప్రారంభ తేదీ అడగండి.","All-India 2023–24 avg: 10.2%":"అఖిల భారత 2023–24 సగటు: 10.2%","Section 7 · Kitchen-Table Impact":"విభాగం 7 · వంటింటి మీద ప్రభావం","Prices You Feel: Telangana Inflation vs India":"మీరు అనుభవించే ధరలు: తెలంగాణ ద్రవ్యోల్బణం vs భారతదేశం","In November 2026, Telangana's retail inflation (":"నవంబర్ 2026లో తెలంగాణ చిల్లర ద్రవ్యోల్బణం (",") stood at":")","— higher than India's":"— భారతదేశ","and ranking":"కంటే ఎక్కువ, 36 రాష్ట్రాలు & కేంద్రపాలిత ప్రాంతాల్లో","7th highest":"7వ అత్యధికం","among 36 states & UTs. Across Jan–Nov 2026, Telangana averaged":". జనవరి–నవంబర్ 2026లో తెలంగాణ సగటు","vs India's":"vs భారతదేశ","2026 Month-by-Month Inflation: Telangana vs All-India":"2026 నెలవారీ ద్రవ్యోల్బణం: తెలంగాణ vs అఖిల భారత","MoSPI CPI (Base 2024=100, Jan–Nov 2026). Dashed red line marks RBI's 6% upper tolerance limit.":"MoSPI CPI (ఆధార సంవత్సరం 2024=100, జనవరి–నవంబర్ 2026). ఎరుపు చుక్కల గీత RBI 6% గరిష్ఠ పరిమితిని సూచిస్తుంది.","Rural Telangana (Nov 2026)":"గ్రామీణ తెలంగాణ (నవం 2026)","Above RBI's 6% cap":"RBI 6% పరిమితి కంటే ఎక్కువ","Urban Telangana (Nov 2026)":"పట్టణ తెలంగాణ (నవం 2026)","Slightly above 6% cap":"6% పరిమితి కంటే కొద్దిగా ఎక్కువ","Food & Beverages (Nov 2026)":"ఆహారం & పానీయాలు (నవం 2026)","vs 8.64% All-India":"vs అఖిల భారత 8.64%","Interactive Calculator":"ఇంటరాక్టివ్ లెక్కింపు","What Happened to Your Monthly Grocery Bill?":"మీ నెలవారీ కిరాణా ఖర్చుకు ఏమైంది?","Your monthly kitchen budget a year ago:":"ఒక సంవత్సరం క్రితం మీ నెలవారీ వంటింటి ఖర్చు:","Today (at 10.05% food CPI)":"ఈ రోజు (10.05% ఆహార CPI వద్ద)","3-Year Drift (at 6.12% avg)":"3 సంవత్సరాల పెరుగుదల (6.12% సగటు వద్ద)","Note: MoSPI introduced a new 2024=100 CPI basket in Jan 2026; 3-year drift illustrates compounding at Telangana's 2026 average rate (6.12%).":"గమనిక: MoSPI జనవరి 2026లో కొత్త 2024=100 CPI బుట్టను ప్రవేశపెట్టింది; 3 సంవత్సరాల పెరుగుదల తెలంగాణ 2026 సగటు రేటు (6.12%) వద్ద చక్రవడ్డీ లాగా ఎలా పెరుగుతుందో చూపిస్తుంది.","Fastest-Rising Categories (Nov 2026 YoY)":"అత్యంత వేగంగా పెరిగిన వర్గాలు (నవం 2026, ఏడాది వారీ)","TS":"తెలంగాణ","India":"భారత్","--- RBI 6% cap":"--- RBI 6% పరిమితి","Section 8 · Energy In vs Value Out":"విభాగం 8 · పెట్టిన శక్తి vs వచ్చిన విలువ","Where Time, Effort, Money & Energy Were Wasted":"సమయం, శ్రమ, డబ్బు & శక్తి ఎక్కడ వృథా అయ్యాయి","When a machine takes more energy in than the useful work it gives out, its efficiency is low. Public projects work the same way. Below are major CAG-audited projects scored transparently on":"ఒక యంత్రం లోపలికి తీసుకున్న శక్తి కంటే బయటకు ఇచ్చే ఉపయోగకరమైన పని తక్కువైతే దాని సామర్థ్యం తక్కువ. ప్రభుత్వ ప్రాజెక్టులూ అంతే. కింద CAG ఆడిట్ చేసిన ప్రధాన ప్రాజెక్టులను పారదర్శకంగా స్కోర్ చేశాం:","Energy & Money In vs Value Out":"పెట్టిన శక్తి & డబ్బు vs వచ్చిన విలువ","How the Efficiency Score (0–100) is calculated:":"సామర్థ్య స్కోరు (0–100) ఎలా లెక్కిస్తారు:","An illustrative composite based strictly on official audit findings —":"అధికారిక ఆడిట్ ఫలితాల ఆధారంగా మాత్రమే రూపొందించిన ఉదాహరణ సమ్మిళిత స్కోరు —","Cost Discipline":"ఖర్చు క్రమశిక్షణ","(35 pts: original vs revised cost),":"(35 పాయింట్లు: అసలు vs సవరించిన ఖర్చు),","Time & Execution":"సమయం & అమలు","(25 pts: schedule adherence & completion), and":"(25 పాయింట్లు: గడువు పాటింపు & పూర్తి), మరియు","Delivered Value vs Energy/Operating Input":"అందించిన విలువ vs శక్తి/నిర్వహణ ఖర్చు","(40 pts: CAG viability, power/subsidy drain, and actual output).":"(40 పాయింట్లు: CAG ఆర్థిక సాధ్యత, విద్యుత్/సబ్సిడీ భారం, వాస్తవ ఫలితం).","Money In:":"పెట్టిన డబ్బు:","Energy / Time In:":"పెట్టిన శక్తి / సమయం:","Value Out:":"వచ్చిన విలువ:","Section 9 · Governance Lens":"విభాగం 9 · పాలన కోణం","People, Process & Technology Scorecard":"ప్రజలు, ప్రక్రియ & సాంకేతికత స్కోర్‌కార్డ్","Money is only half the story. How well does the state manage its":"డబ్బు కథలో సగం మాత్రమే. రాష్ట్రం తన","Processes":"ప్రక్రియలను","Technology":"సాంకేతికతను","? Each grade is tied directly to public evidence.":"ఎంత బాగా నిర్వహిస్తోంది? ప్రతి గ్రేడ్ బహిరంగ ఆధారాలతో నేరుగా ముడిపడి ఉంది.","Evidence:":"ఆధారం:","Section 10 · Citizen Action":"విభాగం 10 · పౌరుల చర్య","Five Simple Questions to Ask Your MLA":"మీ ఎమ్మెల్యేను అడగాల్సిన ఐదు సులభమైన ప్రశ్నలు","Democracy works best when citizens ask specific, data-backed questions. Click":"పౌరులు నిర్దిష్టమైన, గణాంకాల ఆధారిత ప్రశ్నలు అడిగినప్పుడు ప్రజాస్వామ్యం బాగా పనిచేస్తుంది. ఏదైనా ప్రశ్నను టౌన్ హాల్‌లో, WhatsAppలో లేదా సమూహంలో పంచుకోవడానికి","Copy":"కాపీ","Copied":"కాపీ అయింది","on any question to share it at a town hall, on WhatsApp, or in a community group.":"నొక్కండి.","Transparency & Verification":"పారదర్శకత & ధృవీకరణ","Official Sources, Data Gaps & Caveats":"అధికారిక మూలాలు, డేటా లోపాలు & గమనికలు","Every number on this page comes from a public government document, statutory audit, or verified national survey. Where official data is missing or disputed, we state it plainly instead of guessing.":"ఈ పేజీలోని ప్రతి సంఖ్య బహిరంగ ప్రభుత్వ పత్రం, చట్టబద్ధ ఆడిట్ లేదా ధృవీకరించిన జాతీయ సర్వే నుంచి తీసుకున్నది. అధికారిక డేటా లేని లేదా వివాదాస్పదమైన చోట ఊహించకుండా స్పష్టంగా చెబుతాం.","Primary Sources Used":"ఉపయోగించిన ప్రధాన మూలాలు","Known Data Gaps & Caveats":"తెలిసిన డేటా లోపాలు & గమనికలు","Budget Estimates (BE) vs Actuals:":"బడ్జెట్ అంచనాలు (BE) vs వాస్తవాలు:","2026–27 figures are projections. Because Telangana has historically missed revenue estimates by 21%–24%, we default the Household Budget to":"2026–27 గణాంకాలు అంచనాలు. తెలంగాణ చారిత్రకంగా ఆదాయ అంచనాల కంటే 21%–24% తక్కువ సాధించినందున, ఇంటి బడ్జెట్‌ను","2024–25 Actuals":"2024–25 వాస్తవాలు","and let you toggle to 2026–27 BE.":"తో మొదలుపెట్టి, 2026–27 BEకి మార్చుకునే అవకాశం ఇచ్చాం.","On-Budget vs Total Debt:":"బడ్జెట్‌లోని అప్పు vs మొత్తం అప్పు:","Different reports cite ₹4.59L cr, ₹5.62L cr, or ₹8.00L cr depending on whether off-budget SPV loans and entity guarantees are included. We show all three layers separately.":"బడ్జెట్ వెలుపలి SPV అప్పులు, సంస్థల హామీలు కలిపారా లేదా అనేదాన్ని బట్టి వేర్వేరు నివేదికలు ₹4.59 లక్షల కోట్లు, ₹5.62 లక్షల కోట్లు లేదా ₹8.00 లక్షల కోట్లు అని చెబుతాయి. మూడు పొరలనూ విడివిడిగా చూపించాం.","MoU-to-Factory Conversion:":"MoUలు కర్మాగారాలుగా మారడం:","No unified, independently audited state registry publishes how much of announced summit MoUs actually resulted in grounded factories and permanent jobs.":"ప్రకటించిన సదస్సు MoUల్లో ఎంత నిజంగా కర్మాగారాలుగా, శాశ్వత ఉద్యోగాలుగా మారిందో చెప్పే ఏకీకృత, స్వతంత్రంగా ఆడిట్ చేసిన రాష్ట్ర రిజిస్ట్రీ లేదు.","CPI Series Change:":"CPI శ్రేణి మార్పు:","MoSPI shifted the Consumer Price Index base year from 2012 to 2024=100 in January 2026, so 2026 rates cannot be directly chained to 2025 rates.":"MoSPI జనవరి 2026లో వినియోగదారుల ధరల సూచీ ఆధార సంవత్సరాన్ని 2012 నుంచి 2024=100కు మార్చింది, కాబట్టి 2026 రేట్లను 2025 రేట్లతో నేరుగా పోల్చలేం.","Efficiency Scores:":"సామర్థ్య స్కోర్లు:","Project efficiency scores (0–100) are an educational synthesis of CAG audit metrics, not an official government rating.":"ప్రాజెక్టు సామర్థ్య స్కోర్లు (0–100) CAG ఆడిట్ కొలమానాల విద్యాపరమైన సంకలనం, అధికారిక ప్రభుత్వ రేటింగ్ కాదు.","Built by PNCDNC AI Team":"రూపొందించినది PNCDNC AI Team","· Neutral, citizen-first public finance education.":"· నిష్పాక్షిక, పౌరుల కోసమే ప్రభుత్వ ఆర్థిక అవగాహన.","Data verified as of Jan 2027 · Offline-ready single-file dashboard · Designed for all Indian states":"డేటా జనవరి 2027 నాటికి ధృవీకరించబడింది · ఆఫ్‌లైన్‌లో పనిచేసే ఒకే ఫైల్ డాష్‌బోర్డ్ · అన్ని భారతీయ రాష్ట్రాల కోసం రూపొందించబడింది","Text Size":"అక్షర పరిమాణం","Reset":"రీసెట్","GSDP (Gross State Domestic Product)":"GSDP (స్థూల రాష్ట్ర దేశీయోత్పత్తి)","The total value of all goods and services produced inside Telangana in one year — like the combined income of the entire state economy (₹19.62 lakh crore projected for 2026–27).":"ఒక సంవత్సరంలో తెలంగాణలో ఉత్పత్తి అయిన అన్ని వస్తువులు, సేవల మొత్తం విలువ — రాష్ట్ర ఆర్థిక వ్యవస్థ మొత్తం ఆదాయం లాంటిది (2026–27కు ₹19.62 లక్షల కోట్ల అంచనా).","Fiscal Deficit":"ద్రవ్య లోటు","How much extra money the government had to borrow in a year because its total spending was higher than its total income (excluding loans).":"ప్రభుత్వ మొత్తం ఖర్చు మొత్తం ఆదాయం (అప్పులు మినహా) కంటే ఎక్కువ కావడంతో ఒక సంవత్సరంలో అదనంగా తీసుకోవాల్సి వచ్చిన అప్పు.","FRBM Act Limits":"FRBM చట్ట పరిమితులు","India's Fiscal Responsibility and Budget Management law sets a safety cap so states do not over-borrow: typically 3% of GSDP for annual fiscal deficit and ~32.5%–32.8% for total debt.":"భారతదేశ ఆర్థిక బాధ్యత, బడ్జెట్ నిర్వహణ చట్టం రాష్ట్రాలు అధికంగా అప్పు చేయకుండా భద్రతా పరిమితి పెడుతుంది: సాధారణంగా వార్షిక ద్రవ్య లోటుకు GSDPలో 3%, మొత్తం అప్పుకు ~32.5%–32.8%.","Off-Budget Borrowings (OBBs)":"బడ్జెట్ వెలుపలి అప్పులు (OBBలు)","Loans taken by state-owned companies (like irrigation or water corporations) instead of directly by the government, even though the state budget pays back the EMIs.":"ప్రభుత్వం నేరుగా కాకుండా ప్రభుత్వ రంగ సంస్థలు (సాగునీరు లేదా నీటి సంస్థలు వంటివి) తీసుకునే అప్పులు, అయినా వాటి EMIలను రాష్ట్ర బడ్జెట్ చెల్లిస్తుంది.","Revenue Receipts":"రెవెన్యూ ఆదాయాలు","The state's regular recurring income — mainly GST, VAT on fuel, excise, stamp duty, and its share of central taxes and grants. It does not include borrowed money.":"రాష్ట్రానికి క్రమం తప్పకుండా వచ్చే ఆదాయం — ప్రధానంగా GST, ఇంధనంపై VAT, ఎక్సైజ్, స్టాంపు డ్యూటీ, కేంద్ర పన్నుల వాటా, గ్రాంట్లు. ఇందులో అప్పు తీసుకున్న డబ్బు ఉండదు.","Open Market Loans (SDLs)":"ఓపెన్ మార్కెట్ రుణాలు (SDLలు)","State Development Loans — bonds issued by the Telangana government through the RBI and bought by banks, insurance companies, and pension funds.":"రాష్ట్ర అభివృద్ధి రుణాలు — తెలంగాణ ప్రభుత్వం RBI ద్వారా జారీ చేసి, బ్యాంకులు, బీమా కంపెనీలు, పెన్షన్ ఫండ్లు కొనుగోలు చేసే బాండ్లు.","PLFS (Periodic Labour Force Survey)":"PLFS (ఆవర్తన శ్రామిక శక్తి సర్వే)","India's official household employment survey run by the Ministry of Statistics (MoSPI), measuring who is working, who is looking for work, and what kind of jobs they hold.":"గణాంక మంత్రిత్వ శాఖ (MoSPI) నిర్వహించే భారతదేశ అధికారిక గృహ ఉపాధి సర్వే; ఎవరు పనిచేస్తున్నారు, ఎవరు పని కోసం చూస్తున్నారు, ఎలాంటి ఉద్యోగాల్లో ఉన్నారు అనేది కొలుస్తుంది.","EPFO Payroll Data":"EPFO జీతాల డేటా","Monthly count of formal-sector workers enrolled in the Employees' Provident Fund. Useful for tracking formal private jobs, though it excludes informal and farm workers.":"ఉద్యోగుల భవిష్య నిధిలో చేరిన అధికారిక రంగ కార్మికుల నెలవారీ లెక్క. ప్రైవేట్ అధికారిక ఉద్యోగాలను గమనించడానికి ఉపయోగపడుతుంది, కానీ అసంఘటిత, వ్యవసాయ కార్మికులు ఇందులో ఉండరు.","CPI (Consumer Price Index)":"CPI (వినియోగదారుల ధరల సూచీ)","The official retail inflation rate measured by MoSPI by tracking monthly prices of 347 everyday items across rural and urban markets in Telangana.":"తెలంగాణలోని గ్రామీణ, పట్టణ మార్కెట్లలో 347 నిత్యావసర వస్తువుల నెలవారీ ధరలను గమనించి MoSPI కొలిచే అధికారిక చిల్లర ద్రవ్యోల్బణ రేటు.","AT&C Losses (Power)":"AT&C నష్టాలు (విద్యుత్)","Aggregate Technical and Commercial losses — the share of electricity that is lost in wires, stolen, or never billed/collected by power utilities.":"సాంకేతిక, వాణిజ్య నష్టాల మొత్తం — తీగల్లో వృథా అయిన, దొంగిలించబడిన, లేదా విద్యుత్ సంస్థలు బిల్లు వేయని/వసూలు చేయని విద్యుత్ వాటా.","DPR (Detailed Project Report)":"DPR (వివరణాత్మక ప్రాజెక్టు నివేదిక)","The master engineering and cost blueprint prepared before a major public project is approved and funded.":"ఒక పెద్ద ప్రభుత్వ ప్రాజెక్టును ఆమోదించి నిధులు ఇచ్చే ముందు తయారు చేసే ప్రధాన ఇంజినీరింగ్, ఖర్చు ప్రణాళిక.","Total Debt (State + Entities)":"మొత్తం అప్పు (రాష్ట్రం + సంస్థలు)","₹8.00 Lakh Cr":"₹8.00 లక్షల కోట్లు","As of Dec 2025 · ₹2.07 lakh per person":"డిసెంబర్ 2025 నాటికి · ఒక్కొక్కరికి ₹2.07 లక్షలు","2026–27 Fiscal Deficit (BE)":"2026–27 ద్రవ్య లోటు (BE)","3.0% of GSDP":"GSDPలో 3.0%","₹58,459 cr · At FRBM cap (3.2% in 2025–26 RE)":"₹58,459 కోట్లు · FRBM పరిమితి వద్ద (2025–26 REలో 3.2%)","Per Capita Income (2025–26)":"తలసరి ఆదాయం (2025–26)","₹4.19 Lakh":"₹4.19 లక్షలు","Nearly 2× India's ₹2.20 lakh average":"భారతదేశ సగటు ₹2.20 లక్షలకు దాదాపు 2 రెట్లు","2024–25 Actuals (Audited Reality)":"2024–25 వాస్తవాలు (ఆడిట్ చేసిన నిజం)","The family spent ₹1,30,063 on a ₹1,00,000 salary":"₹1,00,000 ఆదాయంపై కుటుంబం ₹1,30,063 ఖర్చు చేసింది","In 2024–25, fixed commitments (salaries ₹27,880 + interest ₹16,569 + pensions ₹10,101) ate ₹54,550 — more than half the salary before paying for welfare, hospitals, or roads. To cover the gap, the family borrowed ₹29,154 net every month (plus ₹909 from non-debt capital receipts). Off-budget SPV interest isn't even inside this ₹16,569 figure.":"2024–25లో స్థిర బాధ్యతలు (జీతాలు ₹27,880 + వడ్డీ ₹16,569 + పెన్షన్లు ₹10,101) ₹54,550 తీసుకున్నాయి — సంక్షేమం, ఆసుపత్రులు లేదా రోడ్ల కోసం ఖర్చు చేయకముందే ఆదాయంలో సగానికి పైగా. ఈ లోటును భర్తీ చేయడానికి కుటుంబం ప్రతి నెలా నికరంగా ₹29,154 అప్పు చేసింది (అప్పు కాని మూలధన రాబడుల నుంచి ₹909 అదనంగా). బడ్జెట్ వెలుపలి SPV వడ్డీ ఈ ₹16,569లో లేదు.","Welfare, Subsidies & Running Schemes":"సంక్షేమం, సబ్సిడీలు & నడుస్తున్న పథకాలు","Rythu Bharosa, power subsidies, Cheyutha, education & health operations":"రైతు భరోసా, విద్యుత్ సబ్సిడీలు, చేయూత, విద్య & ఆరోగ్య నిర్వహణ","Government Staff Salaries":"ప్రభుత్వ ఉద్యోగుల జీతాలు","Fixed monthly payroll commitment (27.9% of income)":"స్థిర నెలవారీ జీతాల బాధ్యత (ఆదాయంలో 27.9%)","Building Assets (Capital Outlay)":"ఆస్తుల నిర్మాణం (మూలధన వ్యయం)","Roads, irrigation, buildings — funded largely by borrowing":"రోడ్లు, సాగునీరు, భవనాలు — ఎక్కువగా అప్పులతో నిర్మించినవి","Interest on Past Loans (On-Budget)":"పాత అప్పులపై వడ్డీ (బడ్జెట్‌లో)","16.6% of income — excludes ~₹11,592 cr off-budget SPV interest":"ఆదాయంలో 16.6% — ~₹11,592 కోట్ల బడ్జెట్ వెలుపలి SPV వడ్డీ మినహా","Pensions for Retired Staff":"పదవీ విరమణ చేసిన ఉద్యోగుల పెన్షన్లు","Fixed monthly pension commitment (10.1% of income)":"స్థిర నెలవారీ పెన్షన్ బాధ్యత (ఆదాయంలో 10.1%)","Loans Given by State & Settlements":"రాష్ట్రం ఇచ్చిన రుణాలు & సర్దుబాట్లు","Advances to state bodies & inter-state settlements":"రాష్ట్ర సంస్థలకు అడ్వాన్సులు & రాష్ట్రాల మధ్య సర్దుబాట్లు","State's Own Taxes (GST, Fuel VAT, Excise, Stamps)":"రాష్ట్ర సొంత పన్నులు (GST, ఇంధన VAT, ఎక్సైజ్, స్టాంపులు)","Share in Central Taxes":"కేంద్ర పన్నుల్లో వాటా","State's Own Non-Tax (Mines, Land, Fees)":"రాష్ట్ర సొంత పన్నేతర ఆదాయం (గనులు, భూమి, ఫీజులు)","Grants from Central Govt":"కేంద్ర ప్రభుత్వ గ్రాంట్లు","2026–27 Budget Plan (Estimates)":"2026–27 బడ్జెట్ ప్రణాళిక (అంచనాలు)","Plan: Spend ₹1,24,846 on a projected ₹1,00,000 salary":"ప్రణాళిక: అంచనా ₹1,00,000 ఆదాయంపై ₹1,24,846 ఖర్చు","For 2026–27, the budget expects revenue to jump 18% to ₹2,41,264 cr and interest to drop to ₹8,830 per lakh via debt restructuring. Six Guarantees alone take ₹21,020 per lakh (₹50,713 cr). Watch out: actual revenues have historically fallen 21%–24% below budget plans.":"2026–27లో ఆదాయం 18% పెరిగి ₹2,41,264 కోట్లకు చేరుతుందని, అప్పుల పునర్వ్యవస్థీకరణతో వడ్డీ లక్షకు ₹8,830కి తగ్గుతుందని బడ్జెట్ అంచనా వేస్తోంది. ఆరు గ్యారెంటీలే లక్షకు ₹21,020 (₹50,713 కోట్లు) తీసుకుంటాయి. గమనించండి: వాస్తవ ఆదాయాలు చారిత్రకంగా బడ్జెట్ ప్రణాళికల కంటే 21%–24% తక్కువగా ఉన్నాయి.","Salaries, General Admin & Other Schemes":"జీతాలు, సాధారణ పరిపాలన & ఇతర పథకాలు","Includes staff salaries (exact 2026–27 salary line not broken out in PRS Table 3) & departmental running costs":"ఉద్యోగుల జీతాలు (PRS పట్టిక 3లో 2026–27 జీతాల అంశం విడిగా లేదు) & శాఖల నిర్వహణ ఖర్చులు కలిపి","Six Guarantees (Welfare Flagships)":"ఆరు గ్యారెంటీలు (ప్రధాన సంక్షేమ పథకాలు)","Rythu Bharosa ₹18,000 cr, Cheyutha ₹14,861 cr, Indiramma Houses ₹5,500 cr, Mahalaxmi ₹4,305 cr":"రైతు భరోసా ₹18,000 కోట్లు, చేయూత ₹14,861 కోట్లు, ఇందిరమ్మ ఇళ్లు ₹5,500 కోట్లు, మహాలక్ష్మి ₹4,305 కోట్లు","Up 30% over 2025–26 RE — irrigation, welfare infra, roads":"2025–26 RE కంటే 30% ఎక్కువ — సాగునీరు, సంక్షేమ మౌలిక సదుపాయాలు, రోడ్లు","Interest on Past Loans (Budgeted)":"పాత అప్పులపై వడ్డీ (బడ్జెట్)","8.8% of projected income after loan restructuring":"అప్పుల పునర్వ్యవస్థీకరణ తర్వాత అంచనా ఆదాయంలో 8.8%","Loans Given by State":"రాష్ట్రం ఇచ్చిన రుణాలు","Loans to state corporations and utilities":"రాష్ట్ర సంస్థలు, విద్యుత్ సంస్థలకు రుణాలు","6.1% of projected income":"అంచనా ఆదాయంలో 6.1%","State's Own Taxes (SGST 35%, VAT, Excise, Stamps)":"రాష్ట్ర సొంత పన్నులు (SGST 35%, VAT, ఎక్సైజ్, స్టాంపులు)","State's Own Non-Tax Revenue":"రాష్ట్ర సొంత పన్నేతర ఆదాయం","Grants from Central Govt (Projected +117%)":"కేంద్ర ప్రభుత్వ గ్రాంట్లు (అంచనా +117%)","On-Budget Debt (2026–27 BE)":"బడ్జెట్‌లోని అప్పు (2026–27 BE)","₹5.62 Lakh Cr":"₹5.62 లక్షల కోట్లు","29.0% of GSDP · Within 32.5% FRBM cap":"GSDPలో 29.0% · 32.5% FRBM పరిమితిలోపు","Off-Budget + Guarantees":"బడ్జెట్ వెలుపలి అప్పులు + హామీలు","₹2.42 Lakh Cr":"₹2.42 లక్షల కోట్లు","14% of GSDP (Feb 2026) · Up 1,222% since 2014":"GSDPలో 14% (ఫిబ్రవరి 2026) · 2014 నుంచి 1,222% పెరుగుదల","On-Budget Debt / Person":"ఒక్కొక్కరికి బడ్జెట్‌లోని అప్పు","~₹5.81 lakh for a family of 4":"4 మంది కుటుంబానికి ~₹5.81 లక్షలు","Total Debt / Person (Incl. Entities)":"ఒక్కొక్కరికి మొత్తం అప్పు (సంస్థలతో)","~₹8.28 lakh for a family of 4 (Dec 2025)":"4 మంది కుటుంబానికి ~₹8.28 లక్షలు (డిసెంబర్ 2025)","Open Market Loans (SDLs — Banks, LIC, Funds)":"ఓపెన్ మార్కెట్ రుణాలు (SDLలు — బ్యాంకులు, LIC, ఫండ్లు)","58 loans raised in 2024–25 at 7.07%–7.48% interest":"2024–25లో 7.07%–7.48% వడ్డీతో 58 రుణాలు తీసుకున్నారు","Reserve Funds & Public Account Deposits":"రిజర్వ్ ఫండ్లు & పబ్లిక్ ఖాతా డిపాజిట్లు","Deposits held in trust by the state":"రాష్ట్రం ట్రస్ట్‌గా ఉంచిన డిపాజిట్లు","Loans from Central Government":"కేంద్ర ప్రభుత్వం నుంచి రుణాలు","Includes 50-year interest-free capex loans (₹5,500 cr in 2026–27)":"50 ఏళ్ల వడ్డీ లేని మూలధన రుణాలతో సహా (2026–27లో ₹5,500 కోట్లు)","Special Securities, Provident Fund & Others":"ప్రత్యేక సెక్యూరిటీలు, భవిష్య నిధి & ఇతరాలు","Employee PF and NSSF-type securities":"ఉద్యోగుల PF, NSSF తరహా సెక్యూరిటీలు","NABARD & Autonomous Financial Institutions":"నాబార్డ్ & స్వయంప్రతిపత్తి ఆర్థిక సంస్థలు","Rural infrastructure & institutional loans":"గ్రామీణ మౌలిక సదుపాయాలు & సంస్థాగత రుణాలు","Formation (₹79,880 cr + ₹18,265 cr guarantees)":"రాష్ట్ర ఏర్పాటు (₹79,880 కోట్లు + ₹18,265 కోట్ల హామీలు)","CAG Actuals: ₹4.59L cr + ₹1.17L cr OBBs (34.29% GSDP)":"CAG వాస్తవాలు: ₹4.59 లక్షల కోట్లు + ₹1.17 లక్షల కోట్ల OBBలు (GSDPలో 34.29%)","Dec 2025":"డిసెం 2025","Socio-Economic Outlook 2026: ₹8.00L cr incl. all entities":"సామాజిక-ఆర్థిక సమీక్ష 2026: అన్ని సంస్థలతో కలిపి ₹8.00 లక్షల కోట్లు","On-budget FRBM liabilities (29.0% GSDP)":"బడ్జెట్‌లోని FRBM బాధ్యతలు (GSDPలో 29.0%)","16.6% on-budget":"బడ్జెట్‌లో 16.6%","9.5% on-budget":"బడ్జెట్‌లో 9.5%","8.8% on-budget":"బడ్జెట్‌లో 8.8%","2025–26 RE":"2025–26 RE","2026–27 BE":"2026–27 BE","2.78× Entire Health Budget":"మొత్తం ఆరోగ్య బడ్జెట్‌కు 2.78 రెట్లు","2024–25 actual Health & Family Welfare spending was ₹10,002 cr.":"2024–25లో ఆరోగ్యం & కుటుంబ సంక్షేమ వాస్తవ ఖర్చు ₹10,002 కోట్లు.","1.29× Entire Education Budget":"మొత్తం విద్యా బడ్జెట్‌కు 1.29 రెట్లు","2024–25 actual Education, Sports & Culture spending was ₹21,595 cr.":"2024–25లో విద్య, క్రీడలు & సంస్కృతి వాస్తవ ఖర్చు ₹21,595 కోట్లు.","4.68× Entire Roads & Transport Spend":"మొత్తం రోడ్లు & రవాణా ఖర్చుకు 4.68 రెట్లు","2024–25 actual Transport spending was ₹5,939 cr.":"2024–25లో రవాణా వాస్తవ ఖర్చు ₹5,939 కోట్లు.","1.54× Annual Rythu Bharosa Allocation":"వార్షిక రైతు భరోసా కేటాయింపుకు 1.54 రెట్లు","2026–27 Rythu Bharosa farmer support budget is ₹18,000 cr.":"2026–27 రైతు భరోసా రైతు మద్దతు బడ్జెట్ ₹18,000 కోట్లు.","Revenue Expenditure (Total)":"రెవెన్యూ వ్యయం (మొత్తం)","SC, ST, OBC & Minority Welfare":"SC, ST, OBC & మైనారిటీ సంక్షేమం","Urban Development":"పట్టణాభివృద్ధి","Energy & Power Subsidies":"ఇంధనం & విద్యుత్ సబ్సిడీలు","Agriculture & Allied":"వ్యవసాయం & అనుబంధ రంగాలు","Health & Family Welfare":"ఆరోగ్యం & కుటుంబ సంక్షేమం","Education, Sports & Culture":"విద్య, క్రీడలు & సంస్కృతి","Capital Outlay (Asset Building)":"మూలధన వ్యయం (ఆస్తుల నిర్మాణం)","Grants from Centre":"కేంద్రం నుంచి గ్రాంట్లు","State's Own Non-Tax":"రాష్ట్ర సొంత పన్నేతర ఆదాయం","Total Revenue Receipts":"మొత్తం రెవెన్యూ ఆదాయాలు","State's Own Tax":"రాష్ట్ర సొంత పన్నులు","Education Share":"విద్య వాటా","Health Share":"ఆరోగ్య వాటా","Rural Development Share":"గ్రామీణాభివృద్ధి వాటా","Overall Unemployment (PLFS 2025)":"మొత్తం నిరుద్యోగం (PLFS 2025)","Rural 3.9% · Urban 6.8%":"గ్రామీణ 3.9% · పట్టణ 6.8%","Youth Unemployment 15–29 (2025)":"యువత నిరుద్యోగం 15–29 (2025)","Urban 19.7% · Urban Women 23.6%":"పట్టణ 19.7% · పట్టణ మహిళలు 23.6%","Regular Salaried Workers (2025)":"క్రమమైన జీతపు ఉద్యోగులు (2025)","52.1% are self-employed (PLFS)":"52.1% స్వయం ఉపాధిలో ఉన్నారు (PLFS)","Govt Direct Posts Filled (2023–26)":"భర్తీ చేసిన ప్రభుత్వ ప్రత్యక్ష పోస్టులు (2023–26)","Completed since Dec 2023 (State reply)":"డిసెంబర్ 2023 నుంచి పూర్తయినవి (రాష్ట్ర సమాధానం)","2025 (PLFS)":"2025 (PLFS)","Jan":"జన","Feb":"ఫిబ్ర","Mar":"మార్చి","Apr":"ఏప్రి","May":"మే","Jun":"జూన్","Jul":"జులై","Aug":"ఆగ","Sep":"సెప్టెం","Oct":"అక్టో","Nov":"నవం","Restaurants & Eating Out":"రెస్టారెంట్లు & బయట భోజనం","Food & Beverages":"ఆహారం & పానీయాలు","Personal Care & Misc.":"వ్యక్తిగత సంరక్షణ & ఇతరాలు","Education Services":"విద్యా సేవలు","Transport":"రవాణా","Kaleshwaram Lift Irrigation Project":"కాళేశ్వరం ఎత్తిపోతల పథకం","Very Low Efficiency":"చాలా తక్కువ సామర్థ్యం","₹81,911 cr original DPR → ₹1.47+ lakh cr likely cost (+80% overrun; ₹6.42 lakh capital cost per acre). ₹767.78 cr wasted on redundant works.":"అసలు DPR ₹81,911 కోట్లు → సంభావ్య ఖర్చు ₹1.47+ లక్షల కోట్లు (+80% పెరుగుదల; ఎకరాకు ₹6.42 లక్షల మూలధన ఖర్చు). అనవసరమైన పనులపై ₹767.78 కోట్లు వృథా.","Needs 8,459 MW peak power (46.8% of Telangana's entire installed capacity) and 14,344 million units/year — costing ₹10,647 cr EVERY year in power + O&M (DPR understated tariff at ₹3/unit instead of ₹6.4/unit).":"గరిష్ఠంగా 8,459 MW విద్యుత్ (తెలంగాణ మొత్తం స్థాపిత సామర్థ్యంలో 46.8%), సంవత్సరానికి 14,344 మిలియన్ యూనిట్లు అవసరం — విద్యుత్ + నిర్వహణకు ప్రతి సంవత్సరం ₹10,647 కోట్లు (DPRలో టారిఫ్‌ను యూనిట్‌కు ₹6.4కు బదులు ₹3గా తక్కువగా చూపారు).","CAG declared the project 'ab-initio economically unviable'. Structural sinking of Medigadda barrage piers in late 2023 further halted main pumping.":"ఈ ప్రాజెక్టు 'మొదటి నుంచే ఆర్థికంగా లాభదాయకం కాదు' అని CAG పేర్కొంది. 2023 చివరలో మేడిగడ్డ బ్యారేజీ స్తంభాలు కుంగిపోవడంతో ప్రధాన పంపింగ్ ఆగిపోయింది.","20 Incomplete Irrigation Projects (1983–2018)":"పూర్తికాని 20 సాగునీటి ప్రాజెక్టులు (1983–2018)","Severe Delay & Overrun":"తీవ్రమైన ఆలస్యం & ఖర్చు పెరుగుదల","Original cost ₹1,02,388 cr doubled to ₹2,06,977 cr (+₹1,04,589 cr or +102% escalation). ₹1,73,564 cr already spent as of Mar 2023, plus ₹8,971 cr unpaid bills.":"అసలు ఖర్చు ₹1,02,388 కోట్లు రెట్టింపై ₹2,06,977 కోట్లకు చేరింది (+₹1,04,589 కోట్లు లేదా +102%). మార్చి 2023 నాటికి ₹1,73,564 కోట్లు ఖర్చయ్యాయి, అదనంగా ₹8,971 కోట్ల చెల్లించని బిల్లులు.","Up to 40 years of administrative effort and locked-up capital across 20 projects meant to be finished by 2023.":"2023 నాటికి పూర్తి కావాల్సిన 20 ప్రాజెక్టుల్లో 40 ఏళ్ల వరకు పరిపాలనా శ్రమ, నిలిచిపోయిన పెట్టుబడి.","Still incomplete; CAG flagged that the state did not disclose financial returns on a single irrigation project.":"ఇంకా పూర్తి కాలేదు; ఒక్క సాగునీటి ప్రాజెక్టుపై కూడా ఆర్థిక ప్రతిఫలాలను రాష్ట్రం వెల్లడించలేదని CAG గుర్తించింది.","Power Distribution Companies (DISCOMs)":"విద్యుత్ పంపిణీ సంస్థలు (డిస్కంలు)","Recovering — Watch Closely":"కోలుకుంటోంది — జాగ్రత్తగా గమనించాలి","Power subsidy grew 21% every year from 2018–19 to 2025–26. Subsidies & transfers hit 5.2% of GSDP in 2024–25 (among India's top 3 states).":"2018–19 నుంచి 2025–26 వరకు విద్యుత్ సబ్సిడీ ప్రతి సంవత్సరం 21% పెరిగింది. 2024–25లో సబ్సిడీలు & బదిలీలు GSDPలో 5.2%కి చేరాయి (భారతదేశంలో టాప్ 3 రాష్ట్రాల్లో ఒకటి).","20% of electricity supplied is lost in AT&C losses (wire loss, theft, unbilled power) vs 15% India average.":"సరఫరా చేసిన విద్యుత్‌లో 20% AT&C నష్టాలుగా పోతోంది (తీగల నష్టం, దొంగతనం, బిల్లు వేయని విద్యుత్) vs భారత సగటు 15%.","Real progress: annual DISCOM losses fell from ₹11,103 cr (2022–23) to ₹2,462 cr (2024–25), and per-unit loss dropped from ₹1.58 to ₹0.31.":"నిజమైన పురోగతి: డిస్కంల వార్షిక నష్టాలు ₹11,103 కోట్ల (2022–23) నుంచి ₹2,462 కోట్లకు (2024–25) తగ్గాయి, యూనిట్‌కు నష్టం ₹1.58 నుంచి ₹0.31కి తగ్గింది.","Unspent Announced Megaprojects (Musi Example)":"ఖర్చు చేయని ప్రకటిత భారీ ప్రాజెక్టులు (మూసీ ఉదాహరణ)","Announcement Without Execution":"అమలు లేని ప్రకటన","₹10,000 cr proposed in the 2020–21 budget for Hyderabad Musi River purification & riverfront development.":"హైదరాబాద్ మూసీ నది శుద్ధి & రివర్‌ఫ్రంట్ అభివృద్ధికి 2020–21 బడ్జెట్‌లో ₹10,000 కోట్లు ప్రతిపాదించారు.","Repeated political announcements and planning cycles without grounded execution.":"క్షేత్రస్థాయి అమలు లేకుండా పదేపదే ప్రకటనలు, ప్రణాళికలు.","CAG recorded ₹0 expenditure during the audited period — an example of headline budgets that deliver zero public value until funded and executed.":"ఆడిట్ కాలంలో ₹0 ఖర్చు అని CAG నమోదు చేసింది — నిధులు ఇచ్చి అమలు చేసే వరకు ప్రజలకు ఏ విలువా ఇవ్వని ప్రకటనల బడ్జెట్‌కు ఉదాహరణ.","People":"ప్రజలు","Process":"ప్రక్రియ","High-income workforce, but youth & basic services lag.":"అధిక ఆదాయం ఉన్న శ్రామికులు, కానీ యువత & ప్రాథమిక సేవలు వెనుకబడి ఉన్నాయి.","Strength: Per capita income (₹4.19 lakh) is nearly double India's average; 67,763 direct govt posts filled since Dec 2023.":"బలం: తలసరి ఆదాయం (₹4.19 లక్షలు) భారత సగటుకు దాదాపు రెట్టింపు; డిసెంబర్ 2023 నుంచి 67,763 ప్రత్యక్ష ప్రభుత్వ పోస్టులు భర్తీ.","Weakness: Youth unemployment (15–29) hit 18.1% in PLFS 2025 (23.6% among urban young women).":"బలహీనత: PLFS 2025లో యువత నిరుద్యోగం (15–29) 18.1%కి చేరింది (పట్టణ యువతుల్లో 23.6%).","Under-investment: Education gets 9.8% of budget (vs 14.5% state average) and Health gets 5.0% (vs 6.2% average).":"తక్కువ పెట్టుబడి: విద్యకు బడ్జెట్‌లో 9.8% (రాష్ట్రాల సగటు 14.5%), ఆరోగ్యానికి 5.0% (సగటు 6.2%).","Chronic budget over-optimism and off-budget workarounds.":"బడ్జెట్‌లో నిరంతర అతి ఆశావాదం, బడ్జెట్ వెలుపలి మార్గాలు.","Revenue forecasts missed actuals by 21%–24% every year from 2015–16 to 2024–25, forcing mid-year welfare & urban cuts.":"2015–16 నుంచి 2024–25 వరకు ప్రతి సంవత్సరం ఆదాయ అంచనాలు వాస్తవాల కంటే 21%–24% ఎక్కువగా ఉండి, సంవత్సరం మధ్యలో సంక్షేమ & పట్టణ కోతలకు దారితీశాయి.","Heavy reliance on off-budget SPV loans pushed true 2024–25 debt to 34.29% of GSDP — breaching the 32.8% FRBM limit.":"బడ్జెట్ వెలుపలి SPV అప్పులపై అధిక ఆధారపడటంతో 2024–25 నిజమైన అప్పు GSDPలో 34.29%కి చేరి 32.8% FRBM పరిమితిని దాటింది.","20 irrigation projects suffered +102% cost escalation (+₹1.05 lakh cr) due to poor DPRs and multi-decade delays.":"బలహీన DPRలు, దశాబ్దాల ఆలస్యం వల్ల 20 సాగునీటి ప్రాజెక్టుల ఖర్చు +102% (+₹1.05 లక్షల కోట్లు) పెరిగింది.","Strong digital ambition, but needs audit & security discipline.":"బలమైన డిజిటల్ ఆకాంక్ష, కానీ ఆడిట్ & భద్రతా క్రమశిక్షణ అవసరం.","Strength: Services/IT drive 66% of GSDP; MeeSeva and TG-iPASS pioneered single-window digital citizen & industry approvals.":"బలం: సేవలు/IT రంగం GSDPలో 66%; మీసేవ, TG-iPASS పౌర & పరిశ్రమ అనుమతులకు సింగిల్-విండో డిజిటల్ వ్యవస్థకు శ్రీకారం చుట్టాయి.","Risk: Land-record portal disputes led to a 2026 special committee probing irregularities in Dharani & Bhu Bharati portals.":"ప్రమాదం: భూ రికార్డుల పోర్టల్ వివాదాలతో ధరణి & భూ భారతి పోర్టళ్లలో అక్రమాలపై 2026లో ప్రత్యేక కమిటీ దర్యాప్తు.","Gap: TG-iPASS cybersecurity risk incidents and lack of a real-time public debt & MoU-grounding dashboard limit accountability.":"లోపం: TG-iPASS సైబర్ భద్రతా ప్రమాద ఘటనలు, నిజ-సమయ బహిరంగ అప్పు & MoU అమలు డాష్‌బోర్డ్ లేకపోవడం జవాబుదారీతనాన్ని పరిమితం చేస్తున్నాయి.","Why are ₹1.16 lakh crore of off-budget loans and ₹2.42 lakh crore of state guarantees kept outside the main budget headline, and will the Assembly publish a single quarterly dashboard showing the full ₹8 lakh crore debt?":"₹1.16 లక్షల కోట్ల బడ్జెట్ వెలుపలి అప్పులు, ₹2.42 లక్షల కోట్ల రాష్ట్ర హామీలు ప్రధాన బడ్జెట్ లెక్కల వెలుపల ఎందుకు ఉంచారు? మొత్తం ₹8 లక్షల కోట్ల అప్పును చూపే ఒకే త్రైమాసిక డాష్‌బోర్డ్‌ను అసెంబ్లీ ప్రచురిస్తుందా?","Debt Transparency":"అప్పుల పారదర్శకత","Telangana spends 9.8% of its budget on Education and 5.0% on Health — well below the 31-state averages of 14.5% and 6.2%. When will government schools and hospitals get priority over interest and subsidies?":"తెలంగాణ తన బడ్జెట్‌లో విద్యకు 9.8%, ఆరోగ్యానికి 5.0% ఖర్చు చేస్తోంది — ఇది 31 రాష్ట్రాల సగటులు 14.5%, 6.2% కంటే చాలా తక్కువ. వడ్డీ, సబ్సిడీల కంటే ప్రభుత్వ పాఠశాలలు, ఆసుపత్రులకు ఎప్పుడు ప్రాధాన్యం ఇస్తారు?","Schools & Hospitals":"పాఠశాలలు & ఆసుపత్రులు","CAG found Kaleshwaram needs ₹10,647 crore every year just for electricity and maintenance, while 20 incomplete irrigation projects doubled in cost to ₹2.07 lakh crore. What is the concrete, audited plan to stop this drain?":"కాళేశ్వరానికి విద్యుత్, నిర్వహణ కోసమే ప్రతి సంవత్సరం ₹10,647 కోట్లు అవసరమని CAG కనుగొంది; పూర్తికాని 20 సాగునీటి ప్రాజెక్టుల ఖర్చు రెట్టింపై ₹2.07 లక్షల కోట్లకు చేరింది. ఈ భారాన్ని ఆపడానికి నిర్దిష్టమైన, ఆడిట్ చేసిన ప్రణాళిక ఏమిటి?","Project Efficiency":"ప్రాజెక్టు సామర్థ్యం","Official PLFS 2025 data shows 18.1% of Telangana's youth (aged 15–29) and 23.6% of urban young women are unemployed. How many permanent, salaried jobs — not just MoUs — were grounded in our constituency this year?":"అధికారిక PLFS 2025 డేటా ప్రకారం తెలంగాణ యువతలో (15–29 ఏళ్లు) 18.1%, పట్టణ యువతుల్లో 23.6% నిరుద్యోగులు. ఈ సంవత్సరం మన నియోజకవర్గంలో MoUలు కాకుండా ఎన్ని శాశ్వత, జీతపు ఉద్యోగాలు నిజంగా వచ్చాయి?","Real Youth Jobs":"నిజమైన యువ ఉద్యోగాలు","Actual state revenue has missed budget promises by 21%–24% every year for nearly a decade. Why doesn't the Finance Department publish realistic revenue estimates so welfare and local works aren't quietly cut mid-year?":"దాదాపు దశాబ్దంగా ప్రతి సంవత్సరం రాష్ట్ర వాస్తవ ఆదాయం బడ్జెట్ వాగ్దానాల కంటే 21%–24% తక్కువగా ఉంది. సంక్షేమం, స్థానిక పనులు సంవత్సరం మధ్యలో నిశ్శబ్దంగా కోతకు గురికాకుండా ఆర్థిక శాఖ వాస్తవిక ఆదాయ అంచనాలను ఎందుకు ప్రచురించదు?","Honest Budgets":"నిజాయితీ బడ్జెట్లు","PRS Legislative Research — Telangana Budget Analysis 2026–27 (Mar 2026)":"PRS లెజిస్లేటివ్ రీసెర్చ్ — తెలంగాణ బడ్జెట్ విశ్లేషణ 2026–27 (మార్చి 2026)","Government of Telangana — FRBM Fiscal Policy Statement 2026–27 (May 2026)":"తెలంగాణ ప్రభుత్వం — FRBM ఆర్థిక విధాన ప్రకటన 2026–27 (మే 2026)","CAG Finance Accounts 2024–25 (OBBs & FRBM Ceiling) via The Hindu (Apr 2026)":"CAG ఆర్థిక లెక్కలు 2024–25 (OBBలు & FRBM పరిమితి), ది హిందూ ద్వారా (ఏప్రిల్ 2026)","Telangana Socio-Economic Outlook 2026 (₹8 Lakh Cr Total Debt) via Business Standard (Mar 2026)":"తెలంగాణ సామాజిక-ఆర్థిక సమీక్ష 2026 (మొత్తం అప్పు ₹8 లక్షల కోట్లు), బిజినెస్ స్టాండర్డ్ ద్వారా (మార్చి 2026)","CESS Report: Public Finances of Telangana (2014–2025) via Deccan Herald (Nov 2026)":"CESS నివేదిక: తెలంగాణ ప్రభుత్వ ఆర్థికం (2014–2025), డెక్కన్ హెరాల్డ్ ద్వారా (నవం 2026)","CAG Performance Audit on Kaleshwaram Lift Irrigation Project (Feb 2024) via The Hindu":"కాళేశ్వరం ఎత్తిపోతల పథకంపై CAG పనితీరు ఆడిట్ (ఫిబ్ర 2024), ది హిందూ ద్వారా","CAG Kaleshwaram Energy Charges Report (₹10,374 Cr/yr) via The Hindu (Feb 2024)":"కాళేశ్వరం విద్యుత్ ఛార్జీలపై CAG నివేదిక (సంవత్సరానికి ₹10,374 కోట్లు), ది హిందూ ద్వారా (ఫిబ్ర 2024)","CAG Audit Report 2022–23 (20 Delayed Irrigation Projects) via Business Standard (Aug 2024)":"CAG ఆడిట్ నివేదిక 2022–23 (ఆలస్యమైన 20 సాగునీటి ప్రాజెక్టులు), బిజినెస్ స్టాండర్డ్ ద్వారా (ఆగ 2024)","MoSPI PLFS 2025 State-Wise Indicators via India Labour Observatory (2026)":"MoSPI PLFS 2025 రాష్ట్రాల వారీ సూచీలు, ఇండియా లేబర్ అబ్జర్వేటరీ ద్వారా (2026)","MoSPI State CPI Inflation (Base 2024=100, Nov 2026) via IndiaInflation":"MoSPI రాష్ట్ర CPI ద్రవ్యోల్బణం (ఆధారం 2024=100, నవం 2026), IndiaInflation ద్వారా","EPFO Provisional Payroll Data (June 2025) via Deccan Chronicle (Aug 2025)":"EPFO తాత్కాలిక జీతాల డేటా (జూన్ 2025), డెక్కన్ క్రానికల్ ద్వారా (ఆగ 2025)","MoHFW Technical Group on Population Projections (Telangana 2026: 3.87 Cr) via StatisticsTimes":"జనాభా అంచనాలపై MoHFW సాంకేతిక బృందం (తెలంగాణ 2026: 3.87 కోట్లు), StatisticsTimes ద్వారా","PRS Legislative Research — Telangana Budget Analysis 2026–27 (Tables 1, 2, 3 & 6)":"PRS లెజిస్లేటివ్ రీసెర్చ్ — తెలంగాణ బడ్జెట్ విశ్లేషణ 2026–27 (పట్టికలు 1, 2, 3 & 6)","Telangana Annual Financial Statement 2026–27 via PRS":"తెలంగాణ వార్షిక ఆర్థిక ప్రకటన 2026–27, PRS ద్వారా","Telangana Budget Documents 2025–26 via The Hindu (Mar 2025)":"తెలంగాణ బడ్జెట్ పత్రాలు 2025–26, ది హిందూ ద్వారా (మార్చి 2025)","CAG Finance Accounts 2024–25":"CAG ఆర్థిక లెక్కలు 2024–25","CESS Public Finances Report (Nov 2026)":"CESS ప్రభుత్వ ఆర్థిక నివేదిక (నవం 2026)","CESS Public Finances Report (2026)":"CESS ప్రభుత్వ ఆర్థిక నివేదిక (2026)","PRS 2026–27 (Guarantees as of Feb 2026)":"PRS 2026–27 (ఫిబ్రవరి 2026 నాటి హామీలు)","CESS 2026 (2014–15 & 2024–25)":"CESS 2026 (2014–15 & 2024–25)","Socio-Economic Outlook 2026 (Dec 2025 ₹8 lakh cr total)":"సామాజిక-ఆర్థిక సమీక్ష 2026 (డిసెం 2025 మొత్తం ₹8 లక్షల కోట్లు)","2026–27 BE (₹5.62 lakh cr on-budget)":"2026–27 BE (బడ్జెట్‌లో ₹5.62 లక్షల కోట్లు)","PRS 2026–27 (Table 3)":"PRS 2026–27 (పట్టిక 3)","2024–25 Actuals, Telangana Budget Documents via PRS":"2024–25 వాస్తవాలు, తెలంగాణ బడ్జెట్ పత్రాలు, PRS ద్వారా","PRS Telangana Budget Analysis 2026–27 (Tables 2, 4 & 5)":"PRS తెలంగాణ బడ్జెట్ విశ్లేషణ 2026–27 (పట్టికలు 2, 4 & 5)","PRS Annexure 1 (2026–27)":"PRS అనుబంధం 1 (2026–27)","PLFS 2025 (MoSPI unit-level records via India Labour Observatory)":"PLFS 2025 (MoSPI వ్యక్తిగత స్థాయి రికార్డులు, ఇండియా లేబర్ అబ్జర్వేటరీ ద్వారా)","PLFS 2021–24 trend":"PLFS 2021–24 ధోరణి","The Hindu (Mar 2026)":"ది హిందూ (మార్చి 2026)","EPFO / Deccan Chronicle (Aug 2025)":"EPFO / డెక్కన్ క్రానికల్ (ఆగ 2025)","TG-iPASS report (Oct 2025)":"TG-iPASS నివేదిక (అక్టో 2025)","MoSPI State CPI (Base 2024=100, Nov 2026) via IndiaInflation (Nov 2026)":"MoSPI రాష్ట్ర CPI (ఆధారం 2024=100, నవం 2026), IndiaInflation ద్వారా (నవం 2026)","PRS Budget Analysis 2026–27":"PRS బడ్జెట్ విశ్లేషణ 2026–27","Telangana FRBM 2026–27":"తెలంగాణ FRBM 2026–27","English":"English","తెలుగు":"తెలుగు","Print / Save as PDF":"ప్రింట్ / PDFగా సేవ్ చేయండి","Language":"భాష","Last updated:":"చివరిగా నవీకరించినది:","1 January 2027":"1 జనవరి 2027","Next refresh:":"తదుపరి నవీకరణ:","after the next Telangana Budget and the next CAG State Finances Audit Report.":"తదుపరి తెలంగాణ బడ్జెట్, తదుపరి CAG రాష్ట్ర ఆర్థిక ఆడిట్ నివేదిక వచ్చిన తర్వాత.","Listen":"వినండి","Stop":"ఆపండి","No Telugu voice is installed on this device, so this section is read in the default voice.":"ఈ పరికరంలో తెలుగు వాయిస్ లేదు, కాబట్టి ఈ విభాగాన్ని డిఫాల్ట్ వాయిస్‌లో చదువుతోంది.","Read-aloud is not supported in this browser.":"ఈ బ్రౌజర్‌లో చదివి వినిపించే సదుపాయం లేదు.","What this means for you:":"మీకు దీని అర్థం:","On paper Telangana stays within its borrowing limits, but once loans taken by state companies are counted, the debt crosses the safety limit.":"కాగితం మీద తెలంగాణ అప్పుల పరిమితిలోనే ఉంది, కానీ ప్రభుత్వ సంస్థలు తీసుకున్న అప్పులు కలిపితే అప్పు భద్రతా పరిమితిని దాటుతుంది.","For every ₹100 the state earned in 2024–25, it spent about ₹130 and borrowed about ₹29 to cover the gap.":"2024–25లో రాష్ట్రం సంపాదించిన ప్రతి ₹100కు దాదాపు ₹130 ఖర్చు చేసి, లోటును భర్తీ చేయడానికి దాదాపు ₹29 అప్పు చేసింది.","Every person in Telangana carries about ₹2.07 lakh of the state's total debt, including loans of state companies — about ₹8.28 lakh for a family of four.":"ప్రభుత్వ సంస్థల అప్పులతో కలిపి తెలంగాణ మొత్తం అప్పులో ప్రతి ఒక్కరి వాటా దాదాపు ₹2.07 లక్షలు — నలుగురి కుటుంబానికి దాదాపు ₹8.28 లక్షలు.","Out of every ₹100 of revenue in 2024–25, about ₹17 went to interest on loans — money that built nothing new.":"2024–25లో ఆదాయంలోని ప్రతి ₹100లో దాదాపు ₹17 అప్పుల వడ్డీకే వెళ్లింది — ఆ డబ్బుతో కొత్తగా ఏమీ నిర్మించలేదు.","Of every ₹100 of revenue the budget promised for 2024–25, only about ₹76 actually came in, so some planned spending had to be cut.":"2024–25కు బడ్జెట్ వాగ్దానం చేసిన ప్రతి ₹100 ఆదాయంలో నిజంగా వచ్చింది దాదాపు ₹76 మాత్రమే, అందుకే ప్రణాళిక చేసిన కొన్ని ఖర్చులను తగ్గించాల్సి వచ్చింది.","About 18 of every 100 young people aged 15–29 who were looking for work in Telangana could not find a job in 2025.":"2025లో తెలంగాణలో పని కోసం చూసిన 15–29 ఏళ్ల యువతలో ప్రతి 100 మందిలో దాదాపు 18 మందికి ఉద్యోగం దొరకలేదు.","A ₹10,000 monthly grocery bill from a year ago costs about ₹11,005 today, because food prices in Telangana rose 10.05%.":"ఒక సంవత్సరం క్రితం ₹10,000 ఉన్న నెలవారీ కిరాణా ఖర్చు ఈ రోజు దాదాపు ₹11,005 — ఎందుకంటే తెలంగాణలో ఆహార ధరలు 10.05% పెరిగాయి.","Several big projects cost far more than planned and delivered less than promised, so each rupee spent bought less value than it should have.":"అనేక పెద్ద ప్రాజెక్టులు ప్రణాళిక కంటే చాలా ఎక్కువ ఖర్చయ్యాయి, వాగ్దానం చేసిన దానికంటే తక్కువ ఫలితం ఇచ్చాయి; కాబట్టి ఖర్చు చేసిన ప్రతి రూపాయికి రావాల్సిన విలువ కంటే తక్కువ వచ్చింది.","Good digital services help, but slow processes and high youth unemployment mean public money does not always reach people on time.":"మంచి డిజిటల్ సేవలు సహాయపడతాయి, కానీ నెమ్మదైన ప్రక్రియలు, అధిక యువ నిరుద్యోగం వల్ల ప్రజాధనం ఎప్పుడూ సమయానికి ప్రజలకు చేరదు.","These five questions turn the numbers on this page into something you can ask your representative directly.":"ఈ ఐదు ప్రశ్నలు ఈ పేజీలోని గణాంకాలను మీ ప్రజాప్రతినిధిని నేరుగా అడగగలిగే ప్రశ్నలుగా మారుస్తాయి.","Every figure links to its source, so you can check it yourself before sharing it.":"ప్రతి గణాంకానికి దాని మూలం లింక్ ఉంది, కాబట్టి పంచుకునే ముందు మీరే తనిఖీ చేసుకోవచ్చు.","Neighbour Comparison":"పొరుగు రాష్ట్రాలతో పోలిక","Telangana vs Andhra Pradesh, Karnataka, Tamil Nadu and the all-states average":"తెలంగాణ vs ఆంధ్రప్రదేశ్, కర్ణాటక, తమిళనాడు మరియు అన్ని రాష్ట్రాల సగటు","Same kind of number, same kind of year, side by side. Green marks the better value in a row and red the weaker one; the average column is not coloured. Where a comparable figure was not available, the cell says n/a.":"ఒకే రకమైన గణాంకం, ఒకే రకమైన సంవత్సరం, పక్కపక్కనే. ప్రతి వరుసలో మెరుగైన విలువను ఆకుపచ్చ, బలహీనమైన దాన్ని ఎరుపు సూచిస్తాయి; సగటు నిలువు వరుసకు రంగు లేదు. పోల్చదగిన గణాంకం దొరకని చోట n/a అని రాశాం.","Indicator":"సూచీ","Telangana":"తెలంగాణ","Andhra Pradesh":"ఆంధ్రప్రదేశ్","Karnataka":"కర్ణాటక","Tamil Nadu":"తమిళనాడు","All-states / India":"అన్ని రాష్ట్రాలు / భారత్","Debt as % of GSDP (on-budget)":"GSDPలో అప్పు % (బడ్జెట్‌లో)","Interest as % of revenue receipts":"రెవెన్యూ ఆదాయంలో వడ్డీ %","Fiscal deficit as % of GSDP":"GSDPలో ద్రవ్య లోటు %","Per-capita income (NSDP, ₹ per person)":"తలసరి ఆదాయం (NSDP, ఒక్కొక్కరికి ₹)","Unemployment rate, 15+ (%)":"నిరుద్యోగ రేటు, 15+ (%)","Youth unemployment rate, 15–29 (%)":"యువత నిరుద్యోగ రేటు, 15–29 (%)","CPI inflation, Nov 2026 (%)":"CPI ద్రవ్యోల్బణం, నవం 2026 (%)","Education share of expenditure (%)":"వ్యయంలో విద్య వాటా (%)","Health share of expenditure (%)":"వ్యయంలో ఆరోగ్య వాటా (%)","2024–25":"2024–25","PLFS 2025":"PLFS 2025","Nov 2026":"నవం 2026","2026–27 BE (states); 31-state avg 2025–26 BE":"2026–27 BE (రాష్ట్రాలు); 31 రాష్ట్రాల సగటు 2025–26 BE","All states 27.5% (Mar 2025)":"అన్ని రాష్ట్రాలు 27.5% (మార్చి 2025)","All states 11.8% (2024–25)":"అన్ని రాష్ట్రాలు 11.8% (2024–25)","All states 3.2% (2025–26 BE)":"అన్ని రాష్ట్రాలు 3.2% (2025–26 BE)","India ₹1,92,774 (2024–25)":"భారత్ ₹1,92,774 (2024–25)","All India":"అఖిల భారత","31-state average":"31 రాష్ట్రాల సగటు","n/a":"n/a","Notes: Debt, interest and fiscal deficit are budget estimates on the states' own books and exclude off-budget loans; adding Telangana's off-budget loans raises its 2024–25 debt to 34.29% of GSDP (CAG). The all-states figures come from earlier years, so read them as a rough benchmark. Per-capita income is per-capita NSDP at current prices.":"గమనికలు: అప్పు, వడ్డీ, ద్రవ్య లోటు రాష్ట్రాల సొంత లెక్కల ప్రకారం బడ్జెట్ అంచనాలు, బడ్జెట్ వెలుపలి అప్పులు ఇందులో లేవు; తెలంగాణ బడ్జెట్ వెలుపలి అప్పులు కలిపితే 2024–25 అప్పు GSDPలో 34.29%కి పెరుగుతుంది (CAG). అన్ని రాష్ట్రాల గణాంకాలు మునుపటి సంవత్సరాలవి, కాబట్టి వాటిని సుమారు ప్రమాణంగా చూడండి. తలసరి ఆదాయం ప్రస్తుత ధరల్లో తలసరి NSDP.","Compared with its neighbours, Telangana has lower on-budget debt than Andhra Pradesh, but higher unemployment — especially among young people — than all three neighbours.":"పొరుగు రాష్ట్రాలతో పోలిస్తే తెలంగాణ బడ్జెట్‌లోని అప్పు ఆంధ్రప్రదేశ్ కంటే తక్కువ, కానీ నిరుద్యోగం — ముఖ్యంగా యువతలో — మూడు పొరుగు రాష్ట్రాల కంటే ఎక్కువ.","What's Going Well":"ఏమి బాగా జరుగుతోంది","A balanced picture includes the positives. These are sourced facts, not praise for any government.":"సమతుల్య చిత్రంలో మంచి అంశాలూ ఉంటాయి. ఇవి ఆధారాలున్న వాస్తవాలు, ఏ ప్రభుత్వానికీ ప్రశంస కాదు.","High incomes":"అధిక ఆదాయాలు","Telangana's per-capita income (₹3,87,623 in 2024–25) was about twice the all-India per-capita income (₹1,92,774).":"తెలంగాణ తలసరి ఆదాయం (2024–25లో ₹3,87,623) అఖిల భారత తలసరి ఆదాయం (₹1,92,774) కంటే దాదాపు రెట్టింపు.","Budget within the deficit limit":"లోటు పరిమితిలో బడ్జెట్","The 2026–27 budget keeps the fiscal deficit at 3.0% of GSDP, the FRBM limit, and plans a small revenue surplus of ₹6,858 crore.":"2026–27 బడ్జెట్ ద్రవ్య లోటును FRBM పరిమితి అయిన GSDPలో 3.0% వద్ద ఉంచి, ₹6,858 కోట్ల చిన్న రెవెన్యూ మిగులును ప్రణాళిక చేసింది.","Lower interest burden on the books":"లెక్కల్లో తక్కువ వడ్డీ భారం","On-budget interest fell from 16.6% of revenue receipts in 2024–25 to about 9% in 2025–26 (RE), after the state restructured loans.":"రాష్ట్రం అప్పులను పునర్వ్యవస్థీకరించిన తర్వాత బడ్జెట్‌లోని వడ్డీ రెవెన్యూ ఆదాయంలో 2024–25లో 16.6% నుంచి 2025–26 (RE)లో దాదాపు 9%కి తగ్గింది.","Power companies losing less":"విద్యుత్ సంస్థల నష్టాలు తగ్గాయి","DISCOM losses fell from ₹11,103 crore in 2022–23 to ₹2,462 crore in 2024–25.":"డిస్కంల నష్టాలు 2022–23లో ₹11,103 కోట్ల నుంచి 2024–25లో ₹2,462 కోట్లకు తగ్గాయి.","More money for building assets":"ఆస్తుల నిర్మాణానికి ఎక్కువ డబ్బు","Capital outlay is budgeted at ₹47,267 crore for 2026–27, 30% more than the 2025–26 revised estimate.":"2026–27కు మూలధన వ్యయం ₹47,267 కోట్లుగా బడ్జెట్‌లో పెట్టారు, ఇది 2025–26 సవరించిన అంచనా కంటే 30% ఎక్కువ.","Formal jobs and recruitment":"అధికారిక ఉద్యోగాలు, నియామకాలు","Telangana is among the top 8 states adding over 5% of India's net monthly EPFO payroll, and the state reports 67,763 direct government posts filled since December 2023.":"భారతదేశ నెలవారీ నికర EPFO ఉద్యోగాల్లో 5% కంటే ఎక్కువ జోడించే టాప్ 8 రాష్ట్రాల్లో తెలంగాణ ఒకటి; డిసెంబర్ 2023 నుంచి 67,763 ప్రత్యక్ష ప్రభుత్వ పోస్టులు భర్తీ అయ్యాయని రాష్ట్రం చెబుతోంది.","Telangana does well on incomes, deficit limits and power-company losses, while jobs for young people and spending on schools and hospitals still need attention.":"ఆదాయాలు, లోటు పరిమితులు, విద్యుత్ సంస్థల నష్టాల్లో తెలంగాణ బాగుంది; కానీ యువత ఉద్యోగాలు, పాఠశాలలు, ఆసుపత్రుల ఖర్చుపై ఇంకా దృష్టి పెట్టాలి.","Common claims, checked against the official numbers":"సాధారణంగా వినిపించే మాటలు, అధికారిక గణాంకాలతో సరిచూశాం","Claim":"మాట","What the data shows":"డేటా చెప్పేది","\"Telangana's debt is under control because it is within the FRBM limit.\"":"\"తెలంగాణ అప్పు FRBM పరిమితిలో ఉంది కాబట్టి అదుపులో ఉంది.\"","Partly true. On-budget debt is 29.0% of GSDP (2026–27 BE), but CAG found that adding off-budget loans took 2024–25 debt to 34.29% of GSDP, above the 32.8% ceiling.":"పాక్షికంగా నిజం. బడ్జెట్‌లోని అప్పు GSDPలో 29.0% (2026–27 BE), కానీ బడ్జెట్ వెలుపలి అప్పులు కలిపితే 2024–25 అప్పు GSDPలో 34.29%కి చేరి 32.8% పరిమితిని దాటిందని CAG కనుగొంది.","\"The interest burden has disappeared.\"":"\"వడ్డీ భారం పోయింది.\"","Not quite. On-budget interest fell from ₹27,803 crore (2024–25 actual) to ₹19,369 crore (2025–26 RE) after restructuring, but interest is still a yearly bill, and off-budget loans carry their own interest (about ₹11,592 crore in 2024–25, CESS estimate).":"పూర్తిగా కాదు. పునర్వ్యవస్థీకరణ తర్వాత బడ్జెట్‌లోని వడ్డీ ₹27,803 కోట్ల (2024–25 వాస్తవం) నుంచి ₹19,369 కోట్లకు (2025–26 RE) తగ్గింది, కానీ వడ్డీ ఇంకా ప్రతి సంవత్సరం కట్టాల్సిన బిల్లు; బడ్జెట్ వెలుపలి అప్పులకూ వడ్డీ ఉంది (2024–25లో దాదాపు ₹11,592 కోట్లు, CESS అంచనా).","\"A rich state like Telangana has no money problems.\"":"\"తెలంగాణ లాంటి సంపన్న రాష్ట్రానికి డబ్బు సమస్యలు ఉండవు.\"","High income and tight finances can exist together. Per-capita income is about twice the national figure, yet in 2024–25 spending exceeded revenue and the gap was filled by borrowing.":"అధిక ఆదాయం, ఇబ్బందికర ఆర్థిక పరిస్థితి రెండూ కలిసి ఉండవచ్చు. తలసరి ఆదాయం జాతీయ గణాంకానికి దాదాపు రెట్టింపు, అయినా 2024–25లో ఖర్చు ఆదాయాన్ని మించింది, ఆ లోటును అప్పుతో భర్తీ చేశారు.","\"Unemployment is low in Telangana.\"":"\"తెలంగాణలో నిరుద్యోగం తక్కువ.\"","Depends on age. Overall unemployment was 5.0% in PLFS 2025, but youth (15–29) unemployment was 18.1%, above Andhra Pradesh (16.2%), Tamil Nadu (14.1%) and Karnataka (8.6%).":"వయసును బట్టి ఉంటుంది. PLFS 2025లో మొత్తం నిరుద్యోగం 5.0%, కానీ యువత (15–29) నిరుద్యోగం 18.1% — ఆంధ్రప్రదేశ్ (16.2%), తమిళనాడు (14.1%), కర్ణాటక (8.6%) కంటే ఎక్కువ.","\"Prices are not rising much.\"":"\"ధరలు పెద్దగా పెరగడం లేదు.\"","In November 2026 Telangana's inflation was 6.68%, above the all-India 6.17%, and food and beverage prices rose 10.05% in a year.":"నవంబర్ 2026లో తెలంగాణ ద్రవ్యోల్బణం 6.68%, అఖిల భారత 6.17% కంటే ఎక్కువ; ఆహారం, పానీయాల ధరలు ఏడాదిలో 10.05% పెరిగాయి.","\"Budget announcements show what will be spent.\"":"\"బడ్జెట్ ప్రకటనలు ఏమి ఖర్చవుతుందో చూపిస్తాయి.\"","Not always. Revenue receipts fell short of budget estimates by 24% in 2024–25, and several heads were revised down during 2025–26.":"ఎప్పుడూ కాదు. 2024–25లో రెవెన్యూ ఆదాయాలు బడ్జెట్ అంచనాల కంటే 24% తక్కువగా వచ్చాయి; 2025–26లో అనేక అంశాలను తగ్గించి సవరించారు.","Headlines can be true on paper and still incomplete — always ask which debt, which year and which age group a number refers to.":"శీర్షికలు కాగితం మీద నిజమైనా అసంపూర్ణంగా ఉండవచ్చు — ఒక గణాంకం ఏ అప్పు, ఏ సంవత్సరం, ఏ వయసు వర్గానికి సంబంధించినదో ఎప్పుడూ అడగండి.","Share Cards for WhatsApp & Instagram":"WhatsApp & Instagram కోసం షేర్ కార్డులు","Pick a number to make a 1080×1080 image you can download or share.":"డౌన్‌లోడ్ చేయడానికి లేదా షేర్ చేయడానికి 1080×1080 చిత్రం తయారు చేయడానికి ఒక గణాంకాన్ని ఎంచుకోండి.","Download":"డౌన్‌లోడ్","Share":"షేర్ చేయండి","Share on WhatsApp":"WhatsAppలో షేర్ చేయండి","Total debt per person":"ఒక్కొక్కరికి మొత్తం అప్పు","₹2.07 lakh":"₹2.07 లక్షలు","Every Telangana resident's share of the ₹8 lakh crore total debt, including state companies (Dec 2025).":"ప్రభుత్వ సంస్థలతో కలిపి ₹8 లక్షల కోట్ల మొత్తం అప్పులో తెలంగాణ ప్రతి పౌరుడి వాటా (డిసెం 2025).","Socio-Economic Outlook 2026":"సామాజిక-ఆర్థిక సమీక్ష 2026","Interest per ₹100 of revenue":"ప్రతి ₹100 ఆదాయానికి వడ్డీ","₹17":"₹17","Out of every ₹100 of revenue in 2024–25, about ₹17 went to on-budget interest.":"2024–25లో ఆదాయంలోని ప్రతి ₹100లో దాదాపు ₹17 బడ్జెట్‌లోని వడ్డీకి వెళ్లింది.","Debt with hidden loans":"దాచిన అప్పులతో కలిపి అప్పు","34.29%":"34.29%","Debt including off-budget loans was 34.29% of GSDP in 2024–25, above the 32.8% limit.":"బడ్జెట్ వెలుపలి అప్పులతో కలిపి 2024–25లో అప్పు GSDPలో 34.29% — 32.8% పరిమితి కంటే ఎక్కువ.","Youth unemployment":"యువత నిరుద్యోగం","18.1%":"18.1%","About 18 of every 100 young people (15–29) looking for work were unemployed in 2025.":"2025లో పని కోసం చూసిన 100 మంది యువతలో (15–29) దాదాపు 18 మంది నిరుద్యోగులు.","Food inflation":"ఆహార ద్రవ్యోల్బణం","10.05%":"10.05%","Food and beverage prices in Telangana rose 10.05% in the year to November 2026.":"నవంబర్ 2026 నాటికి ఏడాదిలో తెలంగాణలో ఆహారం, పానీయాల ధరలు 10.05% పెరిగాయి.","MoSPI CPI, Nov 2026":"MoSPI CPI, నవం 2026","Education budget share":"విద్యా బడ్జెట్ వాటా","9.8%":"9.8%","Telangana spends 9.8% of its budget on education, against a 14.5% average for states.":"తెలంగాణ తన బడ్జెట్‌లో విద్యకు 9.8% ఖర్చు చేస్తోంది; రాష్ట్రాల సగటు 14.5%.","Telangana's Money, Explained":"తెలంగాణ డబ్బు, సులభంగా","Each card is made in your browser from the figures on this page, so it always matches what you see here.":"ప్రతి కార్డు ఈ పేజీలోని గణాంకాలతో మీ బ్రౌజర్‌లోనే తయారవుతుంది, కాబట్టి ఇక్కడ మీరు చూసేదానితో ఎప్పుడూ సరిపోతుంది.","Share a clear, sourced number with your family or group so more people can understand the state's money.":"రాష్ట్ర డబ్బు గురించి మరింత మందికి అర్థం కావడానికి ఆధారంతో కూడిన స్పష్టమైన గణాంకాన్ని మీ కుటుంబం లేదా సమూహంతో పంచుకోండి.","How we scored efficiency":"సామర్థ్యాన్ని మేము ఎలా స్కోర్ చేశాం","The 0–100 score is an educational summary of CAG audit findings. It is not an official rating. Each project is scored on three parts, and the parts are added up.":"0–100 స్కోరు CAG ఆడిట్ ఫలితాల విద్యాపరమైన సారాంశం. ఇది అధికారిక రేటింగ్ కాదు. ప్రతి ప్రాజెక్టును మూడు భాగాలుగా స్కోర్ చేసి, ఆ భాగాలను కలుపుతాం.","Part":"భాగం","Points":"పాయింట్లు","What we look at":"మేము చూసేది","Cost discipline":"ఖర్చు క్రమశిక్షణ","How much the final or likely cost grew compared with the original estimate.":"అసలు అంచనాతో పోలిస్తే తుది లేదా సంభావ్య ఖర్చు ఎంత పెరిగింది.","Time and execution":"సమయం, అమలు","Whether the project was finished on schedule, and how long delays lasted.":"ప్రాజెక్టు గడువులోగా పూర్తయిందా, ఆలస్యం ఎంతకాలం కొనసాగింది.","Value delivered vs input":"పెట్టిన దానికి వచ్చిన విలువ","What the project delivered compared with what it promised, including yearly power, subsidy or maintenance costs and CAG's view on viability.":"వాగ్దానం చేసిన దానితో పోలిస్తే ప్రాజెక్టు ఏమి అందించింది; వార్షిక విద్యుత్, సబ్సిడీ లేదా నిర్వహణ ఖర్చులు, ఆర్థిక సాధ్యతపై CAG అభిప్రాయంతో సహా.","Total":"మొత్తం","Higher is better.":"ఎక్కువైతే మంచిది.","Limits: CAG reports do not publish a single \"promised vs achieved\" figure for every project, such as irrigated area promised versus achieved, so the value part uses the audit's own findings on viability, output and running costs. Scores involve judgement and should be read as a guide, not a precise measurement.":"పరిమితులు: వాగ్దానం చేసిన vs సాధించిన సాగు విస్తీర్ణం వంటి ఒకే గణాంకాన్ని CAG నివేదికలు ప్రతి ప్రాజెక్టుకూ ప్రచురించవు, కాబట్టి విలువ భాగం ఆర్థిక సాధ్యత, ఫలితం, నిర్వహణ ఖర్చులపై ఆడిట్ ఫలితాలనే వాడుతుంది. స్కోర్లలో విచక్షణ ఉంటుంది; వాటిని ఖచ్చితమైన కొలతగా కాకుండా మార్గదర్శకంగా చూడాలి.","Example: Kaleshwaram scored 22/100 because its likely cost rose from ₹81,911 crore to over ₹1.47 lakh crore, and CAG estimated ₹10,647 crore a year in power and maintenance while calling it economically unviable from the start.":"ఉదాహరణ: కాళేశ్వరం సంభావ్య ఖర్చు ₹81,911 కోట్ల నుంచి ₹1.47 లక్షల కోట్లకు పైగా పెరగడం, విద్యుత్, నిర్వహణకు సంవత్సరానికి ₹10,647 కోట్లు అని CAG అంచనా వేయడం, మొదటి నుంచే ఆర్థికంగా లాభదాయకం కాదని చెప్పడంతో దానికి 22/100 వచ్చింది.","A low score means a project used a lot of money, time and energy for the benefit it delivered — the same idea as a machine that uses more energy than the work it produces.":"తక్కువ స్కోరు అంటే ప్రాజెక్టు ఇచ్చిన ప్రయోజనం కోసం చాలా డబ్బు, సమయం, శక్తి వాడిందని అర్థం — తాను చేసే పని కంటే ఎక్కువ శక్తి వాడే యంత్రం లాంటిదే.","Telangana's Money, Explained Like a Household Budget — printed copy":"తెలంగాణ డబ్బు — ఇంటి బడ్జెట్ లాగా సులభంగా — ప్రింట్ కాపీ","Better":"మెరుగైనది","Weaker":"బలహీనమైనది","Pick a number to make a 1080×1080 image you can download or share. Each card is made in your browser from the figures on this page, so it always matches what you see here.":"డౌన్‌లోడ్ చేయడానికి లేదా షేర్ చేయడానికి ఒక సంఖ్యను ఎంచుకోండి. ప్రతి కార్డు ఈ పేజీలోని గణాంకాలతో మీ బ్రౌజర్‌లోనే తయారవుతుంది, కాబట్టి ఇక్కడ మీరు చూసేదానికి అది ఎప్పుడూ సరిపోతుంది."};</script>
 <script>
 /* ============================================================================
    MODULAR STATE DATA OBJECT
@@ -2090,6 +2278,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderMlaQuestions();
   renderSources();
   initGlossary();
+  initAdditions();
   initTextSizeControl();
 
   const btnAct = document.getElementById("hhBtnActual");
@@ -2098,17 +2287,414 @@ document.addEventListener("DOMContentLoaded", () => {
     btnAct.classList.add("active"); btnAct.setAttribute("aria-selected", "true");
     btnBud.classList.remove("active"); btnBud.setAttribute("aria-selected", "false");
     renderHousehold("actual2425");
+    applyLanguage();
   });
   btnBud.addEventListener("click", () => {
     btnBud.classList.add("active"); btnBud.setAttribute("aria-selected", "true");
     btnAct.classList.remove("active"); btnAct.setAttribute("aria-selected", "false");
     renderHousehold("budget2627");
+    applyLanguage();
   });
 
   document.getElementById("grocerySlider").addEventListener("input", (e) => {
     updateGroceryCalc(Number(e.target.value));
+    applyLanguage();
   });
 });
+
+/* ============================================================================
+   ADDITIONS: comparison, going well, myths, share cards, listen, language, print
+   ============================================================================ */
+const PAGE_URL = "https://aimpactni-create.github.io/telangana-finance-dashboard/";
+
+const EXTRA = {
+  compare: [
+    { label: "Debt as % of GSDP (on-budget)", year: "2026–27 BE", better: "low", v: [29.0, 36, 25, 27], f: ["29.0%", "36%", "25%", "27%"], avg: "All states 27.5% (Mar 2025)" },
+    { label: "Interest as % of revenue receipts", year: "2026–27 BE", better: "low", v: [8.8, 16, 17, 22], f: ["8.8%", "16%", "17%", "22%"], avg: "All states 11.8% (2024–25)" },
+    { label: "Fiscal deficit as % of GSDP", year: "2026–27 BE", better: "low", v: [3.0, 3.8, 2.9, 3.0], f: ["3.0%", "3.8%", "2.9%", "3.0%"], avg: "All states 3.2% (2025–26 BE)" },
+    { label: "Per-capita income (NSDP, ₹ per person)", year: "2024–25", better: "high", v: [387623, 266240, 380906, 361619], f: ["₹3,87,623", "₹2,66,240", "₹3,80,906", "₹3,61,619"], avg: "India ₹1,92,774 (2024–25)" },
+    { label: "Unemployment rate, 15+ (%)", year: "PLFS 2025", better: "low", v: [5.0, 4.2, 2.3, 3.4], f: ["5.0%", "4.2%", "2.3%", "3.4%"], avg: "3.1%", avgYear: "All India" },
+    { label: "Youth unemployment rate, 15–29 (%)", year: "PLFS 2025", better: "low", v: [18.1, 16.2, 8.6, 14.1], f: ["18.1%", "16.2%", "8.6%", "14.1%"], avg: "9.9%", avgYear: "All India" },
+    { label: "CPI inflation, Nov 2026 (%)", year: "Nov 2026", better: "low", v: [6.68, 7.02, 7.84, 7.41], f: ["6.68%", "7.02%", "7.84%", "7.41%"], avg: "6.17%", avgYear: "All India" },
+    { label: "Education share of expenditure (%)", year: "2026–27 BE (states); 31-state avg 2025–26 BE", better: "high", v: [9.8, 11.7, 10.7, 12.2], f: ["9.8%", "11.7%", "10.7%", "12.2%"], avg: "14.5%", avgYear: "31-state average" },
+    { label: "Health share of expenditure (%)", year: "2026–27 BE (states); 31-state avg 2025–26 BE", better: "high", v: [5.0, 6.4, 4.3, 4.8], f: ["5.0%", "6.4%", "4.3%", "4.8%"], avg: "6.2%", avgYear: "31-state average" }
+  ],
+  goingWell: [
+    { t: "High incomes", d: "Telangana's per-capita income (₹3,87,623 in 2024–25) was about twice the all-India per-capita income (₹1,92,774).", s: "RBI Handbook of Statistics on Indian States 2024–25" },
+    { t: "Budget within the deficit limit", d: "The 2026–27 budget keeps the fiscal deficit at 3.0% of GSDP, the FRBM limit, and plans a small revenue surplus of ₹6,858 crore.", s: "PRS Telangana Budget Analysis 2026–27" },
+    { t: "Lower interest burden on the books", d: "On-budget interest fell from 16.6% of revenue receipts in 2024–25 to about 9% in 2025–26 (RE), after the state restructured loans.", s: "PRS Telangana Budget Analysis 2026–27" },
+    { t: "Power companies losing less", d: "DISCOM losses fell from ₹11,103 crore in 2022–23 to ₹2,462 crore in 2024–25.", s: "16th Finance Commission & PFC via PRS 2026–27" },
+    { t: "More money for building assets", d: "Capital outlay is budgeted at ₹47,267 crore for 2026–27, 30% more than the 2025–26 revised estimate.", s: "PRS Telangana Budget Analysis 2026–27" },
+    { t: "Formal jobs and recruitment", d: "Telangana is among the top 8 states adding over 5% of India's net monthly EPFO payroll, and the state reports 67,763 direct government posts filled since December 2023.", s: "EPFO via Deccan Chronicle (Aug 2025); The Hindu (Mar 2026)" }
+  ],
+  myths: [
+    { c: "\"Telangana's debt is under control because it is within the FRBM limit.\"", f: "Partly true. On-budget debt is 29.0% of GSDP (2026–27 BE), but CAG found that adding off-budget loans took 2024–25 debt to 34.29% of GSDP, above the 32.8% ceiling." },
+    { c: "\"The interest burden has disappeared.\"", f: "Not quite. On-budget interest fell from ₹27,803 crore (2024–25 actual) to ₹19,369 crore (2025–26 RE) after restructuring, but interest is still a yearly bill, and off-budget loans carry their own interest (about ₹11,592 crore in 2024–25, CESS estimate)." },
+    { c: "\"A rich state like Telangana has no money problems.\"", f: "High income and tight finances can exist together. Per-capita income is about twice the national figure, yet in 2024–25 spending exceeded revenue and the gap was filled by borrowing." },
+    { c: "\"Unemployment is low in Telangana.\"", f: "Depends on age. Overall unemployment was 5.0% in PLFS 2025, but youth (15–29) unemployment was 18.1%, above Andhra Pradesh (16.2%), Tamil Nadu (14.1%) and Karnataka (8.6%)." },
+    { c: "\"Prices are not rising much.\"", f: "In November 2026 Telangana's inflation was 6.68%, above the all-India 6.17%, and food and beverage prices rose 10.05% in a year." },
+    { c: "\"Budget announcements show what will be spent.\"", f: "Not always. Revenue receipts fell short of budget estimates by 24% in 2024–25, and several heads were revised down during 2025–26." }
+  ],
+  means: {
+    verdict: "On paper Telangana stays within its borrowing limits, but once loans taken by state companies are counted, the debt crosses the safety limit.",
+    household: "For every ₹100 the state earned in 2024–25, it spent about ₹130 and borrowed about ₹29 to cover the gap.",
+    borrowing: "Every person in Telangana carries about ₹2.07 lakh of the state's total debt, including loans of state companies — about ₹8.28 lakh for a family of four.",
+    interest: "Out of every ₹100 of revenue in 2024–25, about ₹17 went to interest on loans — money that built nothing new.",
+    promises: "Of every ₹100 of revenue the budget promised for 2024–25, only about ₹76 actually came in, so some planned spending had to be cut.",
+    compare: "Compared with its neighbours, Telangana has lower on-budget debt than Andhra Pradesh, but higher unemployment — especially among young people — than all three neighbours.",
+    goingwell: "Telangana does well on incomes, deficit limits and power-company losses, while jobs for young people and spending on schools and hospitals still need attention.",
+    jobs: "About 18 of every 100 young people aged 15–29 who were looking for work in Telangana could not find a job in 2025.",
+    prices: "A ₹10,000 monthly grocery bill from a year ago costs about ₹11,005 today, because food prices in Telangana rose 10.05%.",
+    waste: "Several big projects cost far more than planned and delivered less than promised, so each rupee spent bought less value than it should have.",
+    scorecard: "Good digital services help, but slow processes and high youth unemployment mean public money does not always reach people on time.",
+    myths: "Headlines can be true on paper and still incomplete — always ask which debt, which year and which age group a number refers to.",
+    mla: "These five questions turn the numbers on this page into something you can ask your representative directly.",
+    share: "Share a clear, sourced number with your family or group so more people can understand the state's money.",
+    sources: "Every figure links to its source, so you can check it yourself before sharing it."
+  },
+  cards: [
+    { id: "debt", title: "Total debt per person", value: "₹2.07 lakh", meaning: "Every Telangana resident's share of the ₹8 lakh crore total debt, including state companies (Dec 2025).", source: "Socio-Economic Outlook 2026", tone: "#c62828" },
+    { id: "interest", title: "Interest per ₹100 of revenue", value: "₹17", meaning: "Out of every ₹100 of revenue in 2024–25, about ₹17 went to on-budget interest.", source: "PRS Budget Analysis 2026–27", tone: "#c62828" },
+    { id: "hidden", title: "Debt with hidden loans", value: "34.29%", meaning: "Debt including off-budget loans was 34.29% of GSDP in 2024–25, above the 32.8% limit.", source: "CAG Finance Accounts 2024–25", tone: "#b45309" },
+    { id: "youth", title: "Youth unemployment", value: "18.1%", meaning: "About 18 of every 100 young people (15–29) looking for work were unemployed in 2025.", source: "PLFS 2025", tone: "#c62828" },
+    { id: "food", title: "Food inflation", value: "10.05%", meaning: "Food and beverage prices in Telangana rose 10.05% in the year to November 2026.", source: "MoSPI CPI, Nov 2026", tone: "#b45309" },
+    { id: "edu", title: "Education budget share", value: "9.8%", meaning: "Telangana spends 9.8% of its budget on education, against a 14.5% average for states.", source: "PRS Budget Analysis 2026–27", tone: "#0071e3" }
+  ]
+};
+
+/* ---------------- Language ---------------- */
+let LANG = "en";
+const TE = window.TE_DICT || {};
+const origText = new WeakMap();
+const lastSet = new WeakMap();
+
+function tr(s) {
+  if (LANG !== "te") return s;
+  return TE[s] !== undefined ? TE[s] : s;
+}
+
+function translateNode(node) {
+  const cur = node.nodeValue;
+  if (!cur || !cur.trim()) return;
+  let orig = origText.get(node);
+  if (orig === undefined || (cur !== lastSet.get(node) && cur !== orig)) {
+    orig = cur;
+    origText.set(node, orig);
+  }
+  let key = orig.trim();
+  const qm = TE[key] === undefined ? key.match(/^[\u201C"](.+)[\u201D"]$/) : null;
+  if (qm) key = qm[1];
+  let out = orig;
+  if (LANG === "te") {
+    if (TE[key] !== undefined) {
+      out = orig.replace(key, () => TE[key]);
+    } else {
+      let m;
+      if ((m = key.match(/^Monthly Spending for Every ₹1,00,000 Earned \((.+)\)$/))) {
+        const modeTe = { "2024–25 Actuals": "2024–25 వాస్తవాలు", "2026–27 Plan": "2026–27 ప్రణాళిక" };
+        out = "సంపాదించిన ప్రతి ₹1,00,000కు నెలవారీ ఖర్చు (" + (modeTe[m[1]] || TE[m[1]] || m[1]) + ")";
+      } else if ((m = key.match(/^Spends (₹[\d,]+)$/))) {
+        out = "ఖర్చు " + m[1];
+      } else if ((m = key.match(/^\+(₹[\d,]+)\/mo \(\+(₹[\d,]+)\/yr\)$/))) {
+        out = "+" + m[1] + "/నెల (+" + m[2] + "/సంవత్సరం)";
+      } else if ((m = key.match(/^\+(₹[\d,]+)\/mo extra needed$/))) {
+        out = "+" + m[1] + "/నెల అదనంగా అవసరం";
+      } else if ((m = key.match(/^TS ([\d.]+)%$/))) {
+        out = "తెలంగాణ " + m[1] + "%";
+      } else if ((m = key.match(/^India ([\d.]+)%$/))) {
+        out = "భారత్ " + m[1] + "%";
+      } else if ((m = key.match(/^Telangana \(Avg ([\d.]+)%\)$/))) {
+        out = "తెలంగాణ (సగటు " + m[1] + "%)";
+      } else if ((m = key.match(/^All-India \(Avg ([\d.]+)%\)$/))) {
+        out = "అఖిల భారత (సగటు " + m[1] + "%)";
+      } else if ((m = key.match(/^TS ([\d.]+)% \(IN ([\d.]+)%\)$/))) {
+        out = "తెలంగాణ " + m[1] + "% (భారత్ " + m[2] + "%)";
+      }
+    }
+  }
+  if (node.nodeValue !== out) node.nodeValue = out;
+  lastSet.set(node, out);
+}
+
+let applyingLang = false;
+function applyLanguage() {
+  applyingLang = true;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode(n) {
+      const p = n.parentNode;
+      if (!p) return NodeFilter.FILTER_REJECT;
+      const tag = p.nodeName;
+      if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT") return NodeFilter.FILTER_REJECT;
+      if (p.closest && p.closest("[data-no-translate]")) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(translateNode);
+  document.documentElement.lang = LANG === "te" ? "te" : "en";
+  document.querySelectorAll(".lang-toggle button").forEach(b => b.classList.toggle("active", b.dataset.lang === LANG));
+  applyingLang = false;
+}
+
+function setLanguage(lang) {
+  LANG = lang === "te" ? "te" : "en";
+  try { localStorage.setItem("ts_dashboard_lang", LANG); } catch (e) {}
+  stopSpeaking();
+  applyLanguage();
+  drawAllShareCards();
+}
+
+/* ---------------- Comparison / going well / myths ---------------- */
+function renderCompare() {
+  document.getElementById("compareBody").innerHTML = EXTRA.compare.map(r => {
+    const best = r.better === "low" ? Math.min(...r.v) : Math.max(...r.v);
+    const worst = r.better === "low" ? Math.max(...r.v) : Math.min(...r.v);
+    const cells = r.v.map((v, i) => {
+      const cls = v === best ? "best" : (v === worst ? "worst" : "");
+      return `<td class="right num ${cls} ${i === 0 ? "ts-col" : ""}">${r.f[i]}</td>`;
+    }).join("");
+    return `<tr><td><strong>${r.label}</strong><span class="yr">${r.year}</span></td>${cells}<td class="right num">${r.avg}${r.avgYear ? `<span class="yr">${r.avgYear}</span>` : ""}</td></tr>`;
+  }).join("");
+}
+
+function renderGoingWell() {
+  document.getElementById("goingWellGrid").innerHTML = EXTRA.goingWell.map(g => `
+    <div class="good-card">
+      <h3>${g.t}</h3>
+      <p style="font-size:0.9rem; margin:0; color:var(--ink);">${g.d}</p>
+      <div class="src">Source: ${g.s}</div>
+    </div>`).join("");
+}
+
+function renderMyths() {
+  document.getElementById("mythList").innerHTML = EXTRA.myths.map(m => `
+    <div class="myth">
+      <div><span class="myth-label claim">Claim</span><div class="myth-claim">${m.c}</div></div>
+      <div><span class="myth-label fact">What the data shows</span><div class="myth-fact">${m.f}</div></div>
+    </div>`).join("");
+}
+
+/* ---------------- Means lines, listen buttons ---------------- */
+function addSectionExtras() {
+  document.querySelectorAll("main section").forEach(sec => {
+    const tools = document.createElement("div");
+    tools.className = "section-tools no-print";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "listen-btn";
+    btn.dataset.section = sec.id;
+    btn.innerHTML = '<span aria-hidden="true">▶</span> <span class="listen-label">Listen</span>';
+    btn.setAttribute("aria-label", "Listen to this section");
+    btn.addEventListener("click", () => toggleSpeak(sec, btn));
+    tools.appendChild(btn);
+    sec.insertBefore(tools, sec.firstChild);
+
+    const note = document.createElement("p");
+    note.className = "voice-note no-print";
+    note.hidden = true;
+    sec.insertBefore(note, tools.nextSibling);
+
+    const text = EXTRA.means[sec.id];
+    if (text) {
+      const m = document.createElement("div");
+      m.className = "means";
+      m.innerHTML = "<strong>What this means for you:</strong> " + text;
+      sec.appendChild(m);
+    }
+  });
+}
+
+/* ---------------- Speech ---------------- */
+let speakingSection = null;
+function voicesReady() {
+  try { return window.speechSynthesis ? window.speechSynthesis.getVoices() : []; } catch (e) { return []; }
+}
+function pickVoice(lang) {
+  const vs = voicesReady();
+  if (lang === "te") {
+    return vs.find(v => /^te(-|_|$)/i.test(v.lang)) || null;
+  }
+  return vs.find(v => /^en-IN/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+}
+function setListenState(btn, playing) {
+  btn.classList.toggle("playing", playing);
+  btn.innerHTML = playing ? '<span aria-hidden="true">■</span> <span class="listen-label">Stop</span>' : '<span aria-hidden="true">▶</span> <span class="listen-label">Listen</span>';
+  applyLanguage();
+}
+function stopSpeaking() {
+  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+  document.querySelectorAll(".listen-btn.playing").forEach(b => setListenState(b, false));
+  speakingSection = null;
+}
+function sectionText(sec) {
+  const clone = sec.cloneNode(true);
+  clone.querySelectorAll(".no-print, .listen-btn, .voice-note, canvas, script, style").forEach(n => n.remove());
+  return (clone.textContent || "").replace(/\s+/g, " ").trim();
+}
+function toggleSpeak(sec, btn) {
+  const note = btn.parentNode.nextSibling;
+  if (!("speechSynthesis" in window)) {
+    if (note && note.classList) { note.hidden = false; note.textContent = "Read-aloud is not supported in this browser."; applyLanguage(); }
+    return;
+  }
+  if (speakingSection === sec.id) { stopSpeaking(); return; }
+  stopSpeaking();
+  const u = new SpeechSynthesisUtterance(sectionText(sec));
+  if (LANG === "te") {
+    const v = pickVoice("te");
+    u.lang = "te-IN";
+    if (v) { u.voice = v; if (note && note.classList) note.hidden = true; }
+    else if (note && note.classList) { note.hidden = false; note.textContent = "No Telugu voice is installed on this device, so this section is read in the default voice."; }
+  } else {
+    const v = pickVoice("en");
+    u.lang = v ? v.lang : "en-IN";
+    if (v) u.voice = v;
+    if (note && note.classList) note.hidden = true;
+  }
+  u.onend = () => { if (speakingSection === sec.id) { setListenState(btn, false); speakingSection = null; } };
+  u.onerror = (e) => { if (e && e.error === "interrupted") return; if (speakingSection === sec.id) { setListenState(btn, false); speakingSection = null; } };
+  speakingSection = sec.id;
+  setListenState(btn, true);
+  window.speechSynthesis.speak(u);
+}
+
+/* ---------------- Share cards ---------------- */
+function wrapText(ctx, text, maxWidth) {
+  const words = text.split(" ");
+  const lines = [];
+  let line = "";
+  words.forEach(w => {
+    const test = line ? line + " " + w : w;
+    if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = w; }
+    else line = test;
+  });
+  if (line) lines.push(line);
+  return lines;
+}
+
+function drawShareCard(canvas, card) {
+  const ctx = canvas.getContext("2d");
+  const W = 1080;
+  canvas.width = W; canvas.height = W;
+  const font = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Nirmala UI', 'Noto Sans Telugu', 'Hind Guntur', Arial, sans-serif";
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, W, W);
+  ctx.fillStyle = card.tone;
+  ctx.fillRect(0, 0, W, 28);
+  ctx.fillStyle = "#1d1d1f";
+  ctx.fillRect(72, 84, 64, 64);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "700 38px " + font;
+  ctx.textAlign = "center";
+  ctx.fillText("₹", 104, 130);
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#1d1d1f";
+  ctx.font = "600 34px " + font;
+  ctx.fillText(tr("Telangana's Money, Explained"), 156, 128);
+
+  ctx.fillStyle = "#515154";
+  ctx.font = "600 40px " + font;
+  ctx.fillText(tr(card.title), 72, 290);
+
+  ctx.fillStyle = card.tone;
+  let valueSize = 190;
+  ctx.font = "800 " + valueSize + "px " + font;
+  while (ctx.measureText(tr(card.value)).width > W - 144 && valueSize > 70) { valueSize -= 6; ctx.font = "800 " + valueSize + "px " + font; }
+  ctx.fillText(tr(card.value), 68, 500);
+
+  ctx.fillStyle = "#1d1d1f";
+  ctx.font = "400 48px " + font;
+  const lines = wrapText(ctx, tr(card.meaning), W - 144);
+  lines.slice(0, 5).forEach((l, i) => ctx.fillText(l, 72, 610 + i * 66));
+
+  ctx.fillStyle = "#e5e5ea";
+  ctx.fillRect(72, 900, W - 144, 2);
+  ctx.fillStyle = "#6e6e73";
+  ctx.font = "400 28px " + font;
+  ctx.fillText(tr("Source:") + " " + tr(card.source), 72, 950);
+  ctx.fillStyle = "#0071e3";
+  ctx.font = "500 28px " + font;
+  ctx.fillText("aimpactni-create.github.io/telangana-finance-dashboard", 72, 990);
+  ctx.fillStyle = "#1d1d1f";
+  ctx.font = "600 28px " + font;
+  ctx.fillText(tr("Built by PNCDNC AI Team"), 72, 1036);
+}
+
+function renderShareCards() {
+  document.getElementById("shareGrid").innerHTML = EXTRA.cards.map(c => `
+    <div class="share-card">
+      <canvas id="share-${c.id}" width="1080" height="1080" role="img" aria-label="${c.title}"></canvas>
+      <div class="share-actions no-print">
+        <button type="button" class="btn-outline" data-dl="${c.id}">Download</button>
+        <button type="button" class="btn-solid" data-sh="${c.id}">Share</button>
+      </div>
+    </div>`).join("");
+  drawAllShareCards();
+  document.querySelectorAll("[data-dl]").forEach(b => b.addEventListener("click", () => downloadCard(b.dataset.dl)));
+  document.querySelectorAll("[data-sh]").forEach(b => b.addEventListener("click", () => shareCard(b.dataset.sh)));
+}
+
+function drawAllShareCards() {
+  if (!document.getElementById("shareGrid")) return;
+  EXTRA.cards.forEach(c => {
+    const cv = document.getElementById("share-" + c.id);
+    if (cv) drawShareCard(cv, c);
+  });
+}
+
+function cardBlob(id) {
+  return new Promise(res => document.getElementById("share-" + id).toBlob(res, "image/png"));
+}
+
+async function downloadCard(id) {
+  const blob = await cardBlob(id);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "telangana-" + id + "-card.png";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+async function shareCard(id) {
+  const card = EXTRA.cards.find(c => c.id === id);
+  const text = tr(card.title) + ": " + card.value + " — " + tr(card.meaning) + " " + PAGE_URL;
+  try {
+    const blob = await cardBlob(id);
+    const file = new File([blob], "telangana-" + id + "-card.png", { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+      await navigator.share({ files: [file], title: tr(card.title), text });
+      return;
+    }
+  } catch (e) { /* fall through to WhatsApp link */ }
+  window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+}
+
+/* ---------------- Init additions ---------------- */
+function initAdditions() {
+  renderCompare();
+  renderGoingWell();
+  renderMyths();
+  addSectionExtras();
+  renderShareCards();
+
+  document.querySelectorAll(".lang-toggle button").forEach(b => b.addEventListener("click", () => setLanguage(b.dataset.lang)));
+  const pb = document.getElementById("printBtn");
+  if (pb) pb.addEventListener("click", () => window.print());
+
+  let saved = "en";
+  try { saved = localStorage.getItem("ts_dashboard_lang") || "en"; } catch (e) {}
+  LANG = saved === "te" ? "te" : "en";
+  applyLanguage();
+
+  const obs = new MutationObserver(() => { if (!applyingLang) applyLanguage(); });
+  obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => drawAllShareCards());
+}
+
 </script>
 </body>
 </html>
