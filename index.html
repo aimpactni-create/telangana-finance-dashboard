@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telangana's Money, Explained Like a Household Budget</title>
+<style>
+  /* proportional scale tokens */
+  :root {
+    --bg: #ffffff;
+    --surface: #f5f5f7;
+    --surface-strong: #efeff2;
+    --border: #e5e5ea;
+    --border-strong: #d2d2d7;
+    --ink: #1d1d1f;
+    --ink-secondary: #515154;
+    --ink-muted: #6e6e73;
+
+    --blue: #0071e3;
+    --blue-bg: #edf5fe;
+    --blue-border: #c2dffb;
+
+    --green: #1d7a46;
+    --green-bg: #eaf6ef;
+    --green-border: #b7e1c7;
+
+    --amber: #b45309;
+    --amber-bg: #fef5e7;
+    --amber-border: #f5d09b;
+
+    --red: #c62828;
+    --red-bg: #fdecec;
+    --red-border: #f5bcbc;
+
+    /* proportional spacing scale */
+    --sp-1: 8px;
+    --sp-2: 13px;
+    --sp-3: 21px;
+    --sp-4: 34px;
+    --sp-5: 55px;
+    --sp-6: 89px;
+
+    /* proportional typography scale */
+    --text-xs: 0.78rem;
+    --text-sm: 0.88rem;
+    --text-base: 1rem;
+    --text-md: 1.24rem;
+    --text-lg: 1.62rem;
+    --text-xl: 2.62rem;
+
+    --radius-sm: 8px;
+    --radius-md: 13px;
+    --radius-lg: 21px;
+
+    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  a {
+    color: var(--blue);
+    text-decoration: none;
+  }
+  a:hover { text-decoration: underline; }
+
+  /* Sticky Top Navigation */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 10px var(--sp-3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-2);
+  }
+
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: var(--ink);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+  }
+
+  .state-select {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 5px 12px;
+    cursor: pointer;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 2px;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+
+  .nav-links a {
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--ink-secondary);
+    white-space: nowrap;
+    padding: 5px 9px;
+    border-radius: 999px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .nav-links a:hover {
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  /* Layout Container */
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 var(--sp-3);
+  }
+
+  section {
+    padding: var(--sp-5) 0;
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 68px;
+  }
+
+  section:last-of-type {
+    border-bottom: none;
+  }
+
+  /* Proportional 61.8 / 38.2 Grid */
+  .grid-prop, .grid-prop-rev, .grid-2, .grid-3, .grid-4 { min-width: 0; }
+  .grid-prop > *, .grid-prop-rev > *, .grid-2 > *, .grid-3 > *, .grid-4 > * { min-width: 0; }
+  .grid-prop {
+    display: grid;
+    grid-template-columns: 61.8fr 38.2fr;
+    gap: var(--sp-4);
+    align-items: start;
+  }
+
+  .grid-prop-rev {
+    display: grid;
+    grid-template-columns: 38.2fr 61.8fr;
+    gap: var(--sp-4);
+    align-items: start;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-3);
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-3);
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-2);
+  }
+
+  /* Typography */
+  .eyebrow {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--blue);
+    margin: 0 0 var(--sp-1) 0;
+  }
+
+  h1 {
+    font-size: var(--text-xl);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    margin: 0 0 var(--sp-2) 0;
+    color: var(--ink);
+  }
+
+  h2 {
+    font-size: var(--text-lg);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    margin: 0 0 var(--sp-1) 0;
+    color: var(--ink);
+  }
+
+  h3 {
+    font-size: var(--text-md);
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+    margin: 0 0 var(--sp-1) 0;
+    color: var(--ink);
+  }
+
+  .lead {
+    font-size: 1.08rem;
+    color: var(--ink-secondary);
+    margin: 0 0 var(--sp-3) 0;
+    max-width: 68ch;
+  }
+
+  .section-head {
+    margin-bottom: var(--sp-4);
+  }
+
+  /* Cards & Surfaces */
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-3);
+  }
+
+  .card-muted {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-3);
+  }
+
+  .card-green { background: var(--green-bg); border: 1px solid var(--green-border); border-radius: var(--radius-md); padding: var(--sp-3); }
+  .card-amber { background: var(--amber-bg); border: 1px solid var(--amber-border); border-radius: var(--radius-md); padding: var(--sp-3); }
+  .card-red   { background: var(--red-bg);   border: 1px solid var(--red-border);   border-radius: var(--radius-md); padding: var(--sp-3); }
+  .card-blue  { background: var(--blue-bg);  border: 1px solid var(--blue-border);  border-radius: var(--radius-md); padding: var(--sp-3); }
+
+  /* Traffic Light Verdict */
+  .hero {
+    padding-top: var(--sp-5);
+    padding-bottom: var(--sp-5);
+  }
+
+  .verdict-box {
+    border-radius: var(--radius-lg);
+    padding: var(--sp-4);
+    border: 2px solid var(--amber-border);
+    background: var(--amber-bg);
+  }
+
+  .traffic-lights {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 999px;
+    margin-bottom: var(--sp-2);
+  }
+
+  .light {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #e5e5ea;
+  }
+  .light.active-green { background: var(--green); }
+  .light.active-amber { background: var(--amber); }
+  .light.active-red   { background: var(--red); }
+
+  .verdict-label {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-left: 4px;
+  }
+
+  .verdict-title {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 var(--sp-2) 0;
+    letter-spacing: -0.02em;
+  }
+
+  .verdict-lines {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--ink);
+    font-size: 0.96rem;
+  }
+  .verdict-lines li { margin-bottom: var(--sp-1); }
+  .verdict-lines li:last-child { margin-bottom: 0; }
+
+  /* KPI Strips */
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-2) var(--sp-3);
+  }
+
+  .kpi-label {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+
+  .kpi-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+
+  .kpi-sub {
+    font-size: var(--text-xs);
+    color: var(--ink-secondary);
+    margin-top: 5px;
+    line-height: 1.35;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+  .badge-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+  .badge-red   { background: var(--red-bg);   color: var(--red);   border: 1px solid var(--red-border); }
+  .badge-blue  { background: var(--blue-bg);  color: var(--blue);  border: 1px solid var(--blue-border); }
+
+  /* Source Citation Tags */
+  .src {
+    display: block;
+    font-size: 0.74rem;
+    line-height: 1.45;
+    color: var(--ink-muted);
+    margin-top: 10px;
+  }
+  .src a {
+    color: var(--ink-muted);
+    border-bottom: 1px dotted var(--border-strong);
+  }
+  .src a:hover {
+    color: var(--blue);
+    text-decoration: none;
+    border-bottom-color: var(--blue);
+  }
+
+  /* Segmented Control Toggle */
+  .segmented {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .segmented button {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--ink-secondary);
+    background: transparent;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .segmented button.active {
+    background: #ffffff;
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+
+  /* CSS Horizontal Bars */
+  .bar-row {
+    margin-bottom: var(--sp-2);
+  }
+  .bar-row:last-child { margin-bottom: 0; }
+
+  .bar-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--sp-2);
+    font-size: var(--text-sm);
+    margin-bottom: 5px;
+  }
+
+  .bar-title { font-weight: 600; color: var(--ink); }
+  .bar-val { font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+  .bar-track {
+    width: 100%;
+    height: 12px;
+    background: var(--surface-strong);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  .fill-blue  { background: var(--blue); }
+  .fill-green { background: var(--green); }
+  .fill-amber { background: var(--amber); }
+  .fill-red   { background: var(--red); }
+  .fill-ink   { background: var(--ink); }
+  .fill-muted { background: #8e8e93; }
+
+  .bar-note {
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+    margin-top: 3px;
+  }
+
+  /* Tables */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  th, td {
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th {
+    background: var(--surface);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  td.right, th.right { text-align: right; }
+
+  /* Glossary Tooltip */
+  .term {
+    border-bottom: 1.5px dashed var(--blue);
+    color: inherit;
+    cursor: help;
+    font-weight: 500;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    display: inline;
+  }
+
+  .tooltip-pop {
+    position: fixed;
+    z-index: 200;
+    max-width: 310px;
+    background: var(--ink);
+    color: #ffffff;
+    font-size: var(--text-xs);
+    line-height: 1.45;
+    padding: 10px 13px;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+  }
+  .tooltip-pop.visible { opacity: 1; }
+  .tooltip-pop strong { display: block; margin-bottom: 3px; font-size: 0.82rem; color: #90c8ff; }
+
+  /* Score Grade Circle */
+  .grade-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    letter-spacing: -0.02em;
+  }
+
+  .score-meter {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    margin: var(--sp-2) 0;
+  }
+
+  /* MLA Question Cards */
+  .mla-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-3);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-2);
+  }
+
+  .mla-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--blue-bg);
+    color: var(--blue);
+    font-weight: 700;
+    font-size: var(--text-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .copy-btn {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--blue);
+    background: var(--blue-bg);
+    border: 1px solid var(--blue-border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .copy-btn:hover { background: var(--blue); color: #fff; }
+
+  /* Grocery Slider */
+  .slider-input {
+    width: 100%;
+    accent-color: var(--blue);
+    cursor: pointer;
+  }
+
+  /* Floating Text-Size Control */
+  .text-ctrl-wrap {
+    position: fixed;
+    right: 21px;
+    bottom: 21px;
+    z-index: 120;
+  }
+
+  .text-ctrl-toggle {
+    font-family: var(--font-sans);
+    background: var(--ink);
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    padding: 9px 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .text-ctrl-panel {
+    position: absolute;
+    right: 0;
+    bottom: 48px;
+    width: 248px;
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: var(--sp-2);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+    display: none;
+  }
+  .text-ctrl-panel.open { display: block; }
+
+  .text-ctrl-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .text-ctrl-btn {
+    font-family: var(--font-sans);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .text-ctrl-btn:hover { background: var(--surface-strong); }
+
+  /* Footer */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: var(--sp-4) 0 var(--sp-6) 0;
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+
+  .svg-chart {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .grid-prop, .grid-prop-rev, .grid-3, .grid-4 {
+      grid-template-columns: 1fr;
+    }
+    .grid-2 {
+      grid-template-columns: 1fr;
+    }
+    h1 { font-size: 1.95rem; }
+    h2 { font-size: 1.38rem; }
+    section { padding: var(--sp-4) 0; }
+    .topbar-inner { flex-wrap: wrap; gap: 6px; padding: 10px 14px; }
+    .brand-title { font-size: 0.88rem; }
+    .state-select { max-width: 148px; padding: 4px 8px; }
+    .container { padding: 0 14px; }
+    .mla-card { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Sticky Header -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-group">
+      <span class="brand-mark" aria-hidden="true">₹</span>
+      <span class="brand-title">State Money, Explained</span>
+      <select id="stateSelect" class="state-select" aria-label="Select Indian State">
+        <option value="telangana" selected>Telangana (Live)</option>
+        <option value="more" disabled>More states coming soon…</option>
+      </select>
+    </div>
+    <nav class="nav-links" aria-label="Dashboard sections">
+      <a href="#verdict">Verdict</a>
+      <a href="#household">₹1 Lakh Family</a>
+      <a href="#borrowing">Borrowing</a>
+      <a href="#interest">Interest</a>
+      <a href="#promises">Promised vs Spent</a>
+      <a href="#jobs">Jobs</a>
+      <a href="#prices">Prices</a>
+      <a href="#waste">Efficiency</a>
+      <a href="#scorecard">Scorecard</a>
+      <a href="#mla">Ask Your MLA</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- SECTION 1: HEADLINE VERDICT -->
+  <section id="verdict" class="hero">
+    <div class="grid-prop">
+      <div>
+        <p class="eyebrow">Public Finance Dashboard · Official Data Through 2026–27</p>
+        <h1 id="heroTitle">Telangana's Money, Explained Like a Household Budget</h1>
+        <p class="lead">
+          Budget books are written in dense accounting jargon. Here is where Telangana earns its money, who it borrows from, how much interest it pays, whether jobs are real, and what it all means for a regular family — backed by official CAG, PRS, MoSPI, and State Budget records.
+        </p>
+        <div class="grid-3" id="heroKpis"></div>
+        <div class="src">
+          Sources: <a href="https://prsindia.org/budgets/states/telangana-budget-analysis-2026-27" target="_blank" rel="noopener">PRS Budget Analysis 2026–27</a> ·
+          <a href="https://www.telangana.gov.in/wp-content/uploads/2026/05/FRBM_Fiscal_Policy_statement_2026-27.pdf" target="_blank" rel="noopener">Telangana FRBM 2026–27</a> ·
+          <a href="https://www.thehindu.com/news/national/telangana/tg-exceeded-ceiling-on-borrowings-in-2024-25-if-obbs-are-accounted-for-cag/article70810595.ece" target="_blank" rel="noopener">CAG Finance Accounts 2024–25</a>
+        </div>
+      </div>
+
+      <div class="verdict-box" aria-live="polite">
+        <div class="traffic-lights" aria-label="Traffic light financial health verdict: Amber — Stretched">
+          <span class="light" title="Healthy"></span>
+          <span class="light active-amber" title="Stretched"></span>
+          <span class="light" title="In Trouble"></span>
+          <span class="verdict-label">Verdict: Stretched</span>
+        </div>
+        <h2 class="verdict-title">Strong economy, but heavy hidden loans tighten the belt</h2>
+        <ul class="verdict-lines">
+          <li><strong>On paper, limits look met:</strong> 2026–27 <button class="term" data-term="fiscalDeficit">fiscal deficit</button> is budgeted at <strong class="num">3.0%</strong> of <button class="term" data-term="gsdp">GSDP</button> (right at the <button class="term" data-term="frbm">FRBM</button> cap), and on-budget debt is <strong class="num">29.0%</strong>.</li>
+          <li><strong>Hidden loans push it over:</strong> Adding <button class="term" data-term="obb">off-budget loans</button> (₹1.17 lakh cr), CAG found debt hit <strong class="num">34.29%</strong> of GSDP in 2024–25 (above the 32.8% limit). Total state + entity debt reached <strong class="num">₹8.00 lakh cr</strong> by Dec 2025.</li>
+          <li><strong>Thin cushion for shocks:</strong> Actual revenues missed budget targets by <strong class="num">21%–24%</strong> for years, while youth unemployment (<strong class="num">18.1%</strong>) and food inflation (<strong class="num">10.05%</strong>) squeeze ordinary families.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: IF TELANGANA WERE A FAMILY EARNING ₹1 LAKH A MONTH -->
+  <section id="household">
+    <div class="section-head" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:13px;">
+      <div>
+        <p class="eyebrow">Section 2 · The 10-Second Picture</p>
+        <h2>If Telangana Were a Family Earning ₹1,00,000 a Month</h2>
+        <p class="lead" style="margin-bottom:0;">
+          We scaled the state's entire <button class="term" data-term="revReceipts">revenue income</button> down to ₹1,00,000/month so every rupee of spending feels like a real household budget.
+        </p>
+      </div>
+      <div class="segmented" role="tablist" aria-label="Choose budget year for household view">
+        <button id="hhBtnActual" class="active" role="tab" aria-selected="true">2024–25 Actuals (Real)</button>
+        <button id="hhBtnBudget" role="tab" aria-selected="false">2026–27 Budget Plan</button>
+      </div>
+    </div>
+
+    <div class="grid-prop">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:13px; flex-wrap:wrap; gap:8px;">
+          <h3 id="hhChartHeading" style="margin:0;">Monthly Spending for Every ₹1,00,000 Earned</h3>
+          <span id="hhTotalBadge" class="badge badge-amber num">Spends ₹1,30,063</span>
+        </div>
+        <div id="householdBars"></div>
+        <div class="src">
+          Source: <a href="https://prsindia.org/budgets/states/telangana-budget-analysis-2026-27" target="_blank" rel="noopener">PRS Legislative Research — Telangana Budget Analysis 2026–27 (Tables 1, 2, 3 &amp; 6)</a>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:21px;">
+        <div class="card-amber" id="hhSummaryBox"></div>
+        <div class="card-muted">
+          <h3>Where the ₹1,00,000 Salary Comes From</h3>
+          <div id="incomeSourceBars" style="margin-top:13px;"></div>
+          <div class="src">
+            Source: <a href="https://prsindia.org/budgets/states/telangana-budget-analysis-2026-27" target="_blank" rel="noopener">Telangana Annual Financial Statement 2026–27 via PRS</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: WHO IT BORROWS FROM + HIDDEN LOANS -->
+  <section id="borrowing">
+    <div class="section-head">
+      <p class="eyebrow">Section 3 · The Debt Picture</p>
+      <h2>Who Telangana Borrows From — On the Books and Off the Books</h2>
+      <p class="lead">
+        Like a household with both a bank home loan and separate loans taken in a cousin's name that the family still repays, Telangana has <strong>on-budget public debt</strong> and <strong>off-budget company loans</strong>.
+      </p>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:21px;" id="debtKpis"></div>
+
+    <div class="grid-prop">
+      <div class="card">
+        <h3>On-Budget Debt by Lender (2025–26 Budget Estimate: ₹5.05 Lakh Cr)</h3>
+        <p style="font-size:0.86rem; color:var(--ink-secondary); margin:0 0 13px 0;">
+          Over four-fifths of Telangana's official borrowing comes from <button class="term" data-term="sdl">Open Market Loans (SDLs)</button> — state bonds bought by banks, LIC, mutual funds, and pension funds at <span class="num">7.07%–7.48%</span> interest, repayable up to 2055.
+        </p>
+        <div id="lenderBars"></div>
+        <div class="src">
+          Sources: <a href="https://www.thehindu.com/news/national/telangana/telanganas-public-debt-expected-to-cross-5-lakh-crore-by-2025-26-end/article69347905.ece" target="_blank" rel="noopener">Telangana Budget Documents 2025–26 via The Hindu (Mar 2025)</a> ·
+          <a href="https://www.thehindu.com/news/national/telangana/tg-exceeded-ceiling-on-borrowings-in-2024-25-if-obbs-are-accounted-for-cag/article70810595.ece" target="_blank" rel="noopener">CAG Finance Accounts 2024–25</a>
+        </div>
+      </div>
+
+      <div class="card-red">
+        <span class="badge badge-red">The Hidden Layer</span>
+        <h3 style="margin-top:8px;">Off-Budget Loans &amp; Guarantees: ₹2.42 Lakh Cr</h3>
+        <p style="font-size:0.88rem; color:var(--ink); margin:0 0 13px 0;">
+          State-owned corporations borrowed heavily with government guarantees. Contingent liabilities jumped <strong class="num">1,222%</strong> from ₹18,265 cr in 2014–15 to <strong class="num">₹2,41,743 cr</strong> (14% of GSDP) as of Feb 28, 2026.
+        </p>
+        <div class="card" style="margin-bottom:13px; padding:13px;">
+          <div style="font-weight:700; font-size:0.9rem;">1. Serviced from State Budget (OBBs): <span class="num" style="color:var(--red);">₹1,16,234 cr</span></div>
+          <div style="font-size:0.82rem; color:var(--ink-secondary); margin-top:4px;">
+            84% is in 3 water/irrigation entities: Kaleshwaram Irrigation Project Corp (KIPCL), TS Water Resources Infra Dev Corp, and Mission Bhagiratha Drinking Water Corp.
+          </div>
+        </div>
+        <div class="card" style="padding:13px;">
+          <div style="font-weight:700; font-size:0.9rem;">2. Guaranteed, Serviced by Entities: <span class="num" style="color:var(--amber);">₹1,25,670 cr</span></div>
+          <div style="font-size:0.82rem; color:var(--ink-secondary); margin-top:4px;">
+            92% sits in Civil Supplies Corporation, Power DISCOMs, and TGIIC. If these bodies default, taxpayers must step in.
+          </div>
+        </div>
+        <div class="src">
+          Sources: <a href="https://www.deccanherald.com/india/telangana/telanganas-liabilities-stand-at-rs-56-lakh-crore-4223023" target="_blank" rel="noopener">CESS Public Finances Report (Nov 2026)</a> ·
+          <a href="https://prsindia.org/budgets/states/telangana-budget-analysis-2026-27" target="_blank" rel="noopener">PRS 2026–27 (Guarantees as of Feb 2026)</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Debt Growth SVG Chart -->
+    <div class="card" style="margin-top:21px;">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:13px;">
+        <h3 style="margin:0;">How Telangana's Debt Grew Since Formation (2014–15 to 2026–27)</h3>
+        <span style="font-size:0.78rem; color:var(--ink-muted);">Only officially verified benchmark years shown (no interpolated guesses)</span>
+      </div>
+      <div id="debtTrendSvg"></div>
+      <div class="src">
+        Sources: <a href="https://www.deccanherald.com/india/telangana/telanganas-liabilities-stand-at-rs-56-lakh-crore-4223023" target="_blank" rel="noopener">CESS 2026 (2014–15 &amp; 2024–25)</a> ·
+        <a href="https://www.business-standard.com/india-news/telangana-s-total-debt-stands-at-8-trn-as-of-dec-2025-govt-report-126032200090_1.html" target="_blank" rel="noopener">Socio-Economic Outlook 2026 (Dec 2025 ₹8 lakh cr total)</a> ·
+        <a href="https://nfprc.org/publications/telangana-budget-analysis-2026-27.html" target="_blank" rel="noopener">2026–27 BE (₹5.62 lakh cr on-budget)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: THE INTEREST BILL -->
+  <section id="interest">
+    <div class="section-head">
+      <p class="eyebrow">Section 4 · The EMI Cost</p>
+      <h2>The Interest Bill: Money Spent Without Buying Anything New</h2>
+      <p class="lead">
+        Interest is like paying only the monthly EMI interest on a credit card — it buys zero new schools, zero new hospital beds, and does not reduce the loan principal by a single rupee.
+      </p>
+    </div>
+
+    <div class="grid-prop">
+      <div class="card">
+        <h3>Interest Paid Each Year (On-Budget vs Off-Budget)</h3>
+        <div id="interestSvg" style="margin-top:13px;"></div>
+        <p style="font-size:0.84rem; color:var(--ink-secondary); margin:13px 0 0 0;">
+          <strong>Why did budgeted interest drop in 2025–26 &amp; 2026–27?</strong> Per the 2026–27 Budget Speech (PRS), the state restructured high-cost loans to lower interest rates and stretch repayment over more years. However, CESS notes that in 2024–25, adding principal + off-budget SPV debt servicing pushed total debt servicing to <strong class="num">₹62,953 cr (26.8% of total receipts)</strong> — more than ₹1 in every ₹4 received.
+        </p>
+        <div class="src">
+          Sources: <a href="https://prsindia.org/budgets/states/telangana-budget-analysis-2026-27" target="_blank" rel="noopener">PRS 2026–27 (Table 3)</a> ·
+          <a href="https://www.deccanherald.com/india/telangana/telanganas-liabilities-stand-at-rs-56-lakh-crore-4223023" target="_blank" rel="noopener">CESS Public Finances Report (2026)</a>
+        </div>
+      </div>
+
+      <div class="card-blue">
+        <span class="badge badge-blue">What Else Could ₹27,803 Cr Pay For?</span>
+        <h3 style="margin-top:8px;">2024–25 On-Budget Interest Alone Could Have Paid For:</h3>
+        <div id="opportunityList" style="margin-top:13px;"></div>
+        <p style="font-size:0.82rem; color:var(--ink-secondary); margin:13px 0 0 0;">
+          That works out to <strong class="num">₹7,191 per person</strong> in Telangana every year just for on-budget interest (population 3.87 crore, 2026 projection).
+        </p>
+        <div class="src">
+          Source: <a href="https://prsindia.org/budgets/states/telangana-budget-analysis-2026-27" target="_blank" rel="noopener">2024–25 Actuals, Telangana Budget Documents via PRS</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: PROMISED VS ACTUALLY SPENT -->
+  <section id="promises">
+    <div class="section-head">
+      <p class="eyebrow">Section 5 · Budget Credibility</p>
+      <h2>Promised vs Actually Spent</h2>
+      <p class="lead">
+        A big budget announcement means little if the money never arrives. Between 2015–16 and 2023–24, Telangana's actual revenue fell <strong class="num">21%</strong> short of budget promises on average — and <strong class="num">24%</strong> short in 2024–25.
+      </p>
+    </div>
+
+    <div class="grid-prop">
+      <div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sector / Budget Head</th>
+                <th class="right">2024–25 Actual</th>
+                <th class="right">2025–26 Promised (BE)</th>
+                <th class="right">2025–26 Revised (RE)</th>
+                <th class="right">Gap (BE → RE)</th>
+              </tr>
+            </thead>
+            <tbody id="promiseTableBody"></tbody>
+          </table>
+        </div>
+        <div class="src">
+          Source: <a href="https://prsindia.org/budgets/states/telangana-budget-analysis-2026-27" target="_blank" rel="noopener">PRS Telangana Budget Analysis 2026–27 (Tables 2, 4 &amp; 5)</a>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:21px;">
+        <div class="card-amber">
+          <h3>Why Spending Gets Cut Mid-Year</h3>
+          <p style="font-size:0.86rem; color:var(--ink); margin:0 0 13px 0;">
+            In 2024–25, every major revenue stream except central tax share missed its budget estimate:
+          </p>
+          <div id="revShortfallBars"></div>
+        </div>
+
+        <div class="card-muted">
+          <h3>How Telangana Compares With Other States (2026–27 BE)</h3>
+          <p style="font-size:0.84rem; color:var(--ink-secondary); margin:0 0 13px 0;">
+            Share of total budget spent on basics vs the 31-state average (2025–26 BE):
+          </p>
+          <div id="stateCompareBars"></div>
+          <div class="src">
+            Source: <a href="https://prsindia.org/budgets/states/telangana-budget-analysis-2026-27" target="_blank" rel="noopener">PRS Annexure 1 (2026–27)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: JOBS — ON PAPER VS REAL -->
+  <section id="jobs">
+    <div class="section-head">
+      <p class="eyebrow">Section 6 · Employment Reality Check</p>
+      <h2>Jobs: What Is Claimed vs What Surveys Measure</h2>
+      <p class="lead">
+        Press releases count investment MoUs and exam notifications. Independent national surveys (<button class="term" data-term="plfs">PLFS</button>) and provident-fund payroll records (<button class="term" data-term="epfo">EPFO</button>) measure whether people actually have steady jobs.
+      </p>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:21px;" id="jobKpis"></div>
+
+    <div class="grid-prop">
+      <div class="card">
+        <h3>Youth Unemployment (Age 15–29) Keeps Climbing</h3>
+        <p style="font-size:0.86rem; color:var(--ink-secondary); margin:0 0 13px 0;">
+          Nearly <strong>1 in 5 young adults in urban Telangana</strong> looking for work cannot find a job — and nearly <strong>1 in 4 urban young women (23.6%)</strong> are unemployed.
+        </p>
+        <div id="youthChartSvg"></div>
+        <div style="margin-top:13px; padding-top:13px; border-top:1px solid var(--border); font-size:0.84rem; color:var(--ink-secondary);">
+          <strong>What kind of jobs exist? (PLFS 2025):</strong>
+          <span class="num">52.1%</span> of workers are self-employed (62.3% in rural areas), and only <strong class="num">27.1%</strong> hold regular salaried jobs (12.4% rural, 53.3% urban).
+        </div>
+        <div class="src">
+          Sources: <a href="https://indialabourobservatory.com/data/plfs-2025/states/" target="_blank" rel="noopener">PLFS 2025 (MoSPI unit-level records via India Labour Observatory)</a> ·
+          <a href="https://telanganatoday.com/youth-joblessness-surges-in-telangana" target="_blank" rel="noopener">PLFS 2021–24 trend</a>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:21px;">
+        <div class="card">
+          <h3>Claims vs Measurable Evidence</h3>
+          <div style="font-size:0.86rem; color:var(--ink); display:flex; flex-direction:column; gap:11px; margin-top:8px;">
+            <div>
+              <span class="badge badge-blue">Govt Recruitment</span>
+              <p style="margin:5px 0 0 0;">State reported <strong class="num">67,763</strong> direct recruitment posts completed since Dec 2023 (including earlier notifications) + 16 new notifications for <strong class="num">31,798</strong> posts (<strong class="num">16,978</strong> filled by Mar 2026). <a href="https://www.thehindu.com/news/national/telangana/telangana-issued-16-notifications-to-fill-31798-posts-recruitment-for-67763-direct-posts-completed-since-congress-formed-govt-bhatti/article70783449.ece" target="_blank" rel="noopener">The Hindu (Mar 2026)</a></p>
+            </div>
+            <div>
+              <span class="badge badge-green">Formal Private Payroll</span>
+              <p style="margin:5px 0 0 0;">Telangana is among the top 8 states adding <strong class="num">&gt;5%</strong> of India's net monthly EPFO formal payroll (e.g., June 2025 India record of 21.89 lakh net additions). <em>Caveat: EPFO tracks PF accounts, including job switchers.</em> <a href="https://www.deccanchronicle.com/southern-states/telangana/telangana-adds-5-per-cent-of-total-net-payroll-of-epfo-in-june-1898626" target="_blank" rel="noopener">EPFO / Deccan Chronicle (Aug 2025)</a></p>
+            </div>
+            <div>
+              <span class="badge badge-amber">Investments (Data Gap)</span>
+              <p style="margin:5px 0 0 0;">TG-iPASS approved industrial investments fell from <strong class="num">₹28,100 cr</strong> (2023–24) to <strong class="num">₹13,730 cr</strong> (2024–25). Summit MoU realisation is politically disputed; <strong>no independent public audit</strong> tracks MoUs to grounded factories. <a href="https://telanganatoday.com/new-industries-industrial-investments-fall-drastically-during-congress-rule" target="_blank" rel="noopener">TG-iPASS report (Oct 2025)</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-blue">
+          <h3>How to Check Job Claims Yourself</h3>
+          <ol style="margin:8px 0 0 0; padding-left:18px; font-size:0.84rem; color:var(--ink);">
+            <li style="margin-bottom:5px;"><strong>Check PLFS on mospi.gov.in:</strong> Look at <em>Youth Unemployment (15–29)</em> and <em>Regular Salaried Share</em>, not just headline job counts.</li>
+            <li style="margin-bottom:5px;"><strong>Check EPFO Monthly Payroll PDFs:</strong> Compare <em>new first-time subscribers</em> vs re-entrants in Telangana.</li>
+            <li style="margin-bottom:5px;"><strong>Check TGPSC Appointment Orders:</strong> Count joined candidates, not just exam notifications.</li>
+            <li><strong>Ask for Grounded Investment:</strong> An MoU is a letter of intent — ask for land allotted, power connection, and commercial production date.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: PRICES YOU FEEL (INFLATION) -->
+  <section id="prices">
+    <div class="section-head">
+      <p class="eyebrow">Section 7 · Kitchen-Table Impact</p>
+      <h2>Prices You Feel: Telangana Inflation vs India</h2>
+      <p class="lead">
+        In November 2026, Telangana's retail inflation (<button class="term" data-term="cpi">CPI</button>) stood at <strong class="num">6.68%</strong> — higher than India's <strong class="num">6.17%</strong> and ranking <strong>7th highest</strong> among 36 states &amp; UTs. Across Jan–Nov 2026, Telangana averaged <strong class="num">6.12%</strong> vs India's <strong class="num">4.38%</strong>.
+      </p>
+    </div>
+
+    <div class="grid-prop">
+      <div class="card">
+        <h3>2026 Month-by-Month Inflation: Telangana vs All-India</h3>
+        <p style="font-size:0.82rem; color:var(--ink-muted); margin:0 0 13px 0;">
+          MoSPI CPI (Base 2024=100, Jan–Nov 2026). Dashed red line marks RBI's 6% upper tolerance limit.
+        </p>
+        <div id="cpiChartSvg"></div>
+        <div class="grid-3" style="margin-top:13px;">
+          <div class="kpi">
+            <div class="kpi-label">Rural Telangana (Nov 2026)</div>
+            <div class="kpi-value num" style="color:var(--red);">7.29%</div>
+            <div class="kpi-sub">Above RBI's 6% cap</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Urban Telangana (Nov 2026)</div>
+            <div class="kpi-value num" style="color:var(--amber);">6.22%</div>
+            <div class="kpi-sub">Slightly above 6% cap</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Food &amp; Beverages (Nov 2026)</div>
+            <div class="kpi-value num" style="color:var(--red);">10.05%</div>
+            <div class="kpi-sub">vs 8.64% All-India</div>
+          </div>
+        </div>
+        <div class="src">
+          Source: <a href="https://indiainflation.com/cpi/state/telangana" target="_blank" rel="noopener">MoSPI State CPI (Base 2024=100) via IndiaInflation (Nov 2026)</a>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:21px;">
+        <div class="card-amber">
+          <span class="badge badge-amber">Interactive Calculator</span>
+          <h3 style="margin-top:8px;">What Happened to Your Monthly Grocery Bill?</h3>
+          <label for="grocerySlider" style="display:block; font-size:0.84rem; color:var(--ink-secondary); margin-bottom:6px;">
+            Your monthly kitchen budget a year ago: <strong id="groceryBaseLabel" class="num" style="color:var(--ink);">₹10,000</strong>
+          </label>
+          <input id="grocerySlider" class="slider-input" type="range" min="5000" max="50000" step="1000" value="10000">
+          <div class="grid-2" style="margin-top:13px;">
+            <div class="card" style="padding:13px;">
+              <div class="kpi-label">Today (at 10.05% food CPI)</div>
+              <div id="groceryNow" class="kpi-value num" style="color:var(--red); font-size:1.35rem;">₹11,005</div>
+              <div id="groceryDiff" class="kpi-sub num">+₹1,005/mo (+₹12,060/yr)</div>
+            </div>
+            <div class="card" style="padding:13px;">
+              <div class="kpi-label">3-Year Drift (at 6.12% avg)</div>
+              <div id="grocery3yr" class="kpi-value num" style="color:var(--amber); font-size:1.35rem;">₹11,951</div>
+              <div id="grocery3yrDiff" class="kpi-sub num">+₹1,951/mo extra needed</div>
+            </div>
+          </div>
+          <p style="font-size:0.76rem; color:var(--ink-muted); margin:10px 0 0 0;">
+            Note: MoSPI introduced a new 2024=100 CPI basket in Jan 2026; 3-year drift illustrates compounding at Telangana's 2026 average rate (6.12%).
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Fastest-Rising Categories (Nov 2026 YoY)</h3>
+          <div id="cpiCategoryBars" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: WHERE TIME, EFFORT, MONEY & ENERGY WERE WASTED -->
+  <section id="waste">
+    <div class="section-head">
+      <p class="eyebrow">Section 8 · Energy In vs Value Out</p>
+      <h2>Where Time, Effort, Money &amp; Energy Were Wasted</h2>
+      <p class="lead">
+        When a machine takes more energy in than the useful work it gives out, its efficiency is low. Public projects work the same way. Below are major CAG-audited projects scored transparently on <strong>Energy &amp; Money In vs Value Out</strong>.
+      </p>
+    </div>
+
+    <div class="card-muted" style="margin-bottom:21px; padding:13px 21px; font-size:0.84rem; color:var(--ink-secondary);">
+      <strong>How the Efficiency Score (0–100) is calculated:</strong> An illustrative composite based strictly on official audit findings — <strong>Cost Discipline</strong> (35 pts: original vs revised cost), <strong>Time &amp; Execution</strong> (25 pts: schedule adherence &amp; completion), and <strong>Delivered Value vs Energy/Operating Input</strong> (40 pts: CAG viability, power/subsidy drain, and actual output).
+    </div>
+
+    <div class="grid-2" id="efficiencyCards"></div>
+  </section>
+
+  <!-- SECTION 9: PEOPLE, PROCESS, TECHNOLOGY SCORECARD -->
+  <section id="scorecard">
+    <div class="section-head">
+      <p class="eyebrow">Section 9 · Governance Lens</p>
+      <h2>People, Process &amp; Technology Scorecard</h2>
+      <p class="lead">
+        Money is only half the story. How well does the state manage its <strong>People</strong>, its <strong>Processes</strong>, and its <strong>Technology</strong>? Each grade is tied directly to public evidence.
+      </p>
+    </div>
+
+    <div class="grid-3" id="pptCards"></div>
+  </section>
+
+  <!-- SECTION 10: FIVE QUESTIONS TO ASK YOUR MLA -->
+  <section id="mla">
+    <div class="section-head">
+      <p class="eyebrow">Section 10 · Citizen Action</p>
+      <h2>Five Simple Questions to Ask Your MLA</h2>
+      <p class="lead">
+        Democracy works best when citizens ask specific, data-backed questions. Click <strong>Copy</strong> on any question to share it at a town hall, on WhatsApp, or in a community group.
+      </p>
+    </div>
+
+    <div id="mlaList"></div>
+  </section>
+
+  <!-- SOURCES & DATA GAPS -->
+  <section id="sources">
+    <div class="section-head">
+      <p class="eyebrow">Transparency &amp; Verification</p>
+      <h2>Official Sources, Data Gaps &amp; Caveats</h2>
+      <p class="lead">
+        Every number on this page comes from a public government document, statutory audit, or verified national survey. Where official data is missing or disputed, we state it plainly instead of guessing.
+      </p>
+    </div>
+
+    <div class="grid-prop">
+      <div class="card">
+        <h3>Primary Sources Used</h3>
+        <ul id="sourceList" style="margin:10px 0 0 0; padding-left:18px; font-size:0.86rem; line-height:1.65;"></ul>
+      </div>
+
+      <div class="card-muted">
+        <h3>Known Data Gaps &amp; Caveats</h3>
+        <ul style="margin:10px 0 0 0; padding-left:18px; font-size:0.84rem; color:var(--ink-secondary); line-height:1.6;">
+          <li style="margin-bottom:8px;"><strong>Budget Estimates (BE) vs Actuals:</strong> 2026–27 figures are projections. Because Telangana has historically missed revenue estimates by 21%–24%, we default the Household Budget to <strong>2024–25 Actuals</strong> and let you toggle to 2026–27 BE.</li>
+          <li style="margin-bottom:8px;"><strong>On-Budget vs Total Debt:</strong> Different reports cite ₹4.59L cr, ₹5.62L cr, or ₹8.00L cr depending on whether off-budget SPV loans and entity guarantees are included. We show all three layers separately.</li>
+          <li style="margin-bottom:8px;"><strong>MoU-to-Factory Conversion:</strong> No unified, independently audited state registry publishes how much of announced summit MoUs actually resulted in grounded factories and permanent jobs.</li>
+          <li style="margin-bottom:8px;"><strong>CPI Series Change:</strong> MoSPI shifted the Consumer Price Index base year from 2012 to 2024=100 in January 2026, so 2026 rates cannot be directly chained to 2025 rates.</li>
+          <li><strong>Efficiency Scores:</strong> Project efficiency scores (0–100) are an educational synthesis of CAG audit metrics, not an official government rating.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <strong>Built by PNCDNC AI Team</strong> · Neutral, citizen-first public finance education.
+    </div>
+    <div>
+      Data verified as of Jan 2027 · Offline-ready single-file dashboard · Designed for all Indian states
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Text-Size Control -->
+<div class="text-ctrl-wrap" aria-label="Text size control">
+  <div id="textCtrlPanel" class="text-ctrl-panel" role="dialog" aria-label="Adjust text size">
+    <div style="font-size:0.78rem; font-weight:700; color:var(--ink-muted); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:8px;">Text Size</div>
+    <div class="text-ctrl-row">
+      <button id="btnTextMinus" class="text-ctrl-btn" type="button" aria-label="Decrease text size">A−</button>
+      <span id="textScaleReadout" class="num" style="font-weight:700; font-size:0.95rem;">100%</span>
+      <button id="btnTextPlus" class="text-ctrl-btn" type="button" aria-label="Increase text size">A+</button>
+    </div>
+    <input id="textScaleSlider" class="slider-input" type="range" min="85" max="160" step="5" value="100" aria-label="Text size percentage slider">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+      <span style="font-size:0.72rem; color:var(--ink-muted);">85% – 160%</span>
+      <button id="btnTextReset" class="text-ctrl-btn" type="button" style="font-size:0.76rem; padding:4px 9px;">Reset</button>
+    </div>
+  </div>
+  <button id="textCtrlToggle" class="text-ctrl-toggle" type="button" aria-expanded="false" aria-controls="textCtrlPanel">
+    <span>A− / A+</span>
+    <span id="textCtrlMini" class="num" style="opacity:0.8;">100%</span>
+  </button>
+</div>
+
+<!-- Tooltip Popover -->
+<div id="glossaryTooltip" class="tooltip-pop" role="tooltip"></div>
+
+<script>
+/* ============================================================================
+   MODULAR STATE DATA OBJECT
+   Swap this object to generate the exact same dashboard for any Indian state.
+   ============================================================================ */
+const STATE_DATA = {
+  id: "telangana",
+  name: "Telangana",
+  population2026: 38665000, // 3.87 crore (MoHFW Technical Group on Population Projections, July 1, 2026)
+
+  glossary: {
+    gsdp: {
+      title: "GSDP (Gross State Domestic Product)",
+      text: "The total value of all goods and services produced inside Telangana in one year — like the combined income of the entire state economy (₹19.62 lakh crore projected for 2026–27)."
+    },
+    fiscalDeficit: {
+      title: "Fiscal Deficit",
+      text: "How much extra money the government had to borrow in a year because its total spending was higher than its total income (excluding loans)."
+    },
+    frbm: {
+      title: "FRBM Act Limits",
+      text: "India's Fiscal Responsibility and Budget Management law sets a safety cap so states do not over-borrow: typically 3% of GSDP for annual fiscal deficit and ~32.5%–32.8% for total debt."
+    },
+    obb: {
+      title: "Off-Budget Borrowings (OBBs)",
+      text: "Loans taken by state-owned companies (like irrigation or water corporations) instead of directly by the government, even though the state budget pays back the EMIs."
+    },
+    revReceipts: {
+      title: "Revenue Receipts",
+      text: "The state's regular recurring income — mainly GST, VAT on fuel, excise, stamp duty, and its share of central taxes and grants. It does not include borrowed money."
+    },
+    sdl: {
+      title: "Open Market Loans (SDLs)",
+      text: "State Development Loans — bonds issued by the Telangana government through the RBI and bought by banks, insurance companies, and pension funds."
+    },
+    plfs: {
+      title: "PLFS (Periodic Labour Force Survey)",
+      text: "India's official household employment survey run by the Ministry of Statistics (MoSPI), measuring who is working, who is looking for work, and what kind of jobs they hold."
+    },
+    epfo: {
+      title: "EPFO Payroll Data",
+      text: "Monthly count of formal-sector workers enrolled in the Employees' Provident Fund. Useful for tracking formal private jobs, though it excludes informal and farm workers."
+    },
+    cpi: {
+      title: "CPI (Consumer Price Index)",
+      text: "The official retail inflation rate measured by MoSPI by tracking monthly prices of 347 everyday items across rural and urban markets in Telangana."
+    },
+    atc: {
+      title: "AT&C Losses (Power)",
+      text: "Aggregate Technical and Commercial losses — the share of electricity that is lost in wires, stolen, or never billed/collected by power utilities."
+    },
+    dpr: {
+      title: "DPR (Detailed Project Report)",
+      text: "The master engineering and cost blueprint prepared before a major public project is approved and funded."
+    }
+  },
+
+  heroKpis: [
+    {
+      label: "Total Debt (State + Entities)",
+      value: "₹8.00 Lakh Cr",
+      sub: "As of Dec 2025 · ₹2.07 lakh per person",
+      color: "var(--red)"
+    },
+    {
+      label: "2026–27 Fiscal Deficit (BE)",
+      value: "3.0% of GSDP",
+      sub: "₹58,459 cr · At FRBM cap (3.2% in 2025–26 RE)",
+      color: "var(--amber)"
+    },
+    {
+      label: "Per Capita Income (2025–26)",
+      value: "₹4.19 Lakh",
+      sub: "Nearly 2× India's ₹2.20 lakh average",
+      color: "var(--green)"
+    }
+  ],
+
+  household: {
+    actual2425: {
+      label: "2024–25 Actuals (Audited Reality)",
+      revenueCr: 167804,
+      netExpCr: 218251,
+      totalPerLakh: 130063,
+      borrowingPerLakh: 29154,
+      nonDebtCapPerLakh: 909,
+      summaryTitle: "The family spent ₹1,30,063 on a ₹1,00,000 salary",
+      summaryText: "In 2024–25, fixed commitments (salaries ₹27,880 + interest ₹16,569 + pensions ₹10,101) ate ₹54,550 — more than half the salary before paying for welfare, hospitals, or roads. To cover the gap, the family borrowed ₹29,154 net every month (plus ₹909 from non-debt capital receipts). Off-budget SPV interest isn't even inside this ₹16,569 figure.",
+      items: [
+        { name: "Welfare, Subsidies & Running Schemes", amount: 51064, cr: 85687, fill: "fill-blue", note: "Rythu Bharosa, power subsidies, Cheyutha, education & health operations" },
+        { name: "Government Staff Salaries", amount: 27880, cr: 46784, fill: "fill-ink", note: "Fixed monthly payroll commitment (27.9% of income)" },
+        { name: "Building Assets (Capital Outlay)", amount: 21497, cr: 36072, fill: "fill-green", note: "Roads, irrigation, buildings — funded largely by borrowing" },
+        { name: "Interest on Past Loans (On-Budget)", amount: 16569, cr: 27803, fill: "fill-red", note: "16.6% of income — excludes ~₹11,592 cr off-budget SPV interest" },
+        { name: "Pensions for Retired Staff", amount: 10101, cr: 16950, fill: "fill-amber", note: "Fixed monthly pension commitment (10.1% of income)" },
+        { name: "Loans Given by State & Settlements", amount: 2953, cr: 4955, fill: "fill-muted", note: "Advances to state bodies & inter-state settlements" }
+      ],
+      incomeSources: [
+        { name: "State's Own Taxes (GST, Fuel VAT, Excise, Stamps)", pct: 65.1, cr: 109233, fill: "fill-blue" },
+        { name: "Share in Central Taxes", pct: 16.1, cr: 27050, fill: "fill-green" },
+        { name: "State's Own Non-Tax (Mines, Land, Fees)", pct: 14.1, cr: 23608, fill: "fill-amber" },
+        { name: "Grants from Central Govt", pct: 4.7, cr: 7913, fill: "fill-muted" }
+      ]
+    },
+    budget2627: {
+      label: "2026–27 Budget Plan (Estimates)",
+      revenueCr: 241264,
+      netExpCr: 301209,
+      totalPerLakh: 124846,
+      borrowingPerLakh: 24230,
+      nonDebtCapPerLakh: 616,
+      summaryTitle: "Plan: Spend ₹1,24,846 on a projected ₹1,00,000 salary",
+      summaryText: "For 2026–27, the budget expects revenue to jump 18% to ₹2,41,264 cr and interest to drop to ₹8,830 per lakh via debt restructuring. Six Guarantees alone take ₹21,020 per lakh (₹50,713 cr). Watch out: actual revenues have historically fallen 21%–24% below budget plans.",
+      items: [
+        { name: "Salaries, General Admin & Other Schemes", amount: 61213, cr: 147652, fill: "fill-ink", note: "Includes staff salaries (exact 2026–27 salary line not broken out in PRS Table 3) & departmental running costs" },
+        { name: "Six Guarantees (Welfare Flagships)", amount: 21020, cr: 50713, fill: "fill-blue", note: "Rythu Bharosa ₹18,000 cr, Cheyutha ₹14,861 cr, Indiramma Houses ₹5,500 cr, Mahalaxmi ₹4,305 cr" },
+        { name: "Building Assets (Capital Outlay)", amount: 19591, cr: 47267, fill: "fill-green", note: "Up 30% over 2025–26 RE — irrigation, welfare infra, roads" },
+        { name: "Interest on Past Loans (Budgeted)", amount: 8830, cr: 21304, fill: "fill-red", note: "8.8% of projected income after loan restructuring" },
+        { name: "Loans Given by State", amount: 8097, cr: 19536, fill: "fill-muted", note: "Loans to state corporations and utilities" },
+        { name: "Pensions for Retired Staff", amount: 6108, cr: 14737, fill: "fill-amber", note: "6.1% of projected income" }
+      ],
+      incomeSources: [
+        { name: "State's Own Taxes (SGST 35%, VAT, Excise, Stamps)", pct: 61.4, cr: 148186, fill: "fill-blue" },
+        { name: "State's Own Non-Tax Revenue", pct: 14.8, cr: 35730, fill: "fill-amber" },
+        { name: "Share in Central Taxes", pct: 13.8, cr: 33182, fill: "fill-green" },
+        { name: "Grants from Central Govt (Projected +117%)", pct: 10.0, cr: 24166, fill: "fill-muted" }
+      ]
+    }
+  },
+
+  debtKpis: [
+    { label: "On-Budget Debt (2026–27 BE)", value: "₹5.62 Lakh Cr", sub: "29.0% of GSDP · Within 32.5% FRBM cap", color: "var(--blue)" },
+    { label: "Off-Budget + Guarantees", value: "₹2.42 Lakh Cr", sub: "14% of GSDP (Feb 2026) · Up 1,222% since 2014", color: "var(--red)" },
+    { label: "On-Budget Debt / Person", value: "₹1,45,351", sub: "~₹5.81 lakh for a family of 4", color: "var(--ink)" },
+    { label: "Total Debt / Person (Incl. Entities)", value: "₹2,06,905", sub: "~₹8.28 lakh for a family of 4 (Dec 2025)", color: "var(--red)" }
+  ],
+
+  lenders: [
+    { name: "Open Market Loans (SDLs — Banks, LIC, Funds)", cr: 407000, pct: 80.6, fill: "fill-blue", note: "58 loans raised in 2024–25 at 7.07%–7.48% interest" },
+    { name: "Reserve Funds & Public Account Deposits", cr: 41048, pct: 8.1, fill: "fill-amber", note: "Deposits held in trust by the state" },
+    { name: "Loans from Central Government", cr: 23719, pct: 4.7, fill: "fill-green", note: "Includes 50-year interest-free capex loans (₹5,500 cr in 2026–27)" },
+    { name: "Special Securities, Provident Fund & Others", cr: 21787, pct: 4.3, fill: "fill-ink", note: "Employee PF and NSSF-type securities" },
+    { name: "NABARD & Autonomous Financial Institutions", cr: 11202, pct: 2.2, fill: "fill-muted", note: "Rural infrastructure & institutional loans" }
+  ],
+
+  debtTrend: [
+    { year: "2014–15", onBudget: 0.80, total: 0.98, note: "Formation (₹79,880 cr + ₹18,265 cr guarantees)" },
+    { year: "2024–25", onBudget: 4.59, total: 5.62, note: "CAG Actuals: ₹4.59L cr + ₹1.17L cr OBBs (34.29% GSDP)" },
+    { year: "Dec 2025", onBudget: 5.05, total: 8.00, note: "Socio-Economic Outlook 2026: ₹8.00L cr incl. all entities" },
+    { year: "2026–27 BE", onBudget: 5.62, total: null, note: "On-budget FRBM liabilities (29.0% GSDP)" }
+  ],
+
+  interestTrend: [
+    { label: "2024–25 Actual", onBudget: 27803, obb: 11592, pctRev: "16.6% on-budget" },
+    { label: "2025–26 RE", onBudget: 19369, obb: null, pctRev: "9.5% on-budget" },
+    { label: "2026–27 BE", onBudget: 21304, obb: null, pctRev: "8.8% on-budget" }
+  ],
+
+  opportunityCosts: [
+    { title: "2.78× Entire Health Budget", detail: "2024–25 actual Health & Family Welfare spending was ₹10,002 cr." },
+    { title: "1.29× Entire Education Budget", detail: "2024–25 actual Education, Sports & Culture spending was ₹21,595 cr." },
+    { title: "4.68× Entire Roads & Transport Spend", detail: "2024–25 actual Transport spending was ₹5,939 cr." },
+    { title: "1.54× Annual Rythu Bharosa Allocation", detail: "2026–27 Rythu Bharosa farmer support budget is ₹18,000 cr." }
+  ],
+
+  promisesTable: [
+    { sector: "Revenue Expenditure (Total)", act24: "1,77,224", be25: "2,26,982", re25: "2,03,380", gap: "-10.4%", tone: "amber" },
+    { sector: "SC, ST, OBC & Minority Welfare", act24: "7,421", be25: "32,743", re25: "26,870", gap: "-17.9%", tone: "red" },
+    { sector: "Urban Development", act24: "4,719", be25: "12,731", re25: "10,508", gap: "-17.5%", tone: "red" },
+    { sector: "Energy & Power Subsidies", act24: "16,554", be25: "19,617", re25: "16,821", gap: "-14.3%", tone: "amber" },
+    { sector: "Agriculture & Allied", act24: "31,056", be25: "26,684", re25: "25,797", gap: "-3.3%", tone: "green" },
+    { sector: "Health & Family Welfare", act24: "10,002", be25: "12,742", re25: "12,431", gap: "-2.4%", tone: "green" },
+    { sector: "Education, Sports & Culture", act24: "21,595", be25: "23,729", re25: "23,526", gap: "-0.9%", tone: "green" },
+    { sector: "Capital Outlay (Asset Building)", act24: "36,072", be25: "36,504", re25: "36,481", gap: "-0.1%", tone: "green" }
+  ],
+
+  revShortfalls2425: [
+    { name: "Grants from Centre", pct: -63, fill: "fill-red" },
+    { name: "State's Own Non-Tax", pct: -33, fill: "fill-red" },
+    { name: "Total Revenue Receipts", pct: -24, fill: "fill-amber" },
+    { name: "State's Own Tax", pct: -21, fill: "fill-amber" }
+  ],
+
+  stateComparisons: [
+    { name: "Education Share", ts: 9.8, avg: 14.5 },
+    { name: "Health Share", ts: 5.0, avg: 6.2 },
+    { name: "Rural Development Share", ts: 3.9, avg: 4.9 }
+  ],
+
+  jobKpis: [
+    { label: "Overall Unemployment (PLFS 2025)", value: "5.0%", sub: "Rural 3.9% · Urban 6.8%", color: "var(--amber)" },
+    { label: "Youth Unemployment 15–29 (2025)", value: "18.1%", sub: "Urban 19.7% · Urban Women 23.6%", color: "var(--red)" },
+    { label: "Regular Salaried Workers (2025)", value: "27.1%", sub: "52.1% are self-employed (PLFS)", color: "var(--blue)" },
+    { label: "Govt Direct Posts Filled (2023–26)", value: "67,763", sub: "Completed since Dec 2023 (State reply)", color: "var(--green)" }
+  ],
+
+  youthUnemploymentTrend: [
+    { year: "2021–22", rate: 14.2 },
+    { year: "2022–23", rate: 15.1 },
+    { year: "2023–24", rate: 16.6 },
+    { year: "2025 (PLFS)", rate: 18.1 }
+  ],
+
+  cpiMonthly2026: [
+    { m: "Jan", ts: 4.92, in: 2.74 },
+    { m: "Feb", ts: 5.02, in: 3.21 },
+    { m: "Mar", ts: 5.84, in: 3.40 },
+    { m: "Apr", ts: 5.81, in: 3.48 },
+    { m: "May", ts: 6.14, in: 3.93 },
+    { m: "Jun", ts: 6.36, in: 4.38 },
+    { m: "Jul", ts: 6.32, in: 4.45 },
+    { m: "Aug", ts: 6.27, in: 4.83 },
+    { m: "Sep", ts: 6.64, in: 5.54 },
+    { m: "Oct", ts: 7.28, in: 6.09 },
+    { m: "Nov", ts: 6.68, in: 6.17 }
+  ],
+
+  cpiCategories: [
+    { name: "Restaurants & Eating Out", ts: 12.15, in: 10.73, fill: "fill-red" },
+    { name: "Food & Beverages", ts: 10.05, in: 8.64, fill: "fill-red" },
+    { name: "Personal Care & Misc.", ts: 9.20, in: 6.87, fill: "fill-amber" },
+    { name: "Education Services", ts: 5.94, in: 3.86, fill: "fill-blue" },
+    { name: "Transport", ts: 5.89, in: 5.98, fill: "fill-blue" }
+  ],
+
+  efficiencyCases: [
+    {
+      title: "Kaleshwaram Lift Irrigation Project",
+      score: 22,
+      tone: "red",
+      badge: "Very Low Efficiency",
+      moneyIn: "₹81,911 cr original DPR → ₹1.47+ lakh cr likely cost (+80% overrun; ₹6.42 lakh capital cost per acre). ₹767.78 cr wasted on redundant works.",
+      energyIn: "Needs 8,459 MW peak power (46.8% of Telangana's entire installed capacity) and 14,344 million units/year — costing ₹10,647 cr EVERY year in power + O&M (DPR understated tariff at ₹3/unit instead of ₹6.4/unit).",
+      valueOut: "CAG declared the project 'ab-initio economically unviable'. Structural sinking of Medigadda barrage piers in late 2023 further halted main pumping.",
+      sourceText: "CAG Performance Audit on Kaleshwaram Project (Feb 2024)",
+      sourceUrl: "https://www.thehindu.com/news/national/telangana/cag-says-kaleshwaram-project-will-require-10374-crore-towards-energy-charges-every-year/article67848389.ece"
+    },
+    {
+      title: "20 Incomplete Irrigation Projects (1983–2018)",
+      score: 31,
+      tone: "red",
+      badge: "Severe Delay & Overrun",
+      moneyIn: "Original cost ₹1,02,388 cr doubled to ₹2,06,977 cr (+₹1,04,589 cr or +102% escalation). ₹1,73,564 cr already spent as of Mar 2023, plus ₹8,971 cr unpaid bills.",
+      energyIn: "Up to 40 years of administrative effort and locked-up capital across 20 projects meant to be finished by 2023.",
+      valueOut: "Still incomplete; CAG flagged that the state did not disclose financial returns on a single irrigation project.",
+      sourceText: "CAG State Finances Audit Report 2022–23 (Aug 2024)",
+      sourceUrl: "https://www.business-standard.com/india-news/delay-in-irrigation-projects-costs-telangana-exchequer-rs-1-trn-more-cag-124080300194_1.html"
+    },
+    {
+      title: "Power Distribution Companies (DISCOMs)",
+      score: 58,
+      tone: "amber",
+      badge: "Recovering — Watch Closely",
+      moneyIn: "Power subsidy grew 21% every year from 2018–19 to 2025–26. Subsidies & transfers hit 5.2% of GSDP in 2024–25 (among India's top 3 states).",
+      energyIn: "20% of electricity supplied is lost in AT&C losses (wire loss, theft, unbilled power) vs 15% India average.",
+      valueOut: "Real progress: annual DISCOM losses fell from ₹11,103 cr (2022–23) to ₹2,462 cr (2024–25), and per-unit loss dropped from ₹1.58 to ₹0.31.",
+      sourceText: "16th Finance Commission & PFC Report 2024–25 via PRS (2026)",
+      sourceUrl: "https://prsindia.org/budgets/states/telangana-budget-analysis-2026-27"
+    },
+    {
+      title: "Unspent Announced Megaprojects (Musi Example)",
+      score: 18,
+      tone: "red",
+      badge: "Announcement Without Execution",
+      moneyIn: "₹10,000 cr proposed in the 2020–21 budget for Hyderabad Musi River purification & riverfront development.",
+      energyIn: "Repeated political announcements and planning cycles without grounded execution.",
+      valueOut: "CAG recorded ₹0 expenditure during the audited period — an example of headline budgets that deliver zero public value until funded and executed.",
+      sourceText: "CAG Audit Report 2022–23 via Business Standard (Aug 2024)",
+      sourceUrl: "https://www.business-standard.com/india-news/delay-in-irrigation-projects-costs-telangana-exchequer-rs-1-trn-more-cag-124080300194_1.html"
+    }
+  ],
+
+  scorecard: [
+    {
+      pillar: "People",
+      grade: "C+",
+      tone: "amber",
+      summary: "High-income workforce, but youth & basic services lag.",
+      points: [
+        "Strength: Per capita income (₹4.19 lakh) is nearly double India's average; 67,763 direct govt posts filled since Dec 2023.",
+        "Weakness: Youth unemployment (15–29) hit 18.1% in PLFS 2025 (23.6% among urban young women).",
+        "Under-investment: Education gets 9.8% of budget (vs 14.5% state average) and Health gets 5.0% (vs 6.2% average)."
+      ],
+      source: "PLFS 2025 · PRS 2026–27 · The Hindu Mar 2026"
+    },
+    {
+      pillar: "Process",
+      grade: "D+",
+      tone: "red",
+      summary: "Chronic budget over-optimism and off-budget workarounds.",
+      points: [
+        "Revenue forecasts missed actuals by 21%–24% every year from 2015–16 to 2024–25, forcing mid-year welfare & urban cuts.",
+        "Heavy reliance on off-budget SPV loans pushed true 2024–25 debt to 34.29% of GSDP — breaching the 32.8% FRBM limit.",
+        "20 irrigation projects suffered +102% cost escalation (+₹1.05 lakh cr) due to poor DPRs and multi-decade delays."
+      ],
+      source: "CAG 2022–23 & 2024–25 · PRS 2026–27"
+    },
+    {
+      pillar: "Technology",
+      grade: "B−",
+      tone: "blue",
+      summary: "Strong digital ambition, but needs audit & security discipline.",
+      points: [
+        "Strength: Services/IT drive 66% of GSDP; MeeSeva and TG-iPASS pioneered single-window digital citizen & industry approvals.",
+        "Risk: Land-record portal disputes led to a 2026 special committee probing irregularities in Dharani & Bhu Bharati portals.",
+        "Gap: TG-iPASS cybersecurity risk incidents and lack of a real-time public debt & MoU-grounding dashboard limit accountability."
+      ],
+      source: "PRS 2026–27 · The Hindu 2026 · TG-iPASS Tracker"
+    }
+  ],
+
+  mlaQuestions: [
+    {
+      q: "Why are ₹1.16 lakh crore of off-budget loans and ₹2.42 lakh crore of state guarantees kept outside the main budget headline, and will the Assembly publish a single quarterly dashboard showing the full ₹8 lakh crore debt?",
+      tag: "Debt Transparency"
+    },
+    {
+      q: "Telangana spends 9.8% of its budget on Education and 5.0% on Health — well below the 31-state averages of 14.5% and 6.2%. When will government schools and hospitals get priority over interest and subsidies?",
+      tag: "Schools & Hospitals"
+    },
+    {
+      q: "CAG found Kaleshwaram needs ₹10,647 crore every year just for electricity and maintenance, while 20 incomplete irrigation projects doubled in cost to ₹2.07 lakh crore. What is the concrete, audited plan to stop this drain?",
+      tag: "Project Efficiency"
+    },
+    {
+      q: "Official PLFS 2025 data shows 18.1% of Telangana's youth (aged 15–29) and 23.6% of urban young women are unemployed. How many permanent, salaried jobs — not just MoUs — were grounded in our constituency this year?",
+      tag: "Real Youth Jobs"
+    },
+    {
+      q: "Actual state revenue has missed budget promises by 21%–24% every year for nearly a decade. Why doesn't the Finance Department publish realistic revenue estimates so welfare and local works aren't quietly cut mid-year?",
+      tag: "Honest Budgets"
+    }
+  ],
+
+  sources: [
+    { name: "PRS Legislative Research — Telangana Budget Analysis 2026–27 (Mar 2026)", url: "https://prsindia.org/budgets/states/telangana-budget-analysis-2026-27" },
+    { name: "Government of Telangana — FRBM Fiscal Policy Statement 2026–27 (May 2026)", url: "https://www.telangana.gov.in/wp-content/uploads/2026/05/FRBM_Fiscal_Policy_statement_2026-27.pdf" },
+    { name: "CAG Finance Accounts 2024–25 (OBBs & FRBM Ceiling) via The Hindu (Apr 2026)", url: "https://www.thehindu.com/news/national/telangana/tg-exceeded-ceiling-on-borrowings-in-2024-25-if-obbs-are-accounted-for-cag/article70810595.ece" },
+    { name: "Telangana Socio-Economic Outlook 2026 (₹8 Lakh Cr Total Debt) via Business Standard (Mar 2026)", url: "https://www.business-standard.com/india-news/telangana-s-total-debt-stands-at-8-trn-as-of-dec-2025-govt-report-126032200090_1.html" },
+    { name: "CESS Report: Public Finances of Telangana (2014–2025) via Deccan Herald (Nov 2026)", url: "https://www.deccanherald.com/india/telangana/telanganas-liabilities-stand-at-rs-56-lakh-crore-4223023" },
+    { name: "CAG Performance Audit on Kaleshwaram Lift Irrigation Project (Feb 2024) via The Hindu", url: "https://www.thehindu.com/news/national/telangana/cag-says-kaleshwaram-project-cost-likely-to-exceed-147-lakh-crore-as-against-81911-crore-projected/article67848290.ece" },
+    { name: "CAG Kaleshwaram Energy Charges Report (₹10,374 Cr/yr) via The Hindu (Feb 2024)", url: "https://www.thehindu.com/news/national/telangana/cag-says-kaleshwaram-project-will-require-10374-crore-towards-energy-charges-every-year/article67848389.ece" },
+    { name: "CAG Audit Report 2022–23 (20 Delayed Irrigation Projects) via Business Standard (Aug 2024)", url: "https://www.business-standard.com/india-news/delay-in-irrigation-projects-costs-telangana-exchequer-rs-1-trn-more-cag-124080300194_1.html" },
+    { name: "MoSPI PLFS 2025 State-Wise Indicators via India Labour Observatory (2026)", url: "https://indialabourobservatory.com/data/plfs-2025/states/" },
+    { name: "MoSPI State CPI Inflation (Base 2024=100, Nov 2026) via IndiaInflation", url: "https://indiainflation.com/cpi/state/telangana" },
+    { name: "EPFO Provisional Payroll Data (June 2025) via Deccan Chronicle (Aug 2025)", url: "https://www.deccanchronicle.com/southern-states/telangana/telangana-adds-5-per-cent-of-total-net-payroll-of-epfo-in-june-1898626" },
+    { name: "MoHFW Technical Group on Population Projections (Telangana 2026: 3.87 Cr) via StatisticsTimes", url: "https://statisticstimes.com/demographics/india/telangana-population.php" }
+  ]
+};
+
+/* ============================================================================
+   RENDER HELPERS
+   ============================================================================ */
+const fmtINR = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+
+function renderKpis(containerId, items) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = items.map(k => `
+    <div class="kpi">
+      <div class="kpi-label">${k.label}</div>
+      <div class="kpi-value num" style="color:${k.color};">${k.value}</div>
+      <div class="kpi-sub">${k.sub}</div>
+    </div>
+  `).join("");
+}
+
+function renderHousehold(mode) {
+  const d = STATE_DATA.household[mode];
+  document.getElementById("hhChartHeading").textContent = "Monthly Spending for Every ₹1,00,000 Earned (" + (mode === "actual2425" ? "2024–25 Actuals" : "2026–27 Plan") + ")";
+  document.getElementById("hhTotalBadge").textContent = "Spends " + fmtINR(d.totalPerLakh);
+
+  const maxAmt = Math.max(...d.items.map(i => i.amount));
+  document.getElementById("householdBars").innerHTML = d.items.map(i => {
+    const w = Math.max(4, Math.round((i.amount / maxAmt) * 100));
+    return `
+      <div class="bar-row">
+        <div class="bar-meta">
+          <span class="bar-title">${i.name}</span>
+          <span class="bar-val num">${fmtINR(i.amount)} <span style="font-weight:400; color:var(--ink-muted); font-size:0.78rem;">(₹${i.cr.toLocaleString("en-IN")} cr)</span></span>
+        </div>
+        <div class="bar-track"><div class="bar-fill ${i.fill}" style="width:${w}%;"></div></div>
+        <div class="bar-note">${i.note}</div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("hhSummaryBox").innerHTML = `
+    <span class="badge badge-amber">${d.label}</span>
+    <h3 style="margin-top:8px;">${d.summaryTitle}</h3>
+    <p style="font-size:0.88rem; margin:0 0 13px 0; color:var(--ink);">${d.summaryText}</p>
+    <div class="grid-2">
+      <div class="card" style="padding:11px;">
+        <div class="kpi-label">Monthly Salary</div>
+        <div class="kpi-value num" style="font-size:1.25rem; color:var(--green);">₹1,00,000</div>
+      </div>
+      <div class="card" style="padding:11px;">
+        <div class="kpi-label">New Borrowing Needed</div>
+        <div class="kpi-value num" style="font-size:1.25rem; color:var(--red);">${fmtINR(d.borrowingPerLakh)}</div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("incomeSourceBars").innerHTML = d.incomeSources.map(s => `
+    <div class="bar-row">
+      <div class="bar-meta">
+        <span class="bar-title" style="font-size:0.84rem;">${s.name}</span>
+        <span class="bar-val num" style="font-size:0.84rem;">${s.pct}%</span>
+      </div>
+      <div class="bar-track" style="height:9px;"><div class="bar-fill ${s.fill}" style="width:${s.pct}%;"></div></div>
+    </div>
+  `).join("");
+}
+
+function renderLenders() {
+  document.getElementById("lenderBars").innerHTML = STATE_DATA.lenders.map(l => `
+    <div class="bar-row">
+      <div class="bar-meta">
+        <span class="bar-title">${l.name}</span>
+        <span class="bar-val num">₹${l.cr.toLocaleString("en-IN")} cr (${l.pct}%)</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill ${l.fill}" style="width:${Math.max(3, l.pct)}%;"></div></div>
+      <div class="bar-note">${l.note}</div>
+    </div>
+  `).join("");
+}
+
+function renderDebtTrendSvg() {
+  const data = STATE_DATA.debtTrend;
+  const W = 720, H = 230, padL = 52, padR = 24, padT = 26, padB = 46;
+  const maxVal = 8.5;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const groupW = plotW / data.length;
+  const barW = 38;
+
+  let grid = "";
+  [0, 2, 4, 6, 8].forEach(v => {
+    const y = padT + plotH - (v / maxVal) * plotH;
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e5e5ea" stroke-width="1"/>`;
+    grid += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#6e6e73">₹${v}L</text>`;
+  });
+
+  let bars = "";
+  data.forEach((d, idx) => {
+    const cx = padL + idx * groupW + groupW / 2;
+    const h1 = (d.onBudget / maxVal) * plotH;
+    const y1 = padT + plotH - h1;
+    const x1 = d.total !== null ? cx - barW - 4 : cx - barW / 2;
+    bars += `<rect x="${x1}" y="${y1}" width="${barW}" height="${h1}" rx="4" fill="#0071e3"/>`;
+    bars += `<text x="${x1 + barW / 2}" y="${y1 - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#1d1d1f">₹${d.onBudget.toFixed(2)}L</text>`;
+
+    if (d.total !== null) {
+      const h2 = (d.total / maxVal) * plotH;
+      const y2 = padT + plotH - h2;
+      const x2 = cx + 4;
+      bars += `<rect x="${x2}" y="${y2}" width="${barW}" height="${h2}" rx="4" fill="#c62828"/>`;
+      bars += `<text x="${x2 + barW / 2}" y="${y2 - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#c62828">₹${d.total.toFixed(2)}L</text>`;
+    }
+    bars += `<text x="${cx}" y="${H - 22}" text-anchor="middle" font-size="12" font-weight="600" fill="#1d1d1f">${d.year}</text>`;
+  });
+
+  const legend = `
+    <rect x="${padL}" y="${H - 12}" width="11" height="11" rx="2" fill="#0071e3"/>
+    <text x="${padL + 16}" y="${H - 2}" font-size="11" fill="#515154">On-Budget Public Debt (₹ Lakh Cr)</text>
+    <rect x="${padL + 235}" y="${H - 12}" width="11" height="11" rx="2" fill="#c62828"/>
+    <text x="${padL + 251}" y="${H - 2}" font-size="11" fill="#515154">Including Off-Budget / Entity Debt &amp; Guarantees</text>
+  `;
+
+  document.getElementById("debtTrendSvg").innerHTML = `
+    <svg class="svg-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart of Telangana debt growth from 2014-15 to 2026-27">
+      ${grid}${bars}${legend}
+    </svg>
+  `;
+}
+
+function renderInterestSvg() {
+  const data = STATE_DATA.interestTrend;
+  const W = 540, H = 200, padL = 56, padR = 20, padT = 24, padB = 42;
+  const maxVal = 42000;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const step = plotW / data.length;
+  const bw = 54;
+
+  let svg = "";
+  [0, 10000, 20000, 30000, 40000].forEach(v => {
+    const y = padT + plotH - (v / maxVal) * plotH;
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e5e5ea"/>`;
+    svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="#6e6e73">₹${v / 1000}k</text>`;
+  });
+
+  data.forEach((d, i) => {
+    const cx = padL + i * step + step / 2;
+    const h1 = (d.onBudget / maxVal) * plotH;
+    const y1 = padT + plotH - h1;
+    svg += `<rect x="${cx - bw / 2}" y="${y1}" width="${bw}" height="${h1}" rx="4" fill="#c62828"/>`;
+    if (d.obb) {
+      const h2 = (d.obb / maxVal) * plotH;
+      const y2 = y1 - h2;
+      svg += `<rect x="${cx - bw / 2}" y="${y2}" width="${bw}" height="${h2}" rx="4" fill="#b45309"/>`;
+      svg += `<text x="${cx}" y="${y2 - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#1d1d1f">₹39,395 cr</text>`;
+    } else {
+      svg += `<text x="${cx}" y="${y1 - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#1d1d1f">₹${d.onBudget.toLocaleString("en-IN")} cr</text>`;
+    }
+    svg += `<text x="${cx}" y="${H - 22}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d1d1f">${d.label}</text>`;
+    svg += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#6e6e73">${d.pctRev}</text>`;
+  });
+
+  svg += `
+    <rect x="${padL}" y="4" width="10" height="10" rx="2" fill="#c62828"/>
+    <text x="${padL + 14}" y="13" font-size="10.5" fill="#515154">On-Budget Interest (₹ cr)</text>
+    <rect x="${padL + 165}" y="4" width="10" height="10" rx="2" fill="#b45309"/>
+    <text x="${padL + 179}" y="13" font-size="10.5" fill="#515154">Est. Off-Budget SPV Interest (CESS)</text>
+  `;
+
+  document.getElementById("interestSvg").innerHTML = `
+    <svg class="svg-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Telangana annual interest payments chart">${svg}</svg>
+  `;
+}
+
+function renderOpportunity() {
+  document.getElementById("opportunityList").innerHTML = STATE_DATA.opportunityCosts.map(o => `
+    <div class="card" style="padding:12px 14px; margin-bottom:10px;">
+      <div style="font-weight:700; font-size:0.95rem; color:var(--blue);">${o.title}</div>
+      <div style="font-size:0.82rem; color:var(--ink-secondary); margin-top:2px;">${o.detail}</div>
+    </div>
+  `).join("");
+}
+
+function renderPromises() {
+  document.getElementById("promiseTableBody").innerHTML = STATE_DATA.promisesTable.map(r => `
+    <tr>
+      <td><strong>${r.sector}</strong></td>
+      <td class="right num">₹${r.act24}</td>
+      <td class="right num">₹${r.be25}</td>
+      <td class="right num">₹${r.re25}</td>
+      <td class="right num"><span class="badge badge-${r.tone}">${r.gap}</span></td>
+    </tr>
+  `).join("");
+
+  document.getElementById("revShortfallBars").innerHTML = STATE_DATA.revShortfalls2425.map(s => `
+    <div class="bar-row">
+      <div class="bar-meta">
+        <span class="bar-title" style="font-size:0.84rem;">${s.name}</span>
+        <span class="bar-val num" style="font-size:0.84rem; color:var(--red);">${s.pct}%</span>
+      </div>
+      <div class="bar-track" style="height:9px;"><div class="bar-fill ${s.fill}" style="width:${Math.abs(s.pct)}%;"></div></div>
+    </div>
+  `).join("");
+
+  document.getElementById("stateCompareBars").innerHTML = STATE_DATA.stateComparisons.map(c => `
+    <div class="bar-row">
+      <div class="bar-meta">
+        <span class="bar-title" style="font-size:0.84rem;">${c.name}</span>
+        <span class="bar-val num" style="font-size:0.82rem;">TS <strong>${c.ts}%</strong> vs Avg ${c.avg}%</span>
+      </div>
+      <div class="bar-track" style="height:8px; margin-bottom:4px;"><div class="bar-fill fill-amber" style="width:${(c.ts / 18) * 100}%;"></div></div>
+      <div class="bar-track" style="height:6px;"><div class="bar-fill fill-muted" style="width:${(c.avg / 18) * 100}%;"></div></div>
+    </div>
+  `).join("");
+}
+
+function renderYouthChart() {
+  const data = STATE_DATA.youthUnemploymentTrend;
+  const W = 540, H = 190, padL = 44, padR = 24, padT = 24, padB = 34;
+  const maxV = 22;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const step = plotW / (data.length - 1);
+
+  let svg = "";
+  [0, 5, 10, 15, 20].forEach(v => {
+    const y = padT + plotH - (v / maxV) * plotH;
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e5e5ea"/>`;
+    svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="#6e6e73">${v}%</text>`;
+  });
+
+  // National 2023-24 reference line (10.2%)
+  const yRef = padT + plotH - (10.2 / maxV) * plotH;
+  svg += `<line x1="${padL}" y1="${yRef}" x2="${W - padR}" y2="${yRef}" stroke="#0071e3" stroke-dasharray="5,4" stroke-width="1.5"/>`;
+  svg += `<text x="${W - padR}" y="${yRef - 5}" text-anchor="end" font-size="10.5" fill="#0071e3" font-weight="600">All-India 2023–24 avg: 10.2%</text>`;
+
+  const pts = data.map((d, i) => [padL + i * step, padT + plotH - (d.rate / maxV) * plotH]);
+  const path = pts.map((p, i) => (i === 0 ? "M" : "L") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+  svg += `<path d="${path}" fill="none" stroke="#c62828" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+  data.forEach((d, i) => {
+    const [x, y] = pts[i];
+    svg += `<circle cx="${x}" cy="${y}" r="5" fill="#c62828" stroke="#ffffff" stroke-width="2"/>`;
+    svg += `<text x="${x}" y="${y - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="#c62828">${d.rate}%</text>`;
+    svg += `<text x="${x}" y="${H - 10}" text-anchor="middle" font-size="11" font-weight="600" fill="#1d1d1f">${d.year}</text>`;
+  });
+
+  document.getElementById("youthChartSvg").innerHTML = `
+    <svg class="svg-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of Telangana youth unemployment rising from 14.2% to 18.1%">${svg}</svg>
+  `;
+}
+
+function renderCpiChart() {
+  const data = STATE_DATA.cpiMonthly2026;
+  const W = 600, H = 215, padL = 42, padR = 20, padT = 24, padB = 36;
+  const maxV = 8.5;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const step = plotW / (data.length - 1);
+
+  let svg = "";
+  [0, 2, 4, 6, 8].forEach(v => {
+    const y = padT + plotH - (v / maxV) * plotH;
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${v === 6 ? '#f5bcbc' : '#e5e5ea'}" stroke-dasharray="${v === 6 ? '5,4' : 'none'}" stroke-width="${v === 6 ? 1.5 : 1}"/>`;
+    svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="${v === 6 ? '#c62828' : '#6e6e73'}">${v}%</text>`;
+  });
+
+  const tsPts = data.map((d, i) => [padL + i * step, padT + plotH - (d.ts / maxV) * plotH]);
+  const inPts = data.map((d, i) => [padL + i * step, padT + plotH - (d.in / maxV) * plotH]);
+
+  const toPath = (pts) => pts.map((p, i) => (i === 0 ? "M" : "L") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+  svg += `<path d="${toPath(inPts)}" fill="none" stroke="#0071e3" stroke-width="2.5" stroke-linecap="round"/>`;
+  svg += `<path d="${toPath(tsPts)}" fill="none" stroke="#c62828" stroke-width="3" stroke-linecap="round"/>`;
+
+  data.forEach((d, i) => {
+    const [tx, ty] = tsPts[i];
+    const [ix, iy] = inPts[i];
+    svg += `<circle cx="${tx}" cy="${ty}" r="3.5" fill="#c62828"/>`;
+    svg += `<circle cx="${ix}" cy="${iy}" r="3" fill="#0071e3"/>`;
+    svg += `<text x="${tx}" y="${H - 14}" text-anchor="middle" font-size="10.5" fill="#515154">${d.m}</text>`;
+  });
+
+  // End labels
+  const lastTs = tsPts[tsPts.length - 1];
+  const lastIn = inPts[inPts.length - 1];
+  svg += `<text x="${lastTs[0] - 4}" y="${lastTs[1] - 9}" text-anchor="end" font-size="11" font-weight="700" fill="#c62828">TS 6.68%</text>`;
+  svg += `<text x="${lastIn[0] - 4}" y="${lastIn[1] + 15}" text-anchor="end" font-size="11" font-weight="700" fill="#0071e3">India 6.17%</text>`;
+
+  svg += `
+    <rect x="${padL}" y="4" width="12" height="4" rx="2" fill="#c62828"/>
+    <text x="${padL + 17}" y="10" font-size="10.5" fill="#515154">Telangana (Avg 6.12%)</text>
+    <rect x="${padL + 165}" y="4" width="12" height="4" rx="2" fill="#0071e3"/>
+    <text x="${padL + 182}" y="10" font-size="10.5" fill="#515154">All-India (Avg 4.38%)</text>
+    <text x="${W - padR}" y="10" text-anchor="end" font-size="10" fill="#c62828">--- RBI 6% cap</text>
+  `;
+
+  document.getElementById("cpiChartSvg").innerHTML = `
+    <svg class="svg-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly CPI inflation chart for Telangana vs All India in 2026">${svg}</svg>
+  `;
+
+  document.getElementById("cpiCategoryBars").innerHTML = STATE_DATA.cpiCategories.map(c => `
+    <div class="bar-row">
+      <div class="bar-meta">
+        <span class="bar-title" style="font-size:0.84rem;">${c.name}</span>
+        <span class="bar-val num" style="font-size:0.82rem;">TS ${c.ts}% <span style="font-weight:400; color:var(--ink-muted);">(IN ${c.in}%)</span></span>
+      </div>
+      <div class="bar-track" style="height:9px;"><div class="bar-fill ${c.fill}" style="width:${(c.ts / 14) * 100}%;"></div></div>
+    </div>
+  `).join("");
+}
+
+function updateGroceryCalc(base) {
+  const now = base * 1.1005;
+  const diff = now - base;
+  const yr3 = base * Math.pow(1.0612, 3);
+  const yr3Diff = yr3 - base;
+  document.getElementById("groceryBaseLabel").textContent = fmtINR(base);
+  document.getElementById("groceryNow").textContent = fmtINR(now);
+  document.getElementById("groceryDiff").textContent = "+" + fmtINR(diff) + "/mo (+" + fmtINR(diff * 12) + "/yr)";
+  document.getElementById("grocery3yr").textContent = fmtINR(yr3);
+  document.getElementById("grocery3yrDiff").textContent = "+" + fmtINR(yr3Diff) + "/mo extra needed";
+}
+
+function renderEfficiency() {
+  document.getElementById("efficiencyCards").innerHTML = STATE_DATA.efficiencyCases.map(c => {
+    const fill = c.tone === "red" ? "fill-red" : (c.tone === "amber" ? "fill-amber" : "fill-green");
+    const color = c.tone === "red" ? "var(--red)" : (c.tone === "amber" ? "var(--amber)" : "var(--green)");
+    return `
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+          <h3 style="margin:0;">${c.title}</h3>
+          <span class="badge badge-${c.tone}">${c.badge}</span>
+        </div>
+        <div class="score-meter">
+          <div style="font-size:1.45rem; font-weight:800; color:${color};" class="num">${c.score}<span style="font-size:0.8rem; font-weight:500; color:var(--ink-muted);">/100</span></div>
+          <div class="bar-track" style="height:10px; flex:1;"><div class="bar-fill ${fill}" style="width:${c.score}%;"></div></div>
+        </div>
+        <div style="font-size:0.84rem; color:var(--ink); display:flex; flex-direction:column; gap:7px;">
+          <div><strong>Money In:</strong> ${c.moneyIn}</div>
+          <div><strong>Energy / Time In:</strong> ${c.energyIn}</div>
+          <div><strong>Value Out:</strong> ${c.valueOut}</div>
+        </div>
+        <div class="src">Source: <a href="${c.sourceUrl}" target="_blank" rel="noopener">${c.sourceText}</a></div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderScorecard() {
+  document.getElementById("pptCards").innerHTML = STATE_DATA.scorecard.map(s => {
+    const bg = s.tone === "red" ? "var(--red-bg)" : (s.tone === "amber" ? "var(--amber-bg)" : "var(--blue-bg)");
+    const fg = s.tone === "red" ? "var(--red)" : (s.tone === "amber" ? "var(--amber)" : "var(--blue)");
+    const bd = s.tone === "red" ? "var(--red-border)" : (s.tone === "amber" ? "var(--amber-border)" : "var(--blue-border)");
+    return `
+      <div class="card">
+        <div style="display:flex; align-items:center; gap:13px; margin-bottom:13px;">
+          <div class="grade-circle" style="background:${bg}; color:${fg}; border:1.5px solid ${bd};">${s.grade}</div>
+          <div>
+            <h3 style="margin:0;">${s.pillar}</h3>
+            <div style="font-size:0.82rem; color:var(--ink-secondary);">${s.summary}</div>
+          </div>
+        </div>
+        <ul style="margin:0; padding-left:18px; font-size:0.84rem; color:var(--ink); line-height:1.5;">
+          ${s.points.map(p => `<li style="margin-bottom:6px;">${p}</li>`).join("")}
+        </ul>
+        <div class="src" style="margin-top:10px;">Evidence: ${s.source}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderMlaQuestions() {
+  document.getElementById("mlaList").innerHTML = STATE_DATA.mlaQuestions.map((item, idx) => `
+    <div class="mla-card">
+      <div style="display:flex; gap:13px; align-items:flex-start;">
+        <span class="mla-num num">${idx + 1}</span>
+        <div>
+          <span class="badge badge-blue" style="margin-bottom:6px;">${item.tag}</span>
+          <div style="font-size:0.96rem; font-weight:500; color:var(--ink); line-height:1.45;">“${item.q}”</div>
+        </div>
+      </div>
+      <button class="copy-btn" type="button" data-q="${item.q.replace(/"/g, '&quot;')}">Copy</button>
+    </div>
+  `).join("");
+
+  document.querySelectorAll(".copy-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const text = btn.getAttribute("data-q");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      btn.textContent = "Copied";
+      setTimeout(() => { btn.textContent = "Copy"; }, 1600);
+    });
+  });
+}
+
+function renderSources() {
+  document.getElementById("sourceList").innerHTML = STATE_DATA.sources.map(s => `
+    <li><a href="${s.url}" target="_blank" rel="noopener">${s.name}</a></li>
+  `).join("");
+}
+
+/* ============================================================================
+   GLOSSARY TOOLTIPS
+   ============================================================================ */
+function initGlossary() {
+  const pop = document.getElementById("glossaryTooltip");
+  let activeBtn = null;
+
+  function showTip(btn) {
+    const entry = STATE_DATA.glossary[btn.dataset.term];
+    if (!entry) return;
+    activeBtn = btn;
+    pop.innerHTML = `<strong>${entry.title}</strong>${entry.text}`;
+    pop.classList.add("visible");
+    const rect = btn.getBoundingClientRect();
+    const popRect = pop.getBoundingClientRect();
+    let left = rect.left + rect.width / 2 - popRect.width / 2;
+    left = Math.max(12, Math.min(window.innerWidth - popRect.width - 12, left));
+    let top = rect.top - popRect.height - 10;
+    if (top < 12) top = rect.bottom + 10;
+    pop.style.left = left + "px";
+    pop.style.top = top + "px";
+  }
+
+  function hideTip() {
+    pop.classList.remove("visible");
+    activeBtn = null;
+  }
+
+  document.querySelectorAll(".term").forEach(btn => {
+    btn.addEventListener("mouseenter", () => showTip(btn));
+    btn.addEventListener("mouseleave", hideTip);
+    btn.addEventListener("focus", () => showTip(btn));
+    btn.addEventListener("blur", hideTip);
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (activeBtn === btn) hideTip(); else showTip(btn);
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (activeBtn && !e.target.classList.contains("term")) hideTip();
+  });
+}
+
+/* ============================================================================
+   FLOATING TEXT-SIZE CONTROL (85% - 160%, saved in localStorage)
+   ============================================================================ */
+function initTextSizeControl() {
+  const KEY = "ts_dashboard_text_scale";
+  const panel = document.getElementById("textCtrlPanel");
+  const toggle = document.getElementById("textCtrlToggle");
+  const slider = document.getElementById("textScaleSlider");
+  const readout = document.getElementById("textScaleReadout");
+  const mini = document.getElementById("textCtrlMini");
+
+  function applyScale(pct) {
+    const clamped = Math.max(85, Math.min(160, Math.round(pct / 5) * 5));
+    document.documentElement.style.fontSize = (16 * clamped / 100) + "px";
+    slider.value = String(clamped);
+    readout.textContent = clamped + "%";
+    mini.textContent = clamped + "%";
+    try { localStorage.setItem(KEY, String(clamped)); } catch (e) {}
+  }
+
+  let saved = 100;
+  try {
+    const v = parseInt(localStorage.getItem(KEY) || "100", 10);
+    if (!isNaN(v) && v >= 85 && v <= 160) saved = v;
+  } catch (e) {}
+  applyScale(saved);
+
+  toggle.addEventListener("click", () => {
+    const isOpen = panel.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  document.getElementById("btnTextMinus").addEventListener("click", () => applyScale(Number(slider.value) - 5));
+  document.getElementById("btnTextPlus").addEventListener("click", () => applyScale(Number(slider.value) + 5));
+  document.getElementById("btnTextReset").addEventListener("click", () => applyScale(100));
+  slider.addEventListener("input", () => applyScale(Number(slider.value)));
+
+  document.addEventListener("click", (e) => {
+    if (!panel.contains(e.target) && !toggle.contains(e.target)) {
+      panel.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
+/* ============================================================================
+   BOOT
+   ============================================================================ */
+document.addEventListener("DOMContentLoaded", () => {
+  renderKpis("heroKpis", STATE_DATA.heroKpis);
+  renderHousehold("actual2425");
+  renderKpis("debtKpis", STATE_DATA.debtKpis);
+  renderLenders();
+  renderDebtTrendSvg();
+  renderInterestSvg();
+  renderOpportunity();
+  renderPromises();
+  renderKpis("jobKpis", STATE_DATA.jobKpis);
+  renderYouthChart();
+  renderCpiChart();
+  updateGroceryCalc(10000);
+  renderEfficiency();
+  renderScorecard();
+  renderMlaQuestions();
+  renderSources();
+  initGlossary();
+  initTextSizeControl();
+
+  const btnAct = document.getElementById("hhBtnActual");
+  const btnBud = document.getElementById("hhBtnBudget");
+  btnAct.addEventListener("click", () => {
+    btnAct.classList.add("active"); btnAct.setAttribute("aria-selected", "true");
+    btnBud.classList.remove("active"); btnBud.setAttribute("aria-selected", "false");
+    renderHousehold("actual2425");
+  });
+  btnBud.addEventListener("click", () => {
+    btnBud.classList.add("active"); btnBud.setAttribute("aria-selected", "true");
+    btnAct.classList.remove("active"); btnAct.setAttribute("aria-selected", "false");
+    renderHousehold("budget2627");
+  });
+
+  document.getElementById("grocerySlider").addEventListener("input", (e) => {
+    updateGroceryCalc(Number(e.target.value));
+  });
+});
+</script>
+</body>
+</html>
