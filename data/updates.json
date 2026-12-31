@@ -1,0 +1,19 @@
+{
+  "lastChecked": "2027-01-01",
+  "items": [
+    {
+      "date": "2027-01-01",
+      "type": "data",
+      "title": "Dashboard launched",
+      "summary": "The Telangana finance dashboard went live with figures from the 2026–27 state budget, CAG Finance Accounts 2024–25, PLFS 2025, MoSPI CPI for November 2026 and the RBI Handbook 2024–25.",
+      "te": {
+        "title": "డాష్‌బోర్డ్ ప్రారంభం",
+        "summary": "తెలంగాణ ఆర్థిక డాష్‌బోర్డ్ ప్రారంభమైంది. ఇందులో 2026–27 రాష్ట్ర బడ్జెట్, CAG ఆర్థిక లెక్కలు 2024–25, PLFS 2025, నవంబర్ 2026 MoSPI CPI మరియు RBI హ్యాండ్‌బుక్ 2024–25 గణాంకాలు ఉన్నాయి."
+      },
+      "source": {
+        "name": "PRS Telangana Budget Analysis 2026–27",
+        "url": "https://prsindia.org/budgets/states/telangana-budget-analysis-2026-27"
+      }
+    }
+  ]
+}

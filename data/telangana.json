@@ -1,0 +1,1073 @@
+{
+  "meta": {
+    "lastUpdated": "2027-01-01",
+    "lastUpdatedDisplay": "1 January 2027",
+    "nextRefresh": "after the next Telangana Budget and the next CAG State Finances Audit Report.",
+    "nextOfficialRelease": "CPI for December 2026 (MoSPI, expected around 12 January 2027)",
+    "grocery": {
+      "foodInflationYoY": 0.1005,
+      "avgInflation2026": 0.0612
+    }
+  },
+  "verdict": {
+    "level": "amber",
+    "label": "Verdict: Stretched",
+    "title": "Strong economy, but heavy hidden loans tighten the belt",
+    "lines": [
+      "<strong>On paper, limits look met:</strong> 2026–27 <button class=\"term\" data-term=\"fiscalDeficit\">fiscal deficit</button> is budgeted at <strong class=\"num\">3.0%</strong> of <button class=\"term\" data-term=\"gsdp\">GSDP</button> (right at the <button class=\"term\" data-term=\"frbm\">FRBM</button> cap), and on-budget debt is <strong class=\"num\">29.0%</strong>.",
+      "<strong>Hidden loans push it over:</strong> Adding <button class=\"term\" data-term=\"obb\">off-budget loans</button> (₹1.17 lakh cr), CAG found debt hit <strong class=\"num\">34.29%</strong> of GSDP in 2024–25 (above the 32.8% limit). Total state + entity debt reached <strong class=\"num\">₹8.00 lakh cr</strong> by Dec 2025.",
+      "<strong>Thin cushion for shocks:</strong> Actual revenues missed budget targets by <strong class=\"num\">21%–24%</strong> for years, while youth unemployment (<strong class=\"num\">18.1%</strong>) and food inflation (<strong class=\"num\">10.05%</strong>) squeeze ordinary families."
+    ]
+  },
+  "state": {
+    "id": "telangana",
+    "name": "Telangana",
+    "population2026": 38665000,
+    "glossary": {
+      "gsdp": {
+        "title": "GSDP (Gross State Domestic Product)",
+        "text": "The total value of all goods and services produced inside Telangana in one year — like the combined income of the entire state economy (₹19.62 lakh crore projected for 2026–27)."
+      },
+      "fiscalDeficit": {
+        "title": "Fiscal Deficit",
+        "text": "How much extra money the government had to borrow in a year because its total spending was higher than its total income (excluding loans)."
+      },
+      "frbm": {
+        "title": "FRBM Act Limits",
+        "text": "India's Fiscal Responsibility and Budget Management law sets a safety cap so states do not over-borrow: typically 3% of GSDP for annual fiscal deficit and ~32.5%–32.8% for total debt."
+      },
+      "obb": {
+        "title": "Off-Budget Borrowings (OBBs)",
+        "text": "Loans taken by state-owned companies (like irrigation or water corporations) instead of directly by the government, even though the state budget pays back the EMIs."
+      },
+      "revReceipts": {
+        "title": "Revenue Receipts",
+        "text": "The state's regular recurring income — mainly GST, VAT on fuel, excise, stamp duty, and its share of central taxes and grants. It does not include borrowed money."
+      },
+      "sdl": {
+        "title": "Open Market Loans (SDLs)",
+        "text": "State Development Loans — bonds issued by the Telangana government through the RBI and bought by banks, insurance companies, and pension funds."
+      },
+      "plfs": {
+        "title": "PLFS (Periodic Labour Force Survey)",
+        "text": "India's official household employment survey run by the Ministry of Statistics (MoSPI), measuring who is working, who is looking for work, and what kind of jobs they hold."
+      },
+      "epfo": {
+        "title": "EPFO Payroll Data",
+        "text": "Monthly count of formal-sector workers enrolled in the Employees' Provident Fund. Useful for tracking formal private jobs, though it excludes informal and farm workers."
+      },
+      "cpi": {
+        "title": "CPI (Consumer Price Index)",
+        "text": "The official retail inflation rate measured by MoSPI by tracking monthly prices of 347 everyday items across rural and urban markets in Telangana."
+      },
+      "atc": {
+        "title": "AT&C Losses (Power)",
+        "text": "Aggregate Technical and Commercial losses — the share of electricity that is lost in wires, stolen, or never billed/collected by power utilities."
+      },
+      "dpr": {
+        "title": "DPR (Detailed Project Report)",
+        "text": "The master engineering and cost blueprint prepared before a major public project is approved and funded."
+      }
+    },
+    "heroKpis": [
+      {
+        "label": "Total Debt (State + Entities)",
+        "value": "₹8.00 Lakh Cr",
+        "sub": "As of Dec 2025 · ₹2.07 lakh per person",
+        "color": "var(--red)"
+      },
+      {
+        "label": "2026–27 Fiscal Deficit (BE)",
+        "value": "3.0% of GSDP",
+        "sub": "₹58,459 cr · At FRBM cap (3.2% in 2025–26 RE)",
+        "color": "var(--amber)"
+      },
+      {
+        "label": "Per Capita Income (2025–26)",
+        "value": "₹4.19 Lakh",
+        "sub": "Nearly 2× India's ₹2.20 lakh average",
+        "color": "var(--green)"
+      }
+    ],
+    "household": {
+      "actual2425": {
+        "label": "2024–25 Actuals (Audited Reality)",
+        "revenueCr": 167804,
+        "netExpCr": 218251,
+        "totalPerLakh": 130063,
+        "borrowingPerLakh": 29154,
+        "nonDebtCapPerLakh": 909,
+        "summaryTitle": "The family spent ₹1,30,063 on a ₹1,00,000 salary",
+        "summaryText": "In 2024–25, fixed commitments (salaries ₹27,880 + interest ₹16,569 + pensions ₹10,101) ate ₹54,550 — more than half the salary before paying for welfare, hospitals, or roads. To cover the gap, the family borrowed ₹29,154 net every month (plus ₹909 from non-debt capital receipts). Off-budget SPV interest isn't even inside this ₹16,569 figure.",
+        "items": [
+          {
+            "name": "Welfare, Subsidies & Running Schemes",
+            "amount": 51064,
+            "cr": 85687,
+            "fill": "fill-blue",
+            "note": "Rythu Bharosa, power subsidies, Cheyutha, education & health operations"
+          },
+          {
+            "name": "Government Staff Salaries",
+            "amount": 27880,
+            "cr": 46784,
+            "fill": "fill-ink",
+            "note": "Fixed monthly payroll commitment (27.9% of income)"
+          },
+          {
+            "name": "Building Assets (Capital Outlay)",
+            "amount": 21497,
+            "cr": 36072,
+            "fill": "fill-green",
+            "note": "Roads, irrigation, buildings — funded largely by borrowing"
+          },
+          {
+            "name": "Interest on Past Loans (On-Budget)",
+            "amount": 16569,
+            "cr": 27803,
+            "fill": "fill-red",
+            "note": "16.6% of income — excludes ~₹11,592 cr off-budget SPV interest"
+          },
+          {
+            "name": "Pensions for Retired Staff",
+            "amount": 10101,
+            "cr": 16950,
+            "fill": "fill-amber",
+            "note": "Fixed monthly pension commitment (10.1% of income)"
+          },
+          {
+            "name": "Loans Given by State & Settlements",
+            "amount": 2953,
+            "cr": 4955,
+            "fill": "fill-muted",
+            "note": "Advances to state bodies & inter-state settlements"
+          }
+        ],
+        "incomeSources": [
+          {
+            "name": "State's Own Taxes (GST, Fuel VAT, Excise, Stamps)",
+            "pct": 65.1,
+            "cr": 109233,
+            "fill": "fill-blue"
+          },
+          {
+            "name": "Share in Central Taxes",
+            "pct": 16.1,
+            "cr": 27050,
+            "fill": "fill-green"
+          },
+          {
+            "name": "State's Own Non-Tax (Mines, Land, Fees)",
+            "pct": 14.1,
+            "cr": 23608,
+            "fill": "fill-amber"
+          },
+          {
+            "name": "Grants from Central Govt",
+            "pct": 4.7,
+            "cr": 7913,
+            "fill": "fill-muted"
+          }
+        ]
+      },
+      "budget2627": {
+        "label": "2026–27 Budget Plan (Estimates)",
+        "revenueCr": 241264,
+        "netExpCr": 301209,
+        "totalPerLakh": 124846,
+        "borrowingPerLakh": 24230,
+        "nonDebtCapPerLakh": 616,
+        "summaryTitle": "Plan: Spend ₹1,24,846 on a projected ₹1,00,000 salary",
+        "summaryText": "For 2026–27, the budget expects revenue to jump 18% to ₹2,41,264 cr and interest to drop to ₹8,830 per lakh via debt restructuring. Six Guarantees alone take ₹21,020 per lakh (₹50,713 cr). Watch out: actual revenues have historically fallen 21%–24% below budget plans.",
+        "items": [
+          {
+            "name": "Salaries, General Admin & Other Schemes",
+            "amount": 61213,
+            "cr": 147652,
+            "fill": "fill-ink",
+            "note": "Includes staff salaries (exact 2026–27 salary line not broken out in PRS Table 3) & departmental running costs"
+          },
+          {
+            "name": "Six Guarantees (Welfare Flagships)",
+            "amount": 21020,
+            "cr": 50713,
+            "fill": "fill-blue",
+            "note": "Rythu Bharosa ₹18,000 cr, Cheyutha ₹14,861 cr, Indiramma Houses ₹5,500 cr, Mahalaxmi ₹4,305 cr"
+          },
+          {
+            "name": "Building Assets (Capital Outlay)",
+            "amount": 19591,
+            "cr": 47267,
+            "fill": "fill-green",
+            "note": "Up 30% over 2025–26 RE — irrigation, welfare infra, roads"
+          },
+          {
+            "name": "Interest on Past Loans (Budgeted)",
+            "amount": 8830,
+            "cr": 21304,
+            "fill": "fill-red",
+            "note": "8.8% of projected income after loan restructuring"
+          },
+          {
+            "name": "Loans Given by State",
+            "amount": 8097,
+            "cr": 19536,
+            "fill": "fill-muted",
+            "note": "Loans to state corporations and utilities"
+          },
+          {
+            "name": "Pensions for Retired Staff",
+            "amount": 6108,
+            "cr": 14737,
+            "fill": "fill-amber",
+            "note": "6.1% of projected income"
+          }
+        ],
+        "incomeSources": [
+          {
+            "name": "State's Own Taxes (SGST 35%, VAT, Excise, Stamps)",
+            "pct": 61.4,
+            "cr": 148186,
+            "fill": "fill-blue"
+          },
+          {
+            "name": "State's Own Non-Tax Revenue",
+            "pct": 14.8,
+            "cr": 35730,
+            "fill": "fill-amber"
+          },
+          {
+            "name": "Share in Central Taxes",
+            "pct": 13.8,
+            "cr": 33182,
+            "fill": "fill-green"
+          },
+          {
+            "name": "Grants from Central Govt (Projected +117%)",
+            "pct": 10,
+            "cr": 24166,
+            "fill": "fill-muted"
+          }
+        ]
+      }
+    },
+    "debtKpis": [
+      {
+        "label": "On-Budget Debt (2026–27 BE)",
+        "value": "₹5.62 Lakh Cr",
+        "sub": "29.0% of GSDP · Within 32.5% FRBM cap",
+        "color": "var(--blue)"
+      },
+      {
+        "label": "Off-Budget + Guarantees",
+        "value": "₹2.42 Lakh Cr",
+        "sub": "14% of GSDP (Feb 2026) · Up 1,222% since 2014",
+        "color": "var(--red)"
+      },
+      {
+        "label": "On-Budget Debt / Person",
+        "value": "₹1,45,351",
+        "sub": "~₹5.81 lakh for a family of 4",
+        "color": "var(--ink)"
+      },
+      {
+        "label": "Total Debt / Person (Incl. Entities)",
+        "value": "₹2,06,905",
+        "sub": "~₹8.28 lakh for a family of 4 (Dec 2025)",
+        "color": "var(--red)"
+      }
+    ],
+    "lenders": [
+      {
+        "name": "Open Market Loans (SDLs — Banks, LIC, Funds)",
+        "cr": 407000,
+        "pct": 80.6,
+        "fill": "fill-blue",
+        "note": "58 loans raised in 2024–25 at 7.07%–7.48% interest"
+      },
+      {
+        "name": "Reserve Funds & Public Account Deposits",
+        "cr": 41048,
+        "pct": 8.1,
+        "fill": "fill-amber",
+        "note": "Deposits held in trust by the state"
+      },
+      {
+        "name": "Loans from Central Government",
+        "cr": 23719,
+        "pct": 4.7,
+        "fill": "fill-green",
+        "note": "Includes 50-year interest-free capex loans (₹5,500 cr in 2026–27)"
+      },
+      {
+        "name": "Special Securities, Provident Fund & Others",
+        "cr": 21787,
+        "pct": 4.3,
+        "fill": "fill-ink",
+        "note": "Employee PF and NSSF-type securities"
+      },
+      {
+        "name": "NABARD & Autonomous Financial Institutions",
+        "cr": 11202,
+        "pct": 2.2,
+        "fill": "fill-muted",
+        "note": "Rural infrastructure & institutional loans"
+      }
+    ],
+    "debtTrend": [
+      {
+        "year": "2014–15",
+        "onBudget": 0.8,
+        "total": 0.98,
+        "note": "Formation (₹79,880 cr + ₹18,265 cr guarantees)"
+      },
+      {
+        "year": "2024–25",
+        "onBudget": 4.59,
+        "total": 5.62,
+        "note": "CAG Actuals: ₹4.59L cr + ₹1.17L cr OBBs (34.29% GSDP)"
+      },
+      {
+        "year": "Dec 2025",
+        "onBudget": 5.05,
+        "total": 8,
+        "note": "Socio-Economic Outlook 2026: ₹8.00L cr incl. all entities"
+      },
+      {
+        "year": "2026–27 BE",
+        "onBudget": 5.62,
+        "total": null,
+        "note": "On-budget FRBM liabilities (29.0% GSDP)"
+      }
+    ],
+    "interestTrend": [
+      {
+        "label": "2024–25 Actual",
+        "onBudget": 27803,
+        "obb": 11592,
+        "pctRev": "16.6% on-budget"
+      },
+      {
+        "label": "2025–26 RE",
+        "onBudget": 19369,
+        "obb": null,
+        "pctRev": "9.5% on-budget"
+      },
+      {
+        "label": "2026–27 BE",
+        "onBudget": 21304,
+        "obb": null,
+        "pctRev": "8.8% on-budget"
+      }
+    ],
+    "opportunityCosts": [
+      {
+        "title": "2.78× Entire Health Budget",
+        "detail": "2024–25 actual Health & Family Welfare spending was ₹10,002 cr."
+      },
+      {
+        "title": "1.29× Entire Education Budget",
+        "detail": "2024–25 actual Education, Sports & Culture spending was ₹21,595 cr."
+      },
+      {
+        "title": "4.68× Entire Roads & Transport Spend",
+        "detail": "2024–25 actual Transport spending was ₹5,939 cr."
+      },
+      {
+        "title": "1.54× Annual Rythu Bharosa Allocation",
+        "detail": "2026–27 Rythu Bharosa farmer support budget is ₹18,000 cr."
+      }
+    ],
+    "promisesTable": [
+      {
+        "sector": "Revenue Expenditure (Total)",
+        "act24": "1,77,224",
+        "be25": "2,26,982",
+        "re25": "2,03,380",
+        "gap": "-10.4%",
+        "tone": "amber"
+      },
+      {
+        "sector": "SC, ST, OBC & Minority Welfare",
+        "act24": "7,421",
+        "be25": "32,743",
+        "re25": "26,870",
+        "gap": "-17.9%",
+        "tone": "red"
+      },
+      {
+        "sector": "Urban Development",
+        "act24": "4,719",
+        "be25": "12,731",
+        "re25": "10,508",
+        "gap": "-17.5%",
+        "tone": "red"
+      },
+      {
+        "sector": "Energy & Power Subsidies",
+        "act24": "16,554",
+        "be25": "19,617",
+        "re25": "16,821",
+        "gap": "-14.3%",
+        "tone": "amber"
+      },
+      {
+        "sector": "Agriculture & Allied",
+        "act24": "31,056",
+        "be25": "26,684",
+        "re25": "25,797",
+        "gap": "-3.3%",
+        "tone": "green"
+      },
+      {
+        "sector": "Health & Family Welfare",
+        "act24": "10,002",
+        "be25": "12,742",
+        "re25": "12,431",
+        "gap": "-2.4%",
+        "tone": "green"
+      },
+      {
+        "sector": "Education, Sports & Culture",
+        "act24": "21,595",
+        "be25": "23,729",
+        "re25": "23,526",
+        "gap": "-0.9%",
+        "tone": "green"
+      },
+      {
+        "sector": "Capital Outlay (Asset Building)",
+        "act24": "36,072",
+        "be25": "36,504",
+        "re25": "36,481",
+        "gap": "-0.1%",
+        "tone": "green"
+      }
+    ],
+    "revShortfalls2425": [
+      {
+        "name": "Grants from Centre",
+        "pct": -63,
+        "fill": "fill-red"
+      },
+      {
+        "name": "State's Own Non-Tax",
+        "pct": -33,
+        "fill": "fill-red"
+      },
+      {
+        "name": "Total Revenue Receipts",
+        "pct": -24,
+        "fill": "fill-amber"
+      },
+      {
+        "name": "State's Own Tax",
+        "pct": -21,
+        "fill": "fill-amber"
+      }
+    ],
+    "stateComparisons": [
+      {
+        "name": "Education Share",
+        "ts": 9.8,
+        "avg": 14.5
+      },
+      {
+        "name": "Health Share",
+        "ts": 5,
+        "avg": 6.2
+      },
+      {
+        "name": "Rural Development Share",
+        "ts": 3.9,
+        "avg": 4.9
+      }
+    ],
+    "jobKpis": [
+      {
+        "label": "Overall Unemployment (PLFS 2025)",
+        "value": "5.0%",
+        "sub": "Rural 3.9% · Urban 6.8%",
+        "color": "var(--amber)"
+      },
+      {
+        "label": "Youth Unemployment 15–29 (2025)",
+        "value": "18.1%",
+        "sub": "Urban 19.7% · Urban Women 23.6%",
+        "color": "var(--red)"
+      },
+      {
+        "label": "Regular Salaried Workers (2025)",
+        "value": "27.1%",
+        "sub": "52.1% are self-employed (PLFS)",
+        "color": "var(--blue)"
+      },
+      {
+        "label": "Govt Direct Posts Filled (2023–26)",
+        "value": "67,763",
+        "sub": "Completed since Dec 2023 (State reply)",
+        "color": "var(--green)"
+      }
+    ],
+    "youthUnemploymentTrend": [
+      {
+        "year": "2021–22",
+        "rate": 14.2
+      },
+      {
+        "year": "2022–23",
+        "rate": 15.1
+      },
+      {
+        "year": "2023–24",
+        "rate": 16.6
+      },
+      {
+        "year": "2025 (PLFS)",
+        "rate": 18.1
+      }
+    ],
+    "cpiMonthly2026": [
+      {
+        "m": "Jan",
+        "ts": 4.92,
+        "in": 2.74
+      },
+      {
+        "m": "Feb",
+        "ts": 5.02,
+        "in": 3.21
+      },
+      {
+        "m": "Mar",
+        "ts": 5.84,
+        "in": 3.4
+      },
+      {
+        "m": "Apr",
+        "ts": 5.81,
+        "in": 3.48
+      },
+      {
+        "m": "May",
+        "ts": 6.14,
+        "in": 3.93
+      },
+      {
+        "m": "Jun",
+        "ts": 6.36,
+        "in": 4.38
+      },
+      {
+        "m": "Jul",
+        "ts": 6.32,
+        "in": 4.45
+      },
+      {
+        "m": "Aug",
+        "ts": 6.27,
+        "in": 4.83
+      },
+      {
+        "m": "Sep",
+        "ts": 6.64,
+        "in": 5.54
+      },
+      {
+        "m": "Oct",
+        "ts": 7.28,
+        "in": 6.09
+      },
+      {
+        "m": "Nov",
+        "ts": 6.68,
+        "in": 6.17
+      }
+    ],
+    "cpiCategories": [
+      {
+        "name": "Restaurants & Eating Out",
+        "ts": 12.15,
+        "in": 10.73,
+        "fill": "fill-red"
+      },
+      {
+        "name": "Food & Beverages",
+        "ts": 10.05,
+        "in": 8.64,
+        "fill": "fill-red"
+      },
+      {
+        "name": "Personal Care & Misc.",
+        "ts": 9.2,
+        "in": 6.87,
+        "fill": "fill-amber"
+      },
+      {
+        "name": "Education Services",
+        "ts": 5.94,
+        "in": 3.86,
+        "fill": "fill-blue"
+      },
+      {
+        "name": "Transport",
+        "ts": 5.89,
+        "in": 5.98,
+        "fill": "fill-blue"
+      }
+    ],
+    "efficiencyCases": [
+      {
+        "title": "Kaleshwaram Lift Irrigation Project",
+        "score": 22,
+        "tone": "red",
+        "badge": "Very Low Efficiency",
+        "moneyIn": "₹81,911 cr original DPR → ₹1.47+ lakh cr likely cost (+80% overrun; ₹6.42 lakh capital cost per acre). ₹767.78 cr wasted on redundant works.",
+        "energyIn": "Needs 8,459 MW peak power (46.8% of Telangana's entire installed capacity) and 14,344 million units/year — costing ₹10,647 cr EVERY year in power + O&M (DPR understated tariff at ₹3/unit instead of ₹6.4/unit).",
+        "valueOut": "CAG declared the project 'ab-initio economically unviable'. Structural sinking of Medigadda barrage piers in late 2023 further halted main pumping.",
+        "sourceText": "CAG Performance Audit on Kaleshwaram Project (Feb 2024)",
+        "sourceUrl": "https://www.thehindu.com/news/national/telangana/cag-says-kaleshwaram-project-will-require-10374-crore-towards-energy-charges-every-year/article67848389.ece"
+      },
+      {
+        "title": "20 Incomplete Irrigation Projects (1983–2018)",
+        "score": 31,
+        "tone": "red",
+        "badge": "Severe Delay & Overrun",
+        "moneyIn": "Original cost ₹1,02,388 cr doubled to ₹2,06,977 cr (+₹1,04,589 cr or +102% escalation). ₹1,73,564 cr already spent as of Mar 2023, plus ₹8,971 cr unpaid bills.",
+        "energyIn": "Up to 40 years of administrative effort and locked-up capital across 20 projects meant to be finished by 2023.",
+        "valueOut": "Still incomplete; CAG flagged that the state did not disclose financial returns on a single irrigation project.",
+        "sourceText": "CAG State Finances Audit Report 2022–23 (Aug 2024)",
+        "sourceUrl": "https://www.business-standard.com/india-news/delay-in-irrigation-projects-costs-telangana-exchequer-rs-1-trn-more-cag-124080300194_1.html"
+      },
+      {
+        "title": "Power Distribution Companies (DISCOMs)",
+        "score": 58,
+        "tone": "amber",
+        "badge": "Recovering — Watch Closely",
+        "moneyIn": "Power subsidy grew 21% every year from 2018–19 to 2025–26. Subsidies & transfers hit 5.2% of GSDP in 2024–25 (among India's top 3 states).",
+        "energyIn": "20% of electricity supplied is lost in AT&C losses (wire loss, theft, unbilled power) vs 15% India average.",
+        "valueOut": "Real progress: annual DISCOM losses fell from ₹11,103 cr (2022–23) to ₹2,462 cr (2024–25), and per-unit loss dropped from ₹1.58 to ₹0.31.",
+        "sourceText": "16th Finance Commission & PFC Report 2024–25 via PRS (2026)",
+        "sourceUrl": "https://prsindia.org/budgets/states/telangana-budget-analysis-2026-27"
+      },
+      {
+        "title": "Unspent Announced Megaprojects (Musi Example)",
+        "score": 18,
+        "tone": "red",
+        "badge": "Announcement Without Execution",
+        "moneyIn": "₹10,000 cr proposed in the 2020–21 budget for Hyderabad Musi River purification & riverfront development.",
+        "energyIn": "Repeated political announcements and planning cycles without grounded execution.",
+        "valueOut": "CAG recorded ₹0 expenditure during the audited period — an example of headline budgets that deliver zero public value until funded and executed.",
+        "sourceText": "CAG Audit Report 2022–23 via Business Standard (Aug 2024)",
+        "sourceUrl": "https://www.business-standard.com/india-news/delay-in-irrigation-projects-costs-telangana-exchequer-rs-1-trn-more-cag-124080300194_1.html"
+      }
+    ],
+    "scorecard": [
+      {
+        "pillar": "People",
+        "grade": "C+",
+        "tone": "amber",
+        "summary": "High-income workforce, but youth & basic services lag.",
+        "points": [
+          "Strength: Per capita income (₹4.19 lakh) is nearly double India's average; 67,763 direct govt posts filled since Dec 2023.",
+          "Weakness: Youth unemployment (15–29) hit 18.1% in PLFS 2025 (23.6% among urban young women).",
+          "Under-investment: Education gets 9.8% of budget (vs 14.5% state average) and Health gets 5.0% (vs 6.2% average)."
+        ],
+        "source": "PLFS 2025 · PRS 2026–27 · The Hindu Mar 2026"
+      },
+      {
+        "pillar": "Process",
+        "grade": "D+",
+        "tone": "red",
+        "summary": "Chronic budget over-optimism and off-budget workarounds.",
+        "points": [
+          "Revenue forecasts missed actuals by 21%–24% every year from 2015–16 to 2024–25, forcing mid-year welfare & urban cuts.",
+          "Heavy reliance on off-budget SPV loans pushed true 2024–25 debt to 34.29% of GSDP — breaching the 32.8% FRBM limit.",
+          "20 irrigation projects suffered +102% cost escalation (+₹1.05 lakh cr) due to poor DPRs and multi-decade delays."
+        ],
+        "source": "CAG 2022–23 & 2024–25 · PRS 2026–27"
+      },
+      {
+        "pillar": "Technology",
+        "grade": "B−",
+        "tone": "blue",
+        "summary": "Strong digital ambition, but needs audit & security discipline.",
+        "points": [
+          "Strength: Services/IT drive 66% of GSDP; MeeSeva and TG-iPASS pioneered single-window digital citizen & industry approvals.",
+          "Risk: Land-record portal disputes led to a 2026 special committee probing irregularities in Dharani & Bhu Bharati portals.",
+          "Gap: TG-iPASS cybersecurity risk incidents and lack of a real-time public debt & MoU-grounding dashboard limit accountability."
+        ],
+        "source": "PRS 2026–27 · The Hindu 2026 · TG-iPASS Tracker"
+      }
+    ],
+    "mlaQuestions": [
+      {
+        "q": "Why are ₹1.16 lakh crore of off-budget loans and ₹2.42 lakh crore of state guarantees kept outside the main budget headline, and will the Assembly publish a single quarterly dashboard showing the full ₹8 lakh crore debt?",
+        "tag": "Debt Transparency"
+      },
+      {
+        "q": "Telangana spends 9.8% of its budget on Education and 5.0% on Health — well below the 31-state averages of 14.5% and 6.2%. When will government schools and hospitals get priority over interest and subsidies?",
+        "tag": "Schools & Hospitals"
+      },
+      {
+        "q": "CAG found Kaleshwaram needs ₹10,647 crore every year just for electricity and maintenance, while 20 incomplete irrigation projects doubled in cost to ₹2.07 lakh crore. What is the concrete, audited plan to stop this drain?",
+        "tag": "Project Efficiency"
+      },
+      {
+        "q": "Official PLFS 2025 data shows 18.1% of Telangana's youth (aged 15–29) and 23.6% of urban young women are unemployed. How many permanent, salaried jobs — not just MoUs — were grounded in our constituency this year?",
+        "tag": "Real Youth Jobs"
+      },
+      {
+        "q": "Actual state revenue has missed budget promises by 21%–24% every year for nearly a decade. Why doesn't the Finance Department publish realistic revenue estimates so welfare and local works aren't quietly cut mid-year?",
+        "tag": "Honest Budgets"
+      }
+    ],
+    "sources": [
+      {
+        "name": "PRS Legislative Research — Telangana Budget Analysis 2026–27 (Mar 2026)",
+        "url": "https://prsindia.org/budgets/states/telangana-budget-analysis-2026-27"
+      },
+      {
+        "name": "Government of Telangana — FRBM Fiscal Policy Statement 2026–27 (May 2026)",
+        "url": "https://www.telangana.gov.in/wp-content/uploads/2026/05/FRBM_Fiscal_Policy_statement_2026-27.pdf"
+      },
+      {
+        "name": "CAG Finance Accounts 2024–25 (OBBs & FRBM Ceiling) via The Hindu (Apr 2026)",
+        "url": "https://www.thehindu.com/news/national/telangana/tg-exceeded-ceiling-on-borrowings-in-2024-25-if-obbs-are-accounted-for-cag/article70810595.ece"
+      },
+      {
+        "name": "Telangana Socio-Economic Outlook 2026 (₹8 Lakh Cr Total Debt) via Business Standard (Mar 2026)",
+        "url": "https://www.business-standard.com/india-news/telangana-s-total-debt-stands-at-8-trn-as-of-dec-2025-govt-report-126032200090_1.html"
+      },
+      {
+        "name": "CESS Report: Public Finances of Telangana (2014–2025) via Deccan Herald (Nov 2026)",
+        "url": "https://www.deccanherald.com/india/telangana/telanganas-liabilities-stand-at-rs-56-lakh-crore-4223023"
+      },
+      {
+        "name": "CAG Performance Audit on Kaleshwaram Lift Irrigation Project (Feb 2024) via The Hindu",
+        "url": "https://www.thehindu.com/news/national/telangana/cag-says-kaleshwaram-project-cost-likely-to-exceed-147-lakh-crore-as-against-81911-crore-projected/article67848290.ece"
+      },
+      {
+        "name": "CAG Kaleshwaram Energy Charges Report (₹10,374 Cr/yr) via The Hindu (Feb 2024)",
+        "url": "https://www.thehindu.com/news/national/telangana/cag-says-kaleshwaram-project-will-require-10374-crore-towards-energy-charges-every-year/article67848389.ece"
+      },
+      {
+        "name": "CAG Audit Report 2022–23 (20 Delayed Irrigation Projects) via Business Standard (Aug 2024)",
+        "url": "https://www.business-standard.com/india-news/delay-in-irrigation-projects-costs-telangana-exchequer-rs-1-trn-more-cag-124080300194_1.html"
+      },
+      {
+        "name": "MoSPI PLFS 2025 State-Wise Indicators via India Labour Observatory (2026)",
+        "url": "https://indialabourobservatory.com/data/plfs-2025/states/"
+      },
+      {
+        "name": "MoSPI State CPI Inflation (Base 2024=100, Nov 2026) via IndiaInflation",
+        "url": "https://indiainflation.com/cpi/state/telangana"
+      },
+      {
+        "name": "EPFO Provisional Payroll Data (June 2025) via Deccan Chronicle (Aug 2025)",
+        "url": "https://www.deccanchronicle.com/southern-states/telangana/telangana-adds-5-per-cent-of-total-net-payroll-of-epfo-in-june-1898626"
+      },
+      {
+        "name": "MoHFW Technical Group on Population Projections (Telangana 2026: 3.87 Cr) via StatisticsTimes",
+        "url": "https://statisticstimes.com/demographics/india/telangana-population.php"
+      }
+    ]
+  },
+  "extra": {
+    "compare": [
+      {
+        "label": "Debt as % of GSDP (on-budget)",
+        "year": "2026–27 BE",
+        "better": "low",
+        "v": [
+          29,
+          36,
+          25,
+          27
+        ],
+        "f": [
+          "29.0%",
+          "36%",
+          "25%",
+          "27%"
+        ],
+        "avg": "All states 27.5% (Mar 2025)"
+      },
+      {
+        "label": "Interest as % of revenue receipts",
+        "year": "2026–27 BE",
+        "better": "low",
+        "v": [
+          8.8,
+          16,
+          17,
+          22
+        ],
+        "f": [
+          "8.8%",
+          "16%",
+          "17%",
+          "22%"
+        ],
+        "avg": "All states 11.8% (2024–25)"
+      },
+      {
+        "label": "Fiscal deficit as % of GSDP",
+        "year": "2026–27 BE",
+        "better": "low",
+        "v": [
+          3,
+          3.8,
+          2.9,
+          3
+        ],
+        "f": [
+          "3.0%",
+          "3.8%",
+          "2.9%",
+          "3.0%"
+        ],
+        "avg": "All states 3.2% (2025–26 BE)"
+      },
+      {
+        "label": "Per-capita income (NSDP, ₹ per person)",
+        "year": "2024–25",
+        "better": "high",
+        "v": [
+          387623,
+          266240,
+          380906,
+          361619
+        ],
+        "f": [
+          "₹3,87,623",
+          "₹2,66,240",
+          "₹3,80,906",
+          "₹3,61,619"
+        ],
+        "avg": "India ₹1,92,774 (2024–25)"
+      },
+      {
+        "label": "Unemployment rate, 15+ (%)",
+        "year": "PLFS 2025",
+        "better": "low",
+        "v": [
+          5,
+          4.2,
+          2.3,
+          3.4
+        ],
+        "f": [
+          "5.0%",
+          "4.2%",
+          "2.3%",
+          "3.4%"
+        ],
+        "avg": "3.1%",
+        "avgYear": "All India"
+      },
+      {
+        "label": "Youth unemployment rate, 15–29 (%)",
+        "year": "PLFS 2025",
+        "better": "low",
+        "v": [
+          18.1,
+          16.2,
+          8.6,
+          14.1
+        ],
+        "f": [
+          "18.1%",
+          "16.2%",
+          "8.6%",
+          "14.1%"
+        ],
+        "avg": "9.9%",
+        "avgYear": "All India"
+      },
+      {
+        "label": "CPI inflation, Nov 2026 (%)",
+        "year": "Nov 2026",
+        "better": "low",
+        "v": [
+          6.68,
+          7.02,
+          7.84,
+          7.41
+        ],
+        "f": [
+          "6.68%",
+          "7.02%",
+          "7.84%",
+          "7.41%"
+        ],
+        "avg": "6.17%",
+        "avgYear": "All India"
+      },
+      {
+        "label": "Education share of expenditure (%)",
+        "year": "2026–27 BE (states); 31-state avg 2025–26 BE",
+        "better": "high",
+        "v": [
+          9.8,
+          11.7,
+          10.7,
+          12.2
+        ],
+        "f": [
+          "9.8%",
+          "11.7%",
+          "10.7%",
+          "12.2%"
+        ],
+        "avg": "14.5%",
+        "avgYear": "31-state average"
+      },
+      {
+        "label": "Health share of expenditure (%)",
+        "year": "2026–27 BE (states); 31-state avg 2025–26 BE",
+        "better": "high",
+        "v": [
+          5,
+          6.4,
+          4.3,
+          4.8
+        ],
+        "f": [
+          "5.0%",
+          "6.4%",
+          "4.3%",
+          "4.8%"
+        ],
+        "avg": "6.2%",
+        "avgYear": "31-state average"
+      }
+    ],
+    "goingWell": [
+      {
+        "t": "High incomes",
+        "d": "Telangana's per-capita income (₹3,87,623 in 2024–25) was about twice the all-India per-capita income (₹1,92,774).",
+        "s": "RBI Handbook of Statistics on Indian States 2024–25"
+      },
+      {
+        "t": "Budget within the deficit limit",
+        "d": "The 2026–27 budget keeps the fiscal deficit at 3.0% of GSDP, the FRBM limit, and plans a small revenue surplus of ₹6,858 crore.",
+        "s": "PRS Telangana Budget Analysis 2026–27"
+      },
+      {
+        "t": "Lower interest burden on the books",
+        "d": "On-budget interest fell from 16.6% of revenue receipts in 2024–25 to about 9% in 2025–26 (RE), after the state restructured loans.",
+        "s": "PRS Telangana Budget Analysis 2026–27"
+      },
+      {
+        "t": "Power companies losing less",
+        "d": "DISCOM losses fell from ₹11,103 crore in 2022–23 to ₹2,462 crore in 2024–25.",
+        "s": "16th Finance Commission & PFC via PRS 2026–27"
+      },
+      {
+        "t": "More money for building assets",
+        "d": "Capital outlay is budgeted at ₹47,267 crore for 2026–27, 30% more than the 2025–26 revised estimate.",
+        "s": "PRS Telangana Budget Analysis 2026–27"
+      },
+      {
+        "t": "Formal jobs and recruitment",
+        "d": "Telangana is among the top 8 states adding over 5% of India's net monthly EPFO payroll, and the state reports 67,763 direct government posts filled since December 2023.",
+        "s": "EPFO via Deccan Chronicle (Aug 2025); The Hindu (Mar 2026)"
+      }
+    ],
+    "myths": [
+      {
+        "c": "\"Telangana's debt is under control because it is within the FRBM limit.\"",
+        "f": "Partly true. On-budget debt is 29.0% of GSDP (2026–27 BE), but CAG found that adding off-budget loans took 2024–25 debt to 34.29% of GSDP, above the 32.8% ceiling."
+      },
+      {
+        "c": "\"The interest burden has disappeared.\"",
+        "f": "Not quite. On-budget interest fell from ₹27,803 crore (2024–25 actual) to ₹19,369 crore (2025–26 RE) after restructuring, but interest is still a yearly bill, and off-budget loans carry their own interest (about ₹11,592 crore in 2024–25, CESS estimate)."
+      },
+      {
+        "c": "\"A rich state like Telangana has no money problems.\"",
+        "f": "High income and tight finances can exist together. Per-capita income is about twice the national figure, yet in 2024–25 spending exceeded revenue and the gap was filled by borrowing."
+      },
+      {
+        "c": "\"Unemployment is low in Telangana.\"",
+        "f": "Depends on age. Overall unemployment was 5.0% in PLFS 2025, but youth (15–29) unemployment was 18.1%, above Andhra Pradesh (16.2%), Tamil Nadu (14.1%) and Karnataka (8.6%)."
+      },
+      {
+        "c": "\"Prices are not rising much.\"",
+        "f": "In November 2026 Telangana's inflation was 6.68%, above the all-India 6.17%, and food and beverage prices rose 10.05% in a year."
+      },
+      {
+        "c": "\"Budget announcements show what will be spent.\"",
+        "f": "Not always. Revenue receipts fell short of budget estimates by 24% in 2024–25, and several heads were revised down during 2025–26."
+      }
+    ],
+    "means": {
+      "verdict": "On paper Telangana stays within its borrowing limits, but once loans taken by state companies are counted, the debt crosses the safety limit.",
+      "household": "For every ₹100 the state earned in 2024–25, it spent about ₹130 and borrowed about ₹29 to cover the gap.",
+      "borrowing": "Every person in Telangana carries about ₹2.07 lakh of the state's total debt, including loans of state companies — about ₹8.28 lakh for a family of four.",
+      "interest": "Out of every ₹100 of revenue in 2024–25, about ₹17 went to interest on loans — money that built nothing new.",
+      "promises": "Of every ₹100 of revenue the budget promised for 2024–25, only about ₹76 actually came in, so some planned spending had to be cut.",
+      "compare": "Compared with its neighbours, Telangana has lower on-budget debt than Andhra Pradesh, but higher unemployment — especially among young people — than all three neighbours.",
+      "goingwell": "Telangana does well on incomes, deficit limits and power-company losses, while jobs for young people and spending on schools and hospitals still need attention.",
+      "jobs": "About 18 of every 100 young people aged 15–29 who were looking for work in Telangana could not find a job in 2025.",
+      "prices": "A ₹10,000 monthly grocery bill from a year ago costs about ₹11,005 today, because food prices in Telangana rose 10.05%.",
+      "waste": "Several big projects cost far more than planned and delivered less than promised, so each rupee spent bought less value than it should have.",
+      "scorecard": "Good digital services help, but slow processes and high youth unemployment mean public money does not always reach people on time.",
+      "myths": "Headlines can be true on paper and still incomplete — always ask which debt, which year and which age group a number refers to.",
+      "mla": "These five questions turn the numbers on this page into something you can ask your representative directly.",
+      "share": "Share a clear, sourced number with your family or group so more people can understand the state's money.",
+      "sources": "Every figure links to its source, so you can check it yourself before sharing it.",
+      "updates": "You can press one button to see whether today's numbers and story are the latest published version, and when each source is next expected to change."
+    },
+    "cards": [
+      {
+        "id": "debt",
+        "title": "Total debt per person",
+        "value": "₹2.07 lakh",
+        "meaning": "Every Telangana resident's share of the ₹8 lakh crore total debt, including state companies (Dec 2025).",
+        "source": "Socio-Economic Outlook 2026",
+        "tone": "#c62828"
+      },
+      {
+        "id": "interest",
+        "title": "Interest per ₹100 of revenue",
+        "value": "₹17",
+        "meaning": "Out of every ₹100 of revenue in 2024–25, about ₹17 went to on-budget interest.",
+        "source": "PRS Budget Analysis 2026–27",
+        "tone": "#c62828"
+      },
+      {
+        "id": "hidden",
+        "title": "Debt with hidden loans",
+        "value": "34.29%",
+        "meaning": "Debt including off-budget loans was 34.29% of GSDP in 2024–25, above the 32.8% limit.",
+        "source": "CAG Finance Accounts 2024–25",
+        "tone": "#b45309"
+      },
+      {
+        "id": "youth",
+        "title": "Youth unemployment",
+        "value": "18.1%",
+        "meaning": "About 18 of every 100 young people (15–29) looking for work were unemployed in 2025.",
+        "source": "PLFS 2025",
+        "tone": "#c62828"
+      },
+      {
+        "id": "food",
+        "title": "Food inflation",
+        "value": "10.05%",
+        "meaning": "Food and beverage prices in Telangana rose 10.05% in the year to November 2026.",
+        "source": "MoSPI CPI, Nov 2026",
+        "tone": "#b45309"
+      },
+      {
+        "id": "edu",
+        "title": "Education budget share",
+        "value": "9.8%",
+        "meaning": "Telangana spends 9.8% of its budget on education, against a 14.5% average for states.",
+        "source": "PRS Budget Analysis 2026–27",
+        "tone": "#0071e3"
+      }
+    ]
+  }
+}
